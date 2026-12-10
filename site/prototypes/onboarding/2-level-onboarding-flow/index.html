@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -201,7 +201,7 @@ class Component extends DCLogic {
         },
         badgeStyle: {
           width: "36px", height: "36px", borderRadius: "9999px",
-          background: isDone || isActive ? "rgba(255,255,255,0.22)" : "transparent",
+          background: isDone || isActive ? "rgba(255,255,255,0.12)" : "transparent", // 12%, not more: white numbers keep 4.5 to 1 on every card colour
           border: locked ? "1px solid #9297a0" : "none",
           display: "flex", alignItems: "center", justifyContent: "center",
           fontFamily: "Haas, sans-serif", fontSize: "14px", fontWeight: 500, color: textColor
