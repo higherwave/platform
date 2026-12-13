@@ -1,0 +1,4 @@
+# Mac folder files and design-tool thumbnails
+.DS_Store
+.thumbnail
+.thumbnail-*
