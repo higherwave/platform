@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interchange: double-sided marketplace</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -17,7 +18,7 @@ a{color:#1b61c9;text-decoration:none}a:hover{color:#1a3866}
 input,textarea,select,button{font-family:inherit}
 </style>
 </helmet>
-<div style="min-height:100vh;background:#ffffff;display:flex;flex-direction:column">
+<main style="min-height:100vh;background:#ffffff;display:flex;flex-direction:column">
   <div style="height:64px;border-bottom:1px solid #dddddd;background:#ffffff;position:sticky;top:0;z-index:20">
     <div style="max-width:1280px;margin:0 auto;padding:0 48px;height:100%;display:flex;align-items:center;gap:40px">
       <div style="display:flex;align-items:center;gap:10px;cursor:pointer" onClick="{{ onHome }}">
@@ -489,7 +490,7 @@ input,textarea,select,button{font-family:inherit}
   <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
     <div style="position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#181d26;color:#ffffff;border-radius:12px;padding:14px 22px;font-size:15px;font-weight:500;z-index:60">{{ toast }}</div>
   </sc-if>
-</div>
+</main>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;startRole&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;login&quot;,&quot;customer&quot;,&quot;partner&quot;,&quot;operator&quot;],&quot;default&quot;:&quot;login&quot;,&quot;tsType&quot;:&quot;'login'|'customer'|'partner'|'operator'&quot;},&quot;requireChecklist&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 const PAL = {coral:['#aa2d00','#ffffff'],forest:['#0a2e0e','#ffffff'],dark:['#181d26','#ffffff'],peach:['#fcab79','#181d26'],mint:['#a8d8c4','#181d26'],yellow:['#f4d35e','#181d26'],mustard:['#d9a441','#181d26'],cream:['#f5e9d4','#181d26']};

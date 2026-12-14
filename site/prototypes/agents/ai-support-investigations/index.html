@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-driven investigations</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -27,7 +28,7 @@ a{color:#1b61c9;text-decoration:none}a:hover{color:#1a3866}
       <span style="font-size:16px;font-weight:600">Argus</span>
     </div>
     <div style="flex:1;display:flex;justify-content:center;min-width:0">
-      <div style="display:flex;align-items:center;gap:12px;width:100%;max-width:320px;color:#9297a0;font-size:14px">
+      <div style="display:flex;align-items:center;gap:12px;width:100%;max-width:320px;color:#41454d;font-size:14px">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181d26" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
         <span>Find Anything</span>
       </div>
@@ -55,7 +56,7 @@ a{color:#1b61c9;text-decoration:none}a:hover{color:#1a3866}
     <div style="position:relative;max-width:1140px;width:100%;margin:0 auto;padding:28px 48px;box-sizing:border-box;pointer-events:none">
       <h1 style="margin:0;font-size:40px;font-weight:500;line-height:1.2;color:#fff;letter-spacing:-0.5px">Understand the <span style="color:#fcab79">Story</span><br>Behind Every Stream</h1>
       <p style="margin:20px 0 32px;font-size:18px;color:#e0e2e6;font-weight:400">Find and troubleshoot account, user, device, and streaming issues fast.</p>
-      <a href="#" style="display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:500;pointer-events:auto">
+      <a href="#" style="display:inline-flex;min-height:24px;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:500;pointer-events:auto">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9M19 14v6H4V5h6"></path></svg>
         View all CIA Platform apps</a>
     </div>
@@ -191,7 +192,7 @@ a{color:#1b61c9;text-decoration:none}a:hover{color:#1a3866}
                       <button data-guide="context" onClick="{{ runInvestigation }}" style="margin-top:12px;font:inherit;font-size:13px;font-weight:500;color:#1b61c9;background:transparent;border:0;padding:0;cursor:pointer" style-hover="color:#1a3866;text-decoration:underline">Run Investigation</button>
                     </sc-if>
                     <sc-if value="{{ m.runInactive }}">
-                      <div style="margin-top:12px;font-size:13px;font-weight:500;color:#9297a0">Run Investigation</div>
+                      <div style="margin-top:12px;font-size:13px;font-weight:500;color:#41454d">Run Investigation</div>
                     </sc-if>
                   </div>
                 </sc-if>
@@ -266,7 +267,7 @@ a{color:#1b61c9;text-decoration:none}a:hover{color:#1a3866}
 
     <div style="flex:0 0 auto;border-top:1px solid #dddddd;padding:12px 16px 14px;background:#fff">
       <div data-guide="account" style="display:flex;align-items:center;gap:8px;border:1.5px solid #dddddd;border-radius:24px;padding:4px 6px 4px 16px;background:#fafafa">
-        <input ref="{{ inputRef }}" value="{{ input }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" disabled="{{ inputDisabled }}" placeholder="{{ placeholder }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:#181d26;height:36px">
+        <input aria-label="Message the assistant" ref="{{ inputRef }}" value="{{ input }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" disabled="{{ inputDisabled }}" placeholder="{{ placeholder }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:#181d26;height:36px">
         <button onClick="{{ send }}" aria-label="Send" style="width:36px;height:36px;border:0;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b61c9" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M12 17V7M7.5 11.5L12 7l4.5 4.5"></path></svg>
         </button>

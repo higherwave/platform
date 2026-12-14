@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argus: context-driven AI assistant</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -23,7 +24,7 @@ a{color:#1b61c9}a:hover{color:#1a3866}
       <div style="width:28px;height:28px;border-radius:6px;background:#181d26;color:#ffffff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">A</div>
       <div style="font-size:20px;font-weight:500">Argus</div>
     </div>
-    <div style="flex:1;display:flex;align-items:center;gap:10px;color:#9297a0;font-size:16px">
+    <div style="flex:1;display:flex;align-items:center;gap:10px;color:#41454d;font-size:16px">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181d26" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
       <span>Find Anything</span>
     </div>
@@ -51,7 +52,7 @@ a{color:#1b61c9}a:hover{color:#1a3866}
       <section style="background:#181d26;color:#ffffff;padding:28px 48px 32px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px">
         <div style="display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;gap:16px;font-size:14px;font-weight:500;color:#e0e2e6"><span>Home</span><span>/</span><span>Account 216398276959213462</span></div>
-          <div style="display:flex;align-items:center;gap:14px;font-size:32px"><span style="font-weight:400">Account Owner</span><span style="color:#9297a0">|</span><span style="font-weight:500">Pamela Nix</span></div>
+          <h1 style="margin:0;display:flex;align-items:center;gap:14px;font-size:32px;font-weight:400"><span style="font-weight:400">Account Owner</span><span style="color:#9297a0">|</span><span style="font-weight:500">Pamela Nix</span></h1>
           <div style="display:flex;gap:32px;font-size:14px;color:#e0e2e6"><span>6 Account Users</span><span>Account ID <span style="color:#ffffff;font-weight:500">216398276959213462</span></span></div>
         </div>
         <div style="display:flex;gap:12px;padding-top:40px">
@@ -192,7 +193,7 @@ a{color:#1b61c9}a:hover{color:#1a3866}
     </div>
 
     <div style="padding:16px 20px;border-top:1px solid #dddddd;display:flex;gap:8px">
-      <input value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" placeholder="Enter a reply" style="flex:1;height:44px;border:1px solid #dddddd;border-radius:6px;padding:0 14px;font-size:15px;font-family:inherit;color:#181d26;outline:none" style-focus="border-color:#458fff"></input>
+      <input aria-label="Reply" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" placeholder="Enter a reply" style="flex:1;height:44px;border:1px solid #dddddd;border-radius:6px;padding:0 14px;font-size:15px;font-family:inherit;color:#181d26;outline:none" style-focus="border-color:#458fff"></input>
       <div onClick="{{ send }}" style="height:44px;padding:0 18px;border-radius:12px;background:#181d26;color:#ffffff;display:flex;align-items:center;font-size:15px;font-weight:500;cursor:pointer" style-active="background:#0d1218">Send</div>
     </div>
   </aside>

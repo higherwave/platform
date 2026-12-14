@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowline: connect your system</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -10,9 +11,9 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>body{margin:0}::placeholder{color:#9297a0}</style>
+<style>body{margin:0}::placeholder{color:#41454d}</style>
 </helmet>
-<div style="min-height:100vh;background:#ffffff;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#181d26;display:flex;flex-direction:column">
+<main style="min-height:100vh;background:#ffffff;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#181d26;display:flex;flex-direction:column">
   <div style="height:64px;border-bottom:1px solid #dddddd;display:flex;align-items:center;justify-content:space-between;padding:0 32px;flex-shrink:0">
     <div style="font-size:18px;font-weight:600">Flowline <span style="color:#41454d;font-weight:400;font-size:14px;margin-left:8px">Connect your system</span></div>
     <div style="font-size:14px;color:#41454d;cursor:pointer">Exit setup</div>
@@ -40,12 +41,12 @@
     <div style="width:100%;max-width:640px">
 
       <sc-if value="{{ isWelcome }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:32px;font-weight:400;line-height:1.2;margin-bottom:12px">Connect your ordering system</div>
+        <h1 style="margin:0;font-size:32px;font-weight:400;line-height:1.2;margin-bottom:12px">Connect your ordering system</h1>
         <div style="font-size:14px;color:#41454d;margin-bottom:32px;max-width:480px">Orders, ASNs, and invoices will sync automatically once connected. This takes about 10 minutes — you can also do it manually and connect later.</div>
       </sc-if>
 
       <sc-if value="{{ isMethod }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:24px;font-weight:400;margin-bottom:8px">How do you want to connect?</div>
+        <h1 style="margin:0;font-size:24px;font-weight:400;margin-bottom:8px">How do you want to connect?</h1>
         <div style="font-size:14px;color:#41454d;margin-bottom:24px">Choose the method that matches your systems.</div>
         <sc-for list="{{ methods }}" as="m" hint-placeholder-count="4">
           <div onClick="{{ selectMethod }}" data-id="{{ m.id }}" style="{{ m.cardStyle }}">
@@ -59,7 +60,7 @@
       </sc-if>
 
       <sc-if value="{{ isCredentials }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:24px;font-weight:400;margin-bottom:8px">Connect to {{ selectedMethodName }}</div>
+        <h1 style="margin:0;font-size:24px;font-weight:400;margin-bottom:8px">Connect to {{ selectedMethodName }}</h1>
         <div style="font-size:14px;color:#41454d;margin-bottom:24px">Enter your connection details. We'll test the connection before continuing.</div>
         <div style="margin-bottom:20px">
           <div style="font-size:13px;font-weight:500;margin-bottom:6px">Host / endpoint URL</div>
@@ -76,7 +77,7 @@
       </sc-if>
 
       <sc-if value="{{ isMapping }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:24px;font-weight:400;margin-bottom:8px">Map your fields</div>
+        <h1 style="margin:0;font-size:24px;font-weight:400;margin-bottom:8px">Map your fields</h1>
         <div style="font-size:14px;color:#41454d;margin-bottom:24px">We matched most fields automatically from your file headers. Review the rest.</div>
         <div style="border:1px solid #dddddd;border-radius:10px;overflow:hidden">
           <div style="display:grid;grid-template-columns:1fr 24px 1fr;background:#f8fafc;padding:10px 16px;font-size:12px;font-weight:500;color:#41454d">
@@ -85,7 +86,7 @@
           <sc-for list="{{ mappings }}" as="row" hint-placeholder-count="5">
             <div style="display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;padding:12px 16px;border-top:1px solid #dddddd;font-size:14px">
               <div style="color:#333840">{{ row.source }}</div>
-              <div style="color:#9297a0;text-align:center">→</div>
+              <div style="color:#41454d;text-align:center">→</div>
               <div style="{{ row.targetStyle }}">{{ row.target }}</div>
             </div>
           </sc-for>
@@ -93,7 +94,7 @@
       </sc-if>
 
       <sc-if value="{{ isPreview }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:24px;font-weight:400;margin-bottom:8px">Review before import</div>
+        <h1 style="margin:0;font-size:24px;font-weight:400;margin-bottom:8px">Review before import</h1>
         <div style="font-size:14px;color:#41454d;margin-bottom:24px">248 records found. 3 rows need attention.</div>
         <div style="display:flex;gap:12px;margin-bottom:20px">
           <div style="flex:1;background:#f8fafc;border-radius:10px;padding:16px;text-align:center">
@@ -124,7 +125,7 @@
         <div style="width:56px;height:56px;border-radius:9999px;background:#006400;display:flex;align-items:center;justify-content:center;margin-bottom:20px">
           <span style="color:#ffffff;font-size:24px">✓</span>
         </div>
-        <div style="font-size:32px;font-weight:400;margin-bottom:12px">You're connected</div>
+        <h1 style="margin:0;font-size:32px;font-weight:400;margin-bottom:12px">You're connected</h1>
         <div style="font-size:14px;color:#41454d;margin-bottom:24px;max-width:480px">245 SKUs imported and your system is syncing live. New purchase orders will now flow automatically into your ERP.</div>
         <div style="background:#f8fafc;border-radius:10px;padding:20px;max-width:400px">
           <div style="font-size:13px;font-weight:500;margin-bottom:8px">Next steps</div>
@@ -140,7 +141,7 @@
       </div>
     </div>
   </div>
-</div>
+</main>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
@@ -170,7 +171,7 @@ class Component extends DCLogic {
       return {
         num: i + 1, label: this.stepLabels[i], done, showNum: !done,
         dotStyle: `width:28px;height:28px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;background:${done ? '#006400' : (active ? '#181d26' : '#e0e2e6')};color:${active || done ? '#ffffff' : '#41454d'}`,
-        labelStyle: `font-size:12px;color:${active ? '#181d26' : '#9297a0'};font-weight:${active ? '500' : '400'}`,
+        labelStyle: `font-size:12px;color:${active ? '#181d26' : '#41454d'};font-weight:${active ? '500' : '400'}`,
       };
     });
     const methods = this.methods.map(m => {

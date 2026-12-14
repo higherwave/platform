@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform settings</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -11,9 +12,9 @@
 <meta name="design_doc_mode" content="canvas">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&display=swap" rel="stylesheet">
-<style>body{margin:0;background:#e0e2e6;font-family:Haas,Inter,-apple-system,"Segoe UI",sans-serif;color:#181d26;-webkit-font-smoothing:antialiased}a{color:#1b61c9;text-decoration:none}a:hover{color:#1a3866}*{box-sizing:border-box}button{font-family:inherit}</style>
+<style>body{margin:0;background:#e0e2e6;font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:#181d26;-webkit-font-smoothing:antialiased}a{color:#1b61c9;text-decoration:none}a:hover{color:#1a3866}*{box-sizing:border-box}button{font-family:inherit}</style>
 </helmet>
-<div style="display:flex;gap:48px;align-items:flex-start;padding:48px;min-width:max-content">
+<main style="display:flex;gap:48px;align-items:flex-start;padding:48px;min-width:max-content">
 
 <div style="display:flex;flex-direction:column;gap:12px">
 <div style="font-size:14px;font-weight:500;color:#41454d">Desktop · 1280</div>
@@ -57,7 +58,7 @@
                   </div>
                   <div style="display:flex;flex-direction:column;gap:14px">
                     <sc-for list="{{ c.channels }}" as="ch" hint-placeholder-count="3">
-                      <button onClick="{{ ch.toggle }}" role="switch" aria-checked="{{ ch.on }}" style="display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:0;cursor:pointer;font-size:14px;color:#181d26;width:max-content">
+                      <button onClick="{{ ch.toggle }}" role="switch" aria-checked="{{ ch.on }}" style="display:flex;min-height:24px;align-items:center;gap:12px;background:transparent;border:0;padding:0;cursor:pointer;font-size:14px;color:#181d26;width:max-content">
                         <span style="position:relative;width:36px;height:20px;border-radius:9999px;background:{{ ch.track }};transition:background .15s"><span style="position:absolute;top:2px;left:{{ ch.knob }};width:16px;height:16px;border-radius:50%;background:#ffffff;box-shadow:0 1px 2px rgba(24,29,38,.25);transition:left .15s"></span></span>
                         {{ ch.label }}
                       </button>
@@ -73,7 +74,7 @@
                 <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
                   <div style="font-size:14px;font-weight:500;margin-top:20px">Subscribe to updates</div>
                   <form onSubmit="{{ subscribe }}" style="display:flex;gap:12px;margin-top:8px">
-                    <input type="email" required="" placeholder="you@altoui.com" value="{{ email }}" onChange="{{ setEmail }}" style="width:320px;height:44px;padding:12px 16px;border-radius:6px;border:1px solid #dddddd;background:#ffffff;font-size:14px;font-family:inherit;color:#181d26;outline-color:#458fff">
+                    <input aria-label="Email address" type="email" required="" placeholder="you@altoui.com" value="{{ email }}" onChange="{{ setEmail }}" style="width:320px;height:44px;padding:12px 16px;border-radius:6px;border:1px solid #dddddd;background:#ffffff;font-size:14px;font-family:inherit;color:#181d26;outline-color:#458fff">
                     <button type="submit" style="height:44px;padding:0 24px;border-radius:12px;border:0;background:#181d26;color:#ffffff;font-size:16px;font-weight:500;cursor:pointer" style-active="background:#0d1218">Subscribe</button>
                   </form>
                 </sc-if>
@@ -147,7 +148,7 @@
             <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
               <div style="font-size:14px;font-weight:500;margin-top:20px">Subscribe to updates</div>
               <form onSubmit="{{ subscribe }}" style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
-                <input type="email" required="" placeholder="you@altoui.com" value="{{ email }}" onChange="{{ setEmail }}" style="width:100%;height:48px;padding:12px 16px;border-radius:6px;border:1px solid #dddddd;background:#ffffff;font-size:16px;font-family:inherit;color:#181d26;outline-color:#458fff">
+                <input aria-label="Email address" type="email" required="" placeholder="you@altoui.com" value="{{ email }}" onChange="{{ setEmail }}" style="width:100%;height:48px;padding:12px 16px;border-radius:6px;border:1px solid #dddddd;background:#ffffff;font-size:16px;font-family:inherit;color:#181d26;outline-color:#458fff">
                 <button type="submit" style="height:48px;border-radius:12px;border:0;background:#181d26;color:#ffffff;font-size:16px;font-weight:500;cursor:pointer" style-active="background:#0d1218">Subscribe</button>
               </form>
             </sc-if>
@@ -165,7 +166,7 @@
 </div>
 </div>
 
-</div>
+</main>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;toggleColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#181d26&quot;,&quot;options&quot;:[&quot;#181d26&quot;,&quot;#006400&quot;,&quot;#1b61c9&quot;,&quot;#aa2d00&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;showUpdateCard&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
