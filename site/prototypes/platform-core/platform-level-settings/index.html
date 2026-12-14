@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platform settings</title>
 <script src="./support.js"></script>
+<script src="../../shared/computed-styles.js"></script>
 </head>
 <body>
 <x-dc>
@@ -12,54 +13,127 @@
 <meta name="design_doc_mode" content="canvas">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&display=swap" rel="stylesheet">
-<style>body{margin:0;background:#e0e2e6;font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:#181d26;-webkit-font-smoothing:antialiased}a{color:#1b61c9;text-decoration:none}a:hover{color:#1a3866}*{box-sizing:border-box}button{font-family:inherit}</style>
+<style>body{margin:0;background:#e2e8f0;font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:#0f172a;-webkit-font-smoothing:antialiased}a{color:#2563eb;text-decoration:none}a:hover{color:#002d9c}*{box-sizing:border-box}button{font-family:inherit}</style>
+<style>
+/* Moved out of style attributes. */
+.k1.k1{display:flex;gap:48px;align-items:flex-start;padding:48px;min-width:max-content}
+.k2.k2{display:flex;flex-direction:column;gap:12px}
+.k3.k3{font-size:14px;font-weight:500;color:#475569}
+.k4.k4{width:1280px;height:960px;background:#ffffff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.k5.k5{height:40px;flex-shrink:0;background:#f1f5f9;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;padding:0 16px;gap:8px}
+.k6.k6{width:12px;height:12px;border-radius:50%;background:#e2e8f0}
+.k7.k7{flex:1;display:flex;justify-content:center}
+.k8.k8{width:420px;height:24px;border-radius:6px;background:#ffffff;border:1px solid #e2e8f0;font-size:12px;color:#475569;display:flex;align-items:center;justify-content:center}
+.k9.k9{flex:1;overflow:auto}
+.k10.k10{height:64px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;padding:0 48px;gap:40px}
+.k11.k11{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:500}
+.k12.k12{width:10px;height:10px;border-radius:50%;background:#0f172a}
+.k13.k13{display:flex;gap:28px;font-size:14px;color:#475569;flex:1}
+.k14.k14{display:flex;align-items:center;gap:12px}
+.k15.k15{height:40px;padding:0 16px;border-radius:12px;border:1px solid #e2e8f0;background:#ffffff;font-size:14px;font-weight:500;color:#0f172a;display:flex;align-items:center;gap:8px;cursor:pointer}
+.k16.k16{width:40px;height:40px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center}
+.k17.k17{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.k18.k18{width:40px;height:40px;border-radius:50%;background:#f1f5f9;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.k19.k19{padding:48px 48px 64px}
+.k20.k20{margin:0;font-size:32px;font-weight:400;line-height:1.2}
+.k21.k21{height:1px;background:#e2e8f0;margin:24px 0 32px}
+.k22.k22{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}
+.k23.k23{display:flex;flex-direction:column;gap:2px}
+.k24.k24{text-align:left;background:transparent;border:0;padding:10px 16px;font-size:14px;cursor:pointer}
+.k25.k25{background:#f1f5f9;border-radius:12px;padding:32px}
+.k26.k26{margin:0;font-size:20px;font-weight:400;line-height:1.5}
+.k27.k27{margin:4px 0 0;font-size:14px;line-height:1.4;color:#475569}
+.k28.k28{display:flex;flex-direction:column;margin-top:24px}
+.k29.k29{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:48px;padding:24px 0;border-top:1px solid #e2e8f0}
+.k30.k30{font-size:16px;font-weight:500;line-height:1.4}
+.k31.k31{font-size:14px;line-height:1.4;color:#475569;margin-top:4px;text-wrap:pretty}
+.k32.k32{display:flex;flex-direction:column;gap:14px}
+.k33.k33{display:flex;min-height:24px;align-items:center;gap:12px;background:transparent;border:0;padding:0;cursor:pointer;font-size:14px;color:#0f172a;width:max-content}
+.k34.k34{position:relative;width:36px;height:20px;border-radius:9999px;transition:background .15s}
+.k35.k35{position:absolute;top:2px;width:16px;height:16px;border-radius:50%;background:#ffffff;box-shadow:0 1px 2px rgba(15,23,42,.25);transition:left .15s}
+.k36.k36{margin-top:24px;background:#f1f5f9;border-radius:10px;padding:24px}
+.k37.k37{font-size:18px;font-weight:500;line-height:1.4}
+.k38.k38{font-size:14px;color:#475569;margin-top:4px}
+.k39.k39{font-size:14px;font-weight:500;margin-top:20px}
+.k40.k40{display:flex;gap:12px;margin-top:8px}
+.k41.k41{width:320px;height:44px;padding:12px 16px;border-radius:6px;border:1px solid #e2e8f0;background:#ffffff;font-size:14px;font-family:inherit;color:#0f172a;outline-color:#2563eb}
+.k42.k42{height:44px;padding:0 24px;border-radius:12px;border:0;background:#0f172a;color:#ffffff;font-size:16px;font-weight:500;cursor:pointer}
+.k43.k43{margin-top:20px;font-size:14px;color:#198038;font-weight:500}
+.k44.k44{margin:4px 0 0;font-size:14px;color:#475569}
+.k45.k45{width:390px;height:844px;background:#ffffff;border-radius:40px;border:10px solid #0f172a;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.k46.k46{height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:14px;font-weight:500}
+.k47.k47{width:24px;height:11px;border:1.5px solid #0f172a;border-radius:3px}
+.k48.k48{height:56px;flex-shrink:0;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px}
+.k49.k49{width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.k50.k50{flex:1;overflow:auto;position:relative}
+.k51.k51{position:absolute;inset:0;background:#ffffff;z-index:2;padding:8px 20px;display:flex;flex-direction:column}
+.k52.k52{text-align:left;height:56px;border:0;border-bottom:1px solid #e2e8f0;background:transparent;font-size:16px;font-weight:500;color:#0f172a;cursor:pointer}
+.k53.k53{margin-top:24px;height:48px;border-radius:12px;border:1px solid #e2e8f0;background:#ffffff;font-size:16px;font-weight:500;color:#0f172a}
+.k54.k54{padding:24px 20px 40px}
+.k55.k55{position:relative;margin-top:20px}
+.k56.k56{width:100%;height:48px;appearance:none;-webkit-appearance:none;padding:0 44px 0 16px;border-radius:6px;border:1px solid #e2e8f0;background:#ffffff;font-size:16px;font-family:inherit;color:#0f172a}
+.k57.k57{position:absolute;right:16px;top:16px;pointer-events:none}
+.k58.k58{margin:32px 0 0;font-size:20px;font-weight:400;line-height:1.5}
+.k59.k59{display:flex;flex-direction:column;margin-top:20px}
+.k60.k60{padding:20px 0;border-top:1px solid #e2e8f0}
+.k61.k61{font-size:14px;line-height:1.4;color:#475569;margin-top:4px}
+.k62.k62{display:flex;flex-direction:column;margin-top:8px}
+.k63.k63{display:flex;align-items:center;gap:12px;height:44px;background:transparent;border:0;padding:0;cursor:pointer;font-size:16px;color:#0f172a;width:100%}
+.k64.k64{position:relative;width:40px;height:24px;flex-shrink:0;border-radius:9999px;transition:background .15s}
+.k65.k65{position:absolute;top:2px;width:20px;height:20px;border-radius:50%;background:#ffffff;box-shadow:0 1px 2px rgba(15,23,42,.25);transition:left .15s}
+.k66.k66{margin-top:8px;background:#f1f5f9;border-radius:10px;padding:24px 20px}
+.k67.k67{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.k68.k68{width:100%;height:48px;padding:12px 16px;border-radius:6px;border:1px solid #e2e8f0;background:#ffffff;font-size:16px;font-family:inherit;color:#0f172a;outline-color:#2563eb}
+.k69.k69{height:48px;border-radius:12px;border:0;background:#0f172a;color:#ffffff;font-size:16px;font-weight:500;cursor:pointer}
+.k70.k70{margin:32px 0 0;font-size:14px;color:#475569}
+</style>
 </helmet>
-<main style="display:flex;gap:48px;align-items:flex-start;padding:48px;min-width:max-content">
+<main class="k1">
 
-<div style="display:flex;flex-direction:column;gap:12px">
-<div style="font-size:14px;font-weight:500;color:#41454d">Desktop · 1280</div>
-<div style="width:1280px;height:960px;background:#ffffff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(24,29,38,.08)">
-  <div style="height:40px;flex-shrink:0;background:#f8fafc;border-bottom:1px solid #dddddd;display:flex;align-items:center;padding:0 16px;gap:8px">
-    <span style="width:12px;height:12px;border-radius:50%;background:#dddddd"></span><span style="width:12px;height:12px;border-radius:50%;background:#dddddd"></span><span style="width:12px;height:12px;border-radius:50%;background:#dddddd"></span>
-    <div style="flex:1;display:flex;justify-content:center"><div style="width:420px;height:24px;border-radius:6px;background:#ffffff;border:1px solid #dddddd;font-size:12px;color:#41454d;display:flex;align-items:center;justify-content:center">altoui.com</div></div>
+<div class="k2">
+<div class="k3">Desktop · 1280</div>
+<div class="k4">
+  <div class="k5">
+    <span class="k6"></span><span class="k6"></span><span class="k6"></span>
+    <div class="k7"><div class="k8">altoui.com</div></div>
   </div>
-  <div style="flex:1;overflow:auto">
-    <header style="height:64px;border-bottom:1px solid #dddddd;display:flex;align-items:center;padding:0 48px;gap:40px">
-      <div style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:500"><span style="width:10px;height:10px;border-radius:50%;background:#181d26"></span>Alto UI</div>
-      <nav style="display:flex;gap:28px;font-size:14px;color:#333840;flex:1">
+  <div class="k9">
+    <header class="k10">
+      <div class="k11"><span class="k12"></span>Alto UI</div>
+      <nav class="k13">
         <sc-for list="{{ topNav }}" as="t" hint-placeholder-count="6"><span>{{ t }}</span></sc-for>
       </nav>
-      <div style="display:flex;align-items:center;gap:12px">
-        <button style="height:40px;padding:0 16px;border-radius:12px;border:1px solid #dddddd;background:#ffffff;font-size:14px;font-weight:500;color:#181d26;display:flex;align-items:center;gap:8px;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Upgrade now</button>
-        <span style="width:40px;height:40px;border-radius:50%;background:#f8fafc;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181d26" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span>
-        <span style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181d26" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"></path></svg></span>
-        <span style="width:40px;height:40px;border-radius:50%;background:#f5e9d4;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center">OR</span>
+      <div class="k14">
+        <button class="k15"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Upgrade now</button>
+        <span class="k16"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></span>
+        <span class="k17"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"></path></svg></span>
+        <span class="k18">OR</span>
       </div>
     </header>
-    <div style="padding:48px 48px 64px">
-      <h1 style="margin:0;font-size:32px;font-weight:400;line-height:1.2">Settings</h1>
-      <div style="height:1px;background:#dddddd;margin:24px 0 32px"></div>
-      <div style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start">
-        <nav style="display:flex;flex-direction:column;gap:2px">
+    <div class="k19">
+      <h1 class="k20">Settings</h1>
+      <div class="k21"></div>
+      <div class="k22">
+        <nav class="k23">
           <sc-for list="{{ sections }}" as="s" hint-placeholder-count="10">
-            <button onClick="{{ s.select }}" style="text-align:left;background:transparent;border:0;border-left:2px solid {{ s.bar }};padding:10px 16px;font-size:14px;font-weight:{{ s.weight }};color:{{ s.color }};cursor:pointer">{{ s.label }}</button>
+            <button class="k24" onClick="{{ s.select }}" data-css="border-left:2px solid {{ s.bar }};font-weight:{{ s.weight }};color:{{ s.color }}">{{ s.label }}</button>
           </sc-for>
         </nav>
-        <div style="background:#f8fafc;border-radius:12px;padding:32px">
+        <div class="k25">
           <sc-if value="{{ isNotif }}" hint-placeholder-val="{{ true }}">
-            <h2 style="margin:0;font-size:20px;font-weight:400;line-height:1.5">Notification settings</h2>
-            <p style="margin:4px 0 0;font-size:14px;line-height:1.4;color:#333840">We may still send you important notifications about your account outside of your notification settings.</p>
-            <div style="display:flex;flex-direction:column;margin-top:24px">
+            <h2 class="k26">Notification settings</h2>
+            <p class="k27">We may still send you important notifications about your account outside of your notification settings.</p>
+            <div class="k28">
               <sc-for list="{{ categories }}" as="c" hint-placeholder-count="4">
-                <div style="display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:48px;padding:24px 0;border-top:1px solid #dddddd">
+                <div class="k29">
                   <div>
-                    <div style="font-size:16px;font-weight:500;line-height:1.4">{{ c.title }}</div>
-                    <div style="font-size:14px;line-height:1.4;color:#333840;margin-top:4px;text-wrap:pretty">{{ c.desc }}</div>
+                    <div class="k30">{{ c.title }}</div>
+                    <div class="k31">{{ c.desc }}</div>
                   </div>
-                  <div style="display:flex;flex-direction:column;gap:14px">
+                  <div class="k32">
                     <sc-for list="{{ c.channels }}" as="ch" hint-placeholder-count="3">
-                      <button onClick="{{ ch.toggle }}" role="switch" aria-checked="{{ ch.on }}" style="display:flex;min-height:24px;align-items:center;gap:12px;background:transparent;border:0;padding:0;cursor:pointer;font-size:14px;color:#181d26;width:max-content">
-                        <span style="position:relative;width:36px;height:20px;border-radius:9999px;background:{{ ch.track }};transition:background .15s"><span style="position:absolute;top:2px;left:{{ ch.knob }};width:16px;height:16px;border-radius:50%;background:#ffffff;box-shadow:0 1px 2px rgba(24,29,38,.25);transition:left .15s"></span></span>
+                      <button class="k33" onClick="{{ ch.toggle }}" role="switch" aria-checked="{{ ch.on }}">
+                        <span class="k34" data-css="background:{{ ch.track }}"><span class="k35" data-css="left:{{ ch.knob }}"></span></span>
                         {{ ch.label }}
                       </button>
                     </sc-for>
@@ -68,25 +142,25 @@
               </sc-for>
             </div>
             <sc-if value="{{ showUpdate }}" hint-placeholder-val="{{ true }}">
-              <div style="margin-top:24px;background:#f5e9d4;border-radius:10px;padding:24px">
-                <div style="font-size:18px;font-weight:500;line-height:1.4">We’ve just released a new update!</div>
-                <div style="font-size:14px;color:#333840;margin-top:4px">Check out the all new dashboard view. Pages and now load faster.</div>
+              <div class="k36">
+                <div class="k37">We’ve just released a new update!</div>
+                <div class="k38">Check out the all new dashboard view. Pages and now load faster.</div>
                 <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
-                  <div style="font-size:14px;font-weight:500;margin-top:20px">Subscribe to updates</div>
-                  <form onSubmit="{{ subscribe }}" style="display:flex;gap:12px;margin-top:8px">
-                    <input aria-label="Email address" type="email" required="" placeholder="you@altoui.com" value="{{ email }}" onChange="{{ setEmail }}" style="width:320px;height:44px;padding:12px 16px;border-radius:6px;border:1px solid #dddddd;background:#ffffff;font-size:14px;font-family:inherit;color:#181d26;outline-color:#458fff">
-                    <button type="submit" style="height:44px;padding:0 24px;border-radius:12px;border:0;background:#181d26;color:#ffffff;font-size:16px;font-weight:500;cursor:pointer" style-active="background:#0d1218">Subscribe</button>
+                  <div class="k39">Subscribe to updates</div>
+                  <form class="k40" onSubmit="{{ subscribe }}">
+                    <input class="k41" aria-label="Email address" type="email" required="" placeholder="you@altoui.com" value="{{ email }}" onChange="{{ setEmail }}">
+                    <button class="k42" type="submit" style-active="background:#0f172a">Subscribe</button>
                   </form>
                 </sc-if>
                 <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
-                  <div style="margin-top:20px;font-size:14px;color:#006400;font-weight:500">Subscribed as {{ email }}.</div>
+                  <div class="k43">Subscribed as {{ email }}.</div>
                 </sc-if>
               </div>
             </sc-if>
           </sc-if>
           <sc-if value="{{ notNotif }}" hint-placeholder-val="{{ false }}">
-            <h2 style="margin:0;font-size:20px;font-weight:400;line-height:1.5">{{ section }}</h2>
-            <p style="margin:4px 0 0;font-size:14px;color:#41454d">Not included in this prototype. Select Notifications.</p>
+            <h2 class="k26">{{ section }}</h2>
+            <p class="k44">Not included in this prototype. Select Notifications.</p>
           </sc-if>
         </div>
       </div>
@@ -95,45 +169,45 @@
 </div>
 </div>
 
-<div style="display:flex;flex-direction:column;gap:12px">
-<div style="font-size:14px;font-weight:500;color:#41454d">Mobile · 390</div>
-<div style="width:390px;height:844px;background:#ffffff;border-radius:40px;border:10px solid #181d26;overflow:hidden;position:relative;display:flex;flex-direction:column">
-  <div style="height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:14px;font-weight:500"><span>9:41</span><span style="width:24px;height:11px;border:1.5px solid #181d26;border-radius:3px"></span></div>
-  <header style="height:56px;flex-shrink:0;border-bottom:1px solid #dddddd;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px">
-    <div style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:500"><span style="width:10px;height:10px;border-radius:50%;background:#181d26"></span>Alto UI</div>
-    <button onClick="{{ toggleMenu }}" aria-label="Menu" style="width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#181d26" stroke-width="1.8" stroke-linecap="round"><path d="{{ menuIcon }}"></path></svg>
+<div class="k2">
+<div class="k3">Mobile · 390</div>
+<div class="k45">
+  <div class="k46"><span>9:41</span><span class="k47"></span></div>
+  <header class="k48">
+    <div class="k11"><span class="k12"></span>Alto UI</div>
+    <button class="k49" onClick="{{ toggleMenu }}" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"><path d="{{ menuIcon }}"></path></svg>
     </button>
   </header>
-  <div style="flex:1;overflow:auto;position:relative">
+  <div class="k50">
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:absolute;inset:0;background:#ffffff;z-index:2;padding:8px 20px;display:flex;flex-direction:column">
+      <div class="k51">
         <sc-for list="{{ topNav }}" as="t" hint-placeholder-count="6">
-          <button onClick="{{ toggleMenu }}" style="text-align:left;height:56px;border:0;border-bottom:1px solid #dddddd;background:transparent;font-size:16px;font-weight:500;color:#181d26;cursor:pointer">{{ t }}</button>
+          <button class="k52" onClick="{{ toggleMenu }}">{{ t }}</button>
         </sc-for>
-        <button style="margin-top:24px;height:48px;border-radius:12px;border:1px solid #dddddd;background:#ffffff;font-size:16px;font-weight:500;color:#181d26">Upgrade now</button>
+        <button class="k53">Upgrade now</button>
       </div>
     </sc-if>
-    <div style="padding:24px 20px 40px">
-      <h1 style="margin:0;font-size:32px;font-weight:400;line-height:1.2">Settings</h1>
-      <div style="position:relative;margin-top:20px">
-        <select value="{{ section }}" onChange="{{ onSelect }}" style="width:100%;height:48px;appearance:none;-webkit-appearance:none;padding:0 44px 0 16px;border-radius:6px;border:1px solid #dddddd;background:#ffffff;font-size:16px;font-family:inherit;color:#181d26">
+    <div class="k54">
+      <h1 class="k20">Settings</h1>
+      <div class="k55">
+        <select class="k56" value="{{ section }}" onChange="{{ onSelect }}">
           <sc-for list="{{ sections }}" as="s" hint-placeholder-count="10"><option value="{{ s.label }}">{{ s.label }}</option></sc-for>
         </select>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#181d26" stroke-width="2" style="position:absolute;right:16px;top:16px;pointer-events:none"><path d="m6 9 6 6 6-6"></path></svg>
+        <svg class="k57" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg>
       </div>
       <sc-if value="{{ isNotif }}" hint-placeholder-val="{{ true }}">
-        <h2 style="margin:32px 0 0;font-size:20px;font-weight:400;line-height:1.5">Notification settings</h2>
-        <p style="margin:4px 0 0;font-size:14px;line-height:1.4;color:#333840">We may still send you important notifications about your account outside of your settings.</p>
-        <div style="display:flex;flex-direction:column;margin-top:20px">
+        <h2 class="k58">Notification settings</h2>
+        <p class="k27">We may still send you important notifications about your account outside of your settings.</p>
+        <div class="k59">
           <sc-for list="{{ categories }}" as="c" hint-placeholder-count="4">
-            <div style="padding:20px 0;border-top:1px solid #dddddd">
-              <div style="font-size:16px;font-weight:500;line-height:1.4">{{ c.title }}</div>
-              <div style="font-size:14px;line-height:1.4;color:#333840;margin-top:4px">{{ c.descM }}</div>
-              <div style="display:flex;flex-direction:column;margin-top:8px">
+            <div class="k60">
+              <div class="k30">{{ c.title }}</div>
+              <div class="k61">{{ c.descM }}</div>
+              <div class="k62">
                 <sc-for list="{{ c.channels }}" as="ch" hint-placeholder-count="3">
-                  <button onClick="{{ ch.toggle }}" role="switch" aria-checked="{{ ch.on }}" style="display:flex;align-items:center;gap:12px;height:44px;background:transparent;border:0;padding:0;cursor:pointer;font-size:16px;color:#181d26;width:100%">
-                    <span style="position:relative;width:40px;height:24px;flex-shrink:0;border-radius:9999px;background:{{ ch.track }};transition:background .15s"><span style="position:absolute;top:2px;left:{{ ch.knobM }};width:20px;height:20px;border-radius:50%;background:#ffffff;box-shadow:0 1px 2px rgba(24,29,38,.25);transition:left .15s"></span></span>
+                  <button class="k63" onClick="{{ ch.toggle }}" role="switch" aria-checked="{{ ch.on }}">
+                    <span class="k64" data-css="background:{{ ch.track }}"><span class="k65" data-css="left:{{ ch.knobM }}"></span></span>
                     {{ ch.label }}
                   </button>
                 </sc-for>
@@ -142,24 +216,24 @@
           </sc-for>
         </div>
         <sc-if value="{{ showUpdate }}" hint-placeholder-val="{{ true }}">
-          <div style="margin-top:8px;background:#f5e9d4;border-radius:10px;padding:24px 20px">
-            <div style="font-size:18px;font-weight:500;line-height:1.4">We’ve just released a new update!</div>
-            <div style="font-size:14px;line-height:1.4;color:#333840;margin-top:4px">Check out the all new dashboard view. Pages and now load faster.</div>
+          <div class="k66">
+            <div class="k37">We’ve just released a new update!</div>
+            <div class="k61">Check out the all new dashboard view. Pages and now load faster.</div>
             <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
-              <div style="font-size:14px;font-weight:500;margin-top:20px">Subscribe to updates</div>
-              <form onSubmit="{{ subscribe }}" style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
-                <input aria-label="Email address" type="email" required="" placeholder="you@altoui.com" value="{{ email }}" onChange="{{ setEmail }}" style="width:100%;height:48px;padding:12px 16px;border-radius:6px;border:1px solid #dddddd;background:#ffffff;font-size:16px;font-family:inherit;color:#181d26;outline-color:#458fff">
-                <button type="submit" style="height:48px;border-radius:12px;border:0;background:#181d26;color:#ffffff;font-size:16px;font-weight:500;cursor:pointer" style-active="background:#0d1218">Subscribe</button>
+              <div class="k39">Subscribe to updates</div>
+              <form class="k67" onSubmit="{{ subscribe }}">
+                <input class="k68" aria-label="Email address" type="email" required="" placeholder="you@altoui.com" value="{{ email }}" onChange="{{ setEmail }}">
+                <button class="k69" type="submit" style-active="background:#0f172a">Subscribe</button>
               </form>
             </sc-if>
             <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
-              <div style="margin-top:20px;font-size:14px;color:#006400;font-weight:500">Subscribed as {{ email }}.</div>
+              <div class="k43">Subscribed as {{ email }}.</div>
             </sc-if>
           </div>
         </sc-if>
       </sc-if>
       <sc-if value="{{ notNotif }}" hint-placeholder-val="{{ false }}">
-        <p style="margin:32px 0 0;font-size:14px;color:#41454d">{{ section }} isn’t included in this prototype. Select Notifications.</p>
+        <p class="k70">{{ section }} isn’t included in this prototype. Select Notifications.</p>
       </sc-if>
     </div>
   </div>
@@ -168,7 +242,7 @@
 
 </main>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;toggleColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#181d26&quot;,&quot;options&quot;:[&quot;#181d26&quot;,&quot;#006400&quot;,&quot;#1b61c9&quot;,&quot;#aa2d00&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;showUpdateCard&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;toggleColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#0f172a&quot;,&quot;options&quot;:[&quot;#0f172a&quot;,&quot;#198038&quot;,&quot;#2563eb&quot;,&quot;#9f1853&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;showUpdateCard&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
   state = {
     prefs: {
@@ -189,14 +263,14 @@ class Component extends DCLogic {
     this.setState(s => ({ prefs: { ...s.prefs, [id]: { ...s.prefs[id], [ch]: !s.prefs[id][ch] } } }));
   }
   renderVals() {
-    const accent = this.props.toggleColor ?? '#181d26';
+    const accent = this.props.toggleColor ?? '#0f172a';
     const { prefs, section, menuOpen, email, subscribed } = this.state;
     const labels = ['My details','Profile','Password','Team','Plan','Billing','Email','Notifications','Integrations','API'];
     return {
       topNav: ['Home','Dashboard','Projects','Tasks','Reporting','Users'],
       sections: labels.map(l => {
         const a = l === section;
-        return { label: l, select: () => this.setState({ section: l }), bar: a ? accent : 'transparent', color: a ? accent : '#333840', weight: a ? 500 : 400 };
+        return { label: l, select: () => this.setState({ section: l }), bar: a ? accent : 'transparent', color: a ? accent : '#475569', weight: a ? 500 : 400 };
       }),
       section, isNotif: section === 'Notifications', notNotif: section !== 'Notifications',
       onSelect: e => this.setState({ section: e.target.value }),
@@ -204,7 +278,7 @@ class Component extends DCLogic {
         ...c,
         channels: ['Push','Email','SMS'].map(ch => {
           const on = prefs[c.id][ch];
-          return { label: ch, on, toggle: () => this.toggle(c.id, ch), track: on ? accent : '#e0e2e6', knob: on ? '18px' : '2px', knobM: on ? '18px' : '2px' };
+          return { label: ch, on, toggle: () => this.toggle(c.id, ch), track: on ? accent : '#e2e8f0', knob: on ? '18px' : '2px', knobM: on ? '18px' : '2px' };
         }),
       })),
       showUpdate: this.props.showUpdateCard ?? true,

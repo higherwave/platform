@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interchange: double-sided marketplace</title>
 <script src="./support.js"></script>
+<script src="../../shared/computed-styles.js"></script>
 </head>
 <body>
 <x-dc>
@@ -12,139 +13,339 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,475;14..32,500;14..32,600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#ffffff;color:#333840;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:#1b61c9;text-decoration:none}a:hover{color:#1a3866}
+body{margin:0;background:#ffffff;color:#475569;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#2563eb;text-decoration:none}a:hover{color:#002d9c}
 *{box-sizing:border-box}
 input,textarea,select,button{font-family:inherit}
 </style>
+<style>
+/* Moved out of style attributes. */
+.k1.k1{min-height:100vh;background:#ffffff;display:flex;flex-direction:column}
+.k2.k2{height:64px;border-bottom:1px solid #e2e8f0;background:#ffffff;position:sticky;top:0;z-index:20}
+.k3.k3{max-width:1280px;margin:0 auto;padding:0 48px;height:100%;display:flex;align-items:center;gap:40px}
+.k4.k4{display:flex;align-items:center;gap:10px;cursor:pointer}
+.k5.k5{display:grid;grid-template-columns:9px 9px;gap:2px}
+.k6.k6{width:9px;height:9px;border-radius:2px;background:#9f1853}
+.k7.k7{width:9px;height:9px;border-radius:2px;background:#fa4d56}
+.k8.k8{width:9px;height:9px;border-radius:2px;background:#005d5d}
+.k9.k9{width:9px;height:9px;border-radius:2px;background:#d0e2ff}
+.k10.k10{font-size:18px;font-weight:500;color:#0f172a}
+.k11.k11{display:flex;align-items:stretch;gap:28px;height:64px}
+.k12.k12{display:flex;align-items:center;font-size:14px;font-weight:500;color:#0f172a;border-bottom:2px solid #0f172a;padding-top:2px;cursor:pointer}
+.k13.k13{margin-left:6px;font-size:12px;background:#0f172a;color:#ffffff;border-radius:9999px;padding:1px 7px}
+.k14.k14{display:flex;align-items:center;font-size:14px;color:#475569;border-bottom:2px solid transparent;padding-top:2px;cursor:pointer}
+.k15.k15{margin-left:6px;font-size:12px;background:#e2e8f0;color:#0f172a;border-radius:9999px;padding:1px 7px}
+.k16.k16{margin-left:auto;display:flex;align-items:center;gap:16px}
+.k17.k17{text-align:right}
+.k18.k18{font-size:14px;font-weight:500;color:#0f172a}
+.k19.k19{font-size:12px;color:#475569}
+.k20.k20{width:36px;height:36px;border-radius:50%;background:#0f172a;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500}
+.k21.k21{background:#ffffff;color:#0f172a;border:1px solid #e2e8f0;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer}
+.k22.k22{max-width:1280px;width:100%;margin:0 auto;padding:96px 48px}
+.k23.k23{max-width:640px}
+.k24.k24{margin:0;font-size:40px;font-weight:400;line-height:1.2;color:#0f172a}
+.k25.k25{margin:16px 0 0;font-size:18px;line-height:1.5;color:#475569;text-wrap:pretty}
+.k26.k26{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:56px}
+.k27.k27{background:#9f1853;color:#ffffff;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:20px;min-height:380px}
+.k28.k28{font-size:14px;font-weight:500;letter-spacing:0.16px}
+.k29.k29{font-size:28px;line-height:1.2}
+.k30.k30{font-size:14px;line-height:1.5;color:#ffffff}
+.k31.k31{margin-top:auto;display:flex;align-items:center;gap:12px}
+.k32.k32{width:36px;height:36px;border-radius:50%;background:#ffffff;color:#9f1853;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500}
+.k33.k33{font-size:14px;font-weight:500}
+.k34.k34{font-size:12px}
+.k35.k35{background:#ffffff;color:#0f172a;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer;text-align:left}
+.k36.k36{background:#005d5d;color:#ffffff;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:20px;min-height:380px}
+.k37.k37{width:36px;height:36px;border-radius:50%;background:#ffffff;color:#005d5d;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500}
+.k38.k38{background:#0f172a;color:#ffffff;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:20px;min-height:380px}
+.k39.k39{width:36px;height:36px;border-radius:50%;background:#ffffff;color:#0f172a;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500}
+.k40.k40{max-width:1280px;width:100%;margin:0 auto;padding:72px 48px 96px}
+.k41.k41{margin:0;font-size:40px;font-weight:400;line-height:1.2;color:#0f172a;max-width:720px}
+.k42.k42{margin-top:24px;max-width:560px;position:relative}
+.k43.k43{width:100%;height:48px;border:1px solid #e2e8f0;border-radius:6px;padding:12px 16px;font-size:15px;color:#0f172a;outline:none;background:#ffffff}
+.k44.k44{margin-top:48px;background:#9f1853;color:#ffffff;border-radius:12px;padding:48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.k45.k45{display:flex;flex-direction:column;gap:16px;max-width:560px}
+.k46.k46{font-size:32px;line-height:1.2}
+.k47.k47{font-size:14px;line-height:1.5}
+.k48.k48{background:#ffffff;color:#0f172a;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer}
+.k49.k49{width:160px;height:160px;border-radius:12px;background:#ffffff;color:#9f1853;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:500}
+.k50.k50{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;margin-top:56px}
+.k51.k51{display:flex;flex-direction:column;gap:2px}
+.k52.k52{font-size:12px;font-weight:500;color:#475569;letter-spacing:0.16px;margin-bottom:10px}
+.k53.k53{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:6px;background:#f1f5f9;font-size:14px;font-weight:500;color:#0f172a;cursor:pointer}
+.k54.k54{font-size:12px;background:#0f172a;color:#ffffff;border-radius:9999px;padding:1px 7px}
+.k55.k55{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:6px;font-size:14px;color:#475569;cursor:pointer}
+.k56.k56{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.k57.k57{font-size:24px;color:#0f172a;letter-spacing:0.12px}
+.k58.k58{font-size:14px;color:#475569}
+.k59.k59{background:#f1f5f9;border-radius:10px;padding:24px;font-size:15px;color:#0f172a}
+.k60.k60{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.k61.k61{border:1px solid #e2e8f0;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;cursor:pointer;background:#ffffff}
+.k62.k62{display:flex;align-items:center;gap:12px}
+.k63.k63{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;flex-shrink:0}
+.k64.k64{min-width:0}
+.k65.k65{font-size:16px;font-weight:500;color:#0f172a}
+.k66.k66{font-size:13px;color:#475569}
+.k67.k67{font-size:14px;line-height:1.45;color:#475569;text-wrap:pretty;flex:1}
+.k68.k68{display:flex;align-items:center;gap:12px;font-size:13px;color:#475569}
+.k69.k69{margin-left:auto;color:#198038;font-weight:500}
+.k70.k70{max-width:1280px;width:100%;margin:0 auto;padding:40px 48px 96px}
+.k71.k71{font-size:14px;color:#2563eb;cursor:pointer;display:inline-block}
+.k72.k72{display:flex;align-items:center;gap:24px;margin-top:32px;flex-wrap:wrap}
+.k73.k73{width:88px;height:88px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:500}
+.k74.k74{flex:1;min-width:240px}
+.k75.k75{margin-top:6px;font-size:15px;color:#475569}
+.k76.k76{display:flex;gap:12px}
+.k77.k77{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:#198038;padding:0 12px}
+.k78.k78{width:8px;height:8px;border-radius:50%;background:#198038}
+.k79.k79{background:#ffffff;color:#0f172a;border:1px solid #e2e8f0;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer}
+.k80.k80{background:#0f172a;color:#ffffff;border:none;border-radius:12px;padding:16px 28px;font-size:16px;font-weight:500;cursor:pointer}
+.k81.k81{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;margin-top:48px;align-items:start}
+.k82.k82{display:flex;flex-direction:column;gap:40px}
+.k83.k83{margin:12px 0 0;font-size:16px;line-height:1.6;color:#475569;max-width:680px;text-wrap:pretty}
+.k84.k84{font-size:20px;color:#0f172a}
+.k85.k85{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.k86.k86{display:flex;gap:12px;font-size:15px;line-height:1.5;color:#475569}
+.k87.k87{color:#198038}
+.k88.k88{background:#f1f5f9;border-radius:10px;padding:24px}
+.k89.k89{font-size:14px;color:#475569;margin-top:4px}
+.k90.k90{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.k91.k91{display:flex;align-items:center;gap:10px;font-size:15px;color:#0f172a}
+.k92.k92{width:6px;height:6px;border-radius:50%;background:#0f172a}
+.k93.k93{font-size:12px;font-weight:500;color:#9f1853;border:1px solid #fa4d56;border-radius:6px;padding:1px 7px;background:#ffffff}
+.k94.k94{background:#f1f5f9;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.k95.k95{font-size:16px;font-weight:500;color:#0f172a;margin-top:2px}
+.k96.k96{height:1px;background:#e2e8f0}
+.k97.k97{font-size:14px;display:inline-block;margin-top:4px}
+.k98.k98{margin-top:8px;font-size:16px;color:#475569}
+.k99.k99{margin-top:40px;background:#f1f5f9;border-radius:10px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.k100.k100{font-size:16px;color:#0f172a}
+.k101.k101{background:#ffffff;color:#0f172a;border:1px solid #e2e8f0;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:500;cursor:pointer}
+.k102.k102{margin-top:40px;border-top:1px solid #e2e8f0}
+.k103.k103{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr) auto;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid #e2e8f0}
+.k104.k104{display:flex;align-items:center;gap:14px;cursor:pointer}
+.k105.k105{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex-shrink:0}
+.k106.k106{font-size:14px;color:#475569}
+.k107.k107{display:flex;align-items:center;gap:8px;font-size:14px;color:#198038;font-weight:500}
+.k108.k108{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.k109.k109{font-size:14px;font-weight:500;color:#475569}
+.k110.k110{margin:6px 0 0;font-size:40px;font-weight:400;line-height:1.2;color:#0f172a}
+.k111.k111{background:#0f172a;color:#ffffff;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer}
+.k112.k112{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:40px}
+.k113.k113{border:1px solid #e2e8f0;border-radius:10px;padding:24px}
+.k114.k114{font-size:32px;color:#0f172a;margin-top:8px;line-height:1.2}
+.k115.k115{margin-top:20px;background:#f1f5f9;border-radius:10px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.k116.k116{font-size:15px;color:#0f172a}
+.k117.k117{font-size:14px;color:#2563eb;cursor:pointer}
+.k118.k118{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.k119.k119{background:#f1f5f9;border-radius:12px;padding:32px}
+.k120.k120{display:flex;justify-content:space-between;align-items:baseline}
+.k121.k121{display:flex;align-items:flex-end;gap:10px;height:200px;margin-top:28px}
+.k122.k122{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.k123.k123{font-size:11px;color:#475569}
+.k124.k124{width:100%;border-radius:4px 4px 0 0}
+.k125.k125{background:#005d5d;color:#ffffff;border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.k126.k126{font-size:22px;line-height:1.35}
+.k127.k127{font-size:14px;margin-top:auto}
+.k128.k128{font-size:24px;color:#0f172a;letter-spacing:0.12px;margin-top:56px}
+.k129.k129{margin-top:16px;border-top:1px solid #e2e8f0}
+.k130.k130{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:16px 0;border-bottom:1px solid #e2e8f0}
+.k131.k131{display:flex;align-items:center;gap:14px}
+.k132.k132{font-size:12px;font-weight:500;border-radius:6px;padding:2px 8px}
+.k133.k133{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:40px}
+.k134.k134{border:1px solid #e2e8f0;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.k135.k135{display:flex;justify-content:space-between;align-items:flex-start}
+.k136.k136{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:500}
+.k137.k137{font-size:14px;color:#475569;margin-top:4px;line-height:1.45}
+.k138.k138{margin-top:auto;padding-top:12px;border-top:1px solid #e2e8f0;font-size:13px;color:#475569}
+.k139.k139{margin:24px 0 0;font-size:40px;font-weight:400;line-height:1.2;color:#0f172a}
+.k140.k140{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;margin-top:40px;align-items:start}
+.k141.k141{display:flex;flex-direction:column;gap:24px}
+.k142.k142{display:flex;flex-direction:column;gap:8px}
+.k143.k143{height:44px;border:1px solid #e2e8f0;border-radius:6px;padding:12px 16px;font-size:14px;color:#0f172a;outline:none}
+.k144.k144{height:44px;border:1px solid #e2e8f0;border-radius:6px;padding:0 12px;font-size:14px;color:#0f172a;background:#ffffff}
+.k145.k145{border:1px solid #e2e8f0;border-radius:6px;padding:12px 16px;font-size:14px;line-height:1.5;color:#0f172a;outline:none;resize:vertical}
+.k146.k146{border:1px solid #e2e8f0;border-radius:10px}
+.k147.k147{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #e2e8f0;cursor:pointer;font-size:14px;color:#0f172a}
+.k148.k148{width:18px;height:18px;border-radius:4px;background:#0f172a;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.k149.k149{width:18px;height:18px;border-radius:4px;border:1px solid #7d8ba0}
+.k150.k150{margin-left:auto;font-size:12px;color:#9f1853}
+.k151.k151{display:flex;gap:8px}
+.k152.k152{padding:10px 18px;border-radius:10px;border:1px solid #0f172a;background:#0f172a;color:#ffffff;font-size:14px;font-weight:500;cursor:pointer}
+.k153.k153{padding:10px 18px;border-radius:10px;border:1px solid #e2e8f0;color:#0f172a;font-size:14px;font-weight:500;cursor:pointer}
+.k154.k154{display:flex;gap:12px;margin-top:8px}
+.k155.k155{position:sticky;top:96px;display:flex;flex-direction:column;gap:12px}
+.k156.k156{font-size:13px;font-weight:500;color:#475569;letter-spacing:0.16px}
+.k157.k157{background:#d0e2ff;border-radius:12px;padding:24px}
+.k158.k158{border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;background:#ffffff}
+.k159.k159{width:44px;height:44px;border-radius:10px;background:#d0e2ff;color:#0f172a;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500}
+.k160.k160{font-size:14px;line-height:1.45;color:#475569}
+.k161.k161{display:flex;gap:12px;font-size:13px;color:#475569}
+.k162.k162{margin-top:40px;background:#f1f5f9;border-radius:10px;padding:24px;font-size:16px;color:#0f172a}
+.k163.k163{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;margin-top:40px;align-items:start}
+.k164.k164{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;cursor:pointer}
+.k165.k165{min-width:0;flex:1}
+.k166.k166{font-size:15px;font-weight:500;color:#0f172a}
+.k167.k167{width:8px;height:8px;border-radius:50%;background:#9f1853}
+.k168.k168{border:1px solid #e2e8f0;border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:28px}
+.k169.k169{display:flex;align-items:center;gap:18px}
+.k170.k170{width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500}
+.k171.k171{font-size:24px;color:#0f172a}
+.k172.k172{font-size:14px;color:#475569;margin-top:2px}
+.k173.k173{margin:8px 0 0;font-size:15px;line-height:1.6;color:#475569;text-wrap:pretty}
+.k174.k174{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.k175.k175{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.k176.k176{display:flex;align-items:center;gap:10px;font-size:14px;color:#0f172a}
+.k177.k177{background:#f1f5f9;border-radius:10px;padding:24px}
+.k178.k178{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.k179.k179{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;font-size:14px;color:#0f172a}
+.k180.k180{width:18px;height:18px;border-radius:4px;background:#198038;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.k181.k181{width:18px;height:18px;border-radius:4px;border:1px solid #7d8ba0;background:#ffffff}
+.k182.k182{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.k183.k183{background:#e2e8f0;color:#475569;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:not-allowed}
+.k184.k184{margin-top:40px}
+.k185.k185{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;padding:0 0 12px;border-bottom:1px solid #e2e8f0;font-size:13px;font-weight:500;color:#475569}
+.k186.k186{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:14px 0;border-bottom:1px solid #e2e8f0;font-size:14px;color:#475569}
+.k187.k187{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.k188.k188{font-weight:500;color:#0f172a}
+.k189.k189{position:fixed;inset:0;background:rgba(15,23,42,0.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:24px}
+.k190.k190{background:#ffffff;border-radius:12px;padding:32px;max-width:480px;width:100%;display:flex;flex-direction:column;gap:20px}
+.k191.k191{font-size:20px;color:#0f172a;line-height:1.3}
+.k192.k192{display:flex;flex-direction:column;gap:10px}
+.k193.k193{display:flex;gap:10px;font-size:15px;color:#0f172a}
+.k194.k194{display:flex;gap:12px;justify-content:flex-end}
+.k195.k195{background:#ffffff;color:#0f172a;border:1px solid #e2e8f0;border-radius:12px;padding:14px 20px;font-size:15px;font-weight:500;cursor:pointer}
+.k196.k196{background:#0f172a;color:#ffffff;border:none;border-radius:12px;padding:14px 20px;font-size:15px;font-weight:500;cursor:pointer}
+.k197.k197{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#0f172a;color:#ffffff;border-radius:12px;padding:14px 22px;font-size:15px;font-weight:500;z-index:60}
+</style>
 </helmet>
-<main style="min-height:100vh;background:#ffffff;display:flex;flex-direction:column">
-  <div style="height:64px;border-bottom:1px solid #dddddd;background:#ffffff;position:sticky;top:0;z-index:20">
-    <div style="max-width:1280px;margin:0 auto;padding:0 48px;height:100%;display:flex;align-items:center;gap:40px">
-      <div style="display:flex;align-items:center;gap:10px;cursor:pointer" onClick="{{ onHome }}">
-        <div style="display:grid;grid-template-columns:9px 9px;gap:2px">
-          <div style="width:9px;height:9px;border-radius:2px;background:#aa2d00"></div>
-          <div style="width:9px;height:9px;border-radius:2px;background:#fcab79"></div>
-          <div style="width:9px;height:9px;border-radius:2px;background:#0a2e0e"></div>
-          <div style="width:9px;height:9px;border-radius:2px;background:#a8d8c4"></div>
+<main class="k1">
+  <div class="k2">
+    <div class="k3">
+      <div class="k4" onClick="{{ onHome }}">
+        <div class="k5">
+          <div class="k6"></div>
+          <div class="k7"></div>
+          <div class="k8"></div>
+          <div class="k9"></div>
         </div>
-        <div style="font-size:18px;font-weight:500;color:#181d26">Interchange</div>
+        <div class="k10">Interchange</div>
       </div>
       <sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;align-items:stretch;gap:28px;height:64px">
+        <div class="k11">
           <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="2">
             <sc-if value="{{ n.active }}">
-              <div style="display:flex;align-items:center;font-size:14px;font-weight:500;color:#181d26;border-bottom:2px solid #181d26;padding-top:2px;cursor:pointer" onClick="{{ n.onClick }}">{{ n.label }}<sc-if value="{{ n.hasCount }}"><span style="margin-left:6px;font-size:12px;background:#181d26;color:#ffffff;border-radius:9999px;padding:1px 7px">{{ n.count }}</span></sc-if></div>
+              <div class="k12" onClick="{{ n.onClick }}">{{ n.label }}<sc-if value="{{ n.hasCount }}"><span class="k13">{{ n.count }}</span></sc-if></div>
             </sc-if>
             <sc-if value="{{ n.inactive }}">
-              <div style="display:flex;align-items:center;font-size:14px;color:#41454d;border-bottom:2px solid transparent;padding-top:2px;cursor:pointer" onClick="{{ n.onClick }}">{{ n.label }}<sc-if value="{{ n.hasCount }}"><span style="margin-left:6px;font-size:12px;background:#e0e2e6;color:#181d26;border-radius:9999px;padding:1px 7px">{{ n.count }}</span></sc-if></div>
+              <div class="k14" onClick="{{ n.onClick }}">{{ n.label }}<sc-if value="{{ n.hasCount }}"><span class="k15">{{ n.count }}</span></sc-if></div>
             </sc-if>
           </sc-for>
         </div>
-        <div style="margin-left:auto;display:flex;align-items:center;gap:16px">
-          <div style="text-align:right">
-            <div style="font-size:14px;font-weight:500;color:#181d26">{{ persona.name }}</div>
-            <div style="font-size:12px;color:#41454d">{{ persona.title }} · {{ persona.org }}</div>
+        <div class="k16">
+          <div class="k17">
+            <div class="k18">{{ persona.name }}</div>
+            <div class="k19">{{ persona.title }} · {{ persona.org }}</div>
           </div>
-          <div style="width:36px;height:36px;border-radius:50%;background:#181d26;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">{{ persona.initials }}</div>
-          <button onClick="{{ onLogout }}" style="background:#ffffff;color:#181d26;border:1px solid #dddddd;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer">Switch account</button>
+          <div class="k20">{{ persona.initials }}</div>
+          <button class="k21" onClick="{{ onLogout }}">Switch account</button>
         </div>
       </sc-if>
     </div>
   </div>
 
   <sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ true }}">
-    <div style="max-width:1280px;width:100%;margin:0 auto;padding:96px 48px">
-      <div style="max-width:640px">
-        <h1 style="margin:0;font-size:40px;font-weight:400;line-height:1.2;color:#181d26">Sign in to Interchange</h1>
-        <p style="margin:16px 0 0;font-size:18px;line-height:1.5;color:#333840;text-wrap:pretty">The integration marketplace for workspace teams and the partners who build for them. Choose an account to see its view.</p>
+    <div class="k22">
+      <div class="k23">
+        <h1 class="k24">Sign in to Interchange</h1>
+        <p class="k25">The integration marketplace for workspace teams and the partners who build for them. Choose an account to see its view.</p>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:56px">
-        <div style="background:#aa2d00;color:#ffffff;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:20px;min-height:380px">
-          <div style="font-size:14px;font-weight:500;letter-spacing:0.16px">Customer</div>
-          <div style="font-size:28px;line-height:1.2">Find and install integrations for your workspace</div>
-          <div style="font-size:14px;line-height:1.5;color:#ffffff">Browse the catalog, review permissions, and manage what's connected.</div>
-          <div style="margin-top:auto;display:flex;align-items:center;gap:12px">
-            <div style="width:36px;height:36px;border-radius:50%;background:#ffffff;color:#aa2d00;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">MC</div>
-            <div><div style="font-size:14px;font-weight:500">Maya Chen</div><div style="font-size:12px">Workspace admin · Acme Logistics</div></div>
+      <div class="k26">
+        <div class="k27">
+          <div class="k28">Customer</div>
+          <div class="k29">Find and install integrations for your workspace</div>
+          <div class="k30">Browse the catalog, review permissions, and manage what's connected.</div>
+          <div class="k31">
+            <div class="k32">MC</div>
+            <div><div class="k33">Maya Chen</div><div class="k34">Workspace admin · Acme Logistics</div></div>
           </div>
-          <button onClick="{{ asCustomer }}" style="background:#ffffff;color:#181d26;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer;text-align:left">Continue as Maya</button>
+          <button class="k35" onClick="{{ asCustomer }}">Continue as Maya</button>
         </div>
-        <div style="background:#0a2e0e;color:#ffffff;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:20px;min-height:380px">
-          <div style="font-size:14px;font-weight:500;letter-spacing:0.16px">Partner</div>
-          <div style="font-size:28px;line-height:1.2">Publish integrations and track how they perform</div>
-          <div style="font-size:14px;line-height:1.5;color:#ffffff">Create listings, submit them for review, and follow installs and ratings.</div>
-          <div style="margin-top:auto;display:flex;align-items:center;gap:12px">
-            <div style="width:36px;height:36px;border-radius:50%;background:#ffffff;color:#0a2e0e;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">DP</div>
-            <div><div style="font-size:14px;font-weight:500">Dev Patel</div><div style="font-size:12px">Partner developer · Northwind Labs</div></div>
+        <div class="k36">
+          <div class="k28">Partner</div>
+          <div class="k29">Publish integrations and track how they perform</div>
+          <div class="k30">Create listings, submit them for review, and follow installs and ratings.</div>
+          <div class="k31">
+            <div class="k37">DP</div>
+            <div><div class="k33">Dev Patel</div><div class="k34">Partner developer · Northwind Labs</div></div>
           </div>
-          <button onClick="{{ asPartner }}" style="background:#ffffff;color:#181d26;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer;text-align:left">Continue as Dev</button>
+          <button class="k35" onClick="{{ asPartner }}">Continue as Dev</button>
         </div>
-        <div style="background:#181d26;color:#ffffff;border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:20px;min-height:380px">
-          <div style="font-size:14px;font-weight:500;letter-spacing:0.16px">Marketplace operator</div>
-          <div style="font-size:28px;line-height:1.2">Review submissions and keep the catalog trustworthy</div>
-          <div style="font-size:14px;line-height:1.5;color:#ffffff">Work the review queue, check permissions, and approve listings.</div>
-          <div style="margin-top:auto;display:flex;align-items:center;gap:12px">
-            <div style="width:36px;height:36px;border-radius:50%;background:#ffffff;color:#181d26;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">SO</div>
-            <div><div style="font-size:14px;font-weight:500">Sam Ortiz</div><div style="font-size:12px">Trust &amp; review · Interchange</div></div>
+        <div class="k38">
+          <div class="k28">Marketplace operator</div>
+          <div class="k29">Review submissions and keep the catalog trustworthy</div>
+          <div class="k30">Work the review queue, check permissions, and approve listings.</div>
+          <div class="k31">
+            <div class="k39">SO</div>
+            <div><div class="k33">Sam Ortiz</div><div class="k34">Trust &amp; review · Interchange</div></div>
           </div>
-          <button onClick="{{ asOperator }}" style="background:#ffffff;color:#181d26;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer;text-align:left">Continue as Sam</button>
+          <button class="k35" onClick="{{ asOperator }}">Continue as Sam</button>
         </div>
       </div>
     </div>
   </sc-if>
 
   <sc-if value="{{ v.browse }}" hint-placeholder-val="{{ false }}">
-    <div style="max-width:1280px;width:100%;margin:0 auto;padding:72px 48px 96px">
-      <h1 style="margin:0;font-size:40px;font-weight:400;line-height:1.2;color:#181d26;max-width:720px">Connect the tools Acme Logistics already uses</h1>
-      <div style="margin-top:24px;max-width:560px;position:relative">
-        <input value="{{ q }}" onChange="{{ onQ }}" placeholder="Search integrations" style="width:100%;height:48px;border:1px solid #dddddd;border-radius:6px;padding:12px 16px;font-size:15px;color:#181d26;outline:none;background:#ffffff" style-focus="border-color:#458fff">
+    <div class="k40">
+      <h1 class="k41">Connect the tools Acme Logistics already uses</h1>
+      <div class="k42">
+        <input class="k43" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search integrations" style-focus="border-color:#2563eb">
       </div>
       <sc-if value="{{ showFeatured }}">
-        <div style="margin-top:48px;background:#aa2d00;color:#ffffff;border-radius:12px;padding:48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center">
-          <div style="display:flex;flex-direction:column;gap:16px;max-width:560px">
-            <div style="font-size:14px;font-weight:500;letter-spacing:0.16px">Featured this month</div>
-            <div style="font-size:32px;line-height:1.2">{{ featured.name }}: {{ featured.tagline }}</div>
-            <div style="font-size:14px;line-height:1.5">{{ featured.desc }}</div>
-            <div><button onClick="{{ featured.onOpen }}" style="background:#ffffff;color:#181d26;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer">View integration</button></div>
+        <div class="k44">
+          <div class="k45">
+            <div class="k28">Featured this month</div>
+            <div class="k46">{{ featured.name }}: {{ featured.tagline }}</div>
+            <div class="k47">{{ featured.desc }}</div>
+            <div><button class="k48" onClick="{{ featured.onOpen }}">View integration</button></div>
           </div>
-          <div style="width:160px;height:160px;border-radius:12px;background:#ffffff;color:#aa2d00;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:500">{{ featured.initials }}</div>
+          <div class="k49">{{ featured.initials }}</div>
         </div>
       </sc-if>
-      <div style="display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;margin-top:56px">
-        <div style="display:flex;flex-direction:column;gap:2px">
-          <div style="font-size:12px;font-weight:500;color:#41454d;letter-spacing:0.16px;margin-bottom:10px">CATEGORIES</div>
+      <div class="k50">
+        <div class="k51">
+          <div class="k52">CATEGORIES</div>
           <sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
             <sc-if value="{{ c.active }}">
-              <div onClick="{{ c.onClick }}" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:6px;background:#f8fafc;font-size:14px;font-weight:500;color:#181d26;cursor:pointer"><span>{{ c.label }}</span><span style="font-size:12px;background:#181d26;color:#ffffff;border-radius:9999px;padding:1px 7px">{{ c.count }}</span></div>
+              <div class="k53" onClick="{{ c.onClick }}"><span>{{ c.label }}</span><span class="k54">{{ c.count }}</span></div>
             </sc-if>
             <sc-if value="{{ c.inactive }}">
-              <div onClick="{{ c.onClick }}" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:6px;font-size:14px;color:#333840;cursor:pointer"><span>{{ c.label }}</span><span style="font-size:12px;color:#41454d">{{ c.count }}</span></div>
+              <div class="k55" onClick="{{ c.onClick }}"><span>{{ c.label }}</span><span class="k19">{{ c.count }}</span></div>
             </sc-if>
           </sc-for>
         </div>
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px">
-            <div style="font-size:24px;color:#181d26;letter-spacing:0.12px">{{ catTitle }}</div>
-            <div style="font-size:14px;color:#41454d">{{ resultsLabel }}</div>
+          <div class="k56">
+            <div class="k57">{{ catTitle }}</div>
+            <div class="k58">{{ resultsLabel }}</div>
           </div>
           <sc-if value="{{ noResults }}">
-            <div style="background:#f5e9d4;border-radius:10px;padding:24px;font-size:15px;color:#181d26">No integrations match “{{ q }}”. Try a different name or category.</div>
+            <div class="k59">No integrations match “{{ q }}”. Try a different name or category.</div>
           </sc-if>
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px">
+          <div class="k60">
             <sc-for list="{{ browseApps }}" as="a" hint-placeholder-count="6">
-              <div onClick="{{ a.onOpen }}" style="border:1px solid #dddddd;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;cursor:pointer;background:#ffffff" style-active="background:#f8fafc">
-                <div style="display:flex;align-items:center;gap:12px">
-                  <div style="width:44px;height:44px;border-radius:10px;background:{{ a.bg }};color:{{ a.fg }};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;flex-shrink:0">{{ a.initials }}</div>
-                  <div style="min-width:0">
-                    <div style="font-size:16px;font-weight:500;color:#181d26">{{ a.name }}</div>
-                    <div style="font-size:13px;color:#41454d">{{ a.dev }}</div>
+              <div class="k61" onClick="{{ a.onOpen }}" style-active="background:#f1f5f9">
+                <div class="k62">
+                  <div class="k63" data-css="background:{{ a.bg }};color:{{ a.fg }}">{{ a.initials }}</div>
+                  <div class="k64">
+                    <div class="k65">{{ a.name }}</div>
+                    <div class="k66">{{ a.dev }}</div>
                   </div>
                 </div>
-                <div style="font-size:14px;line-height:1.45;color:#333840;text-wrap:pretty;flex:1">{{ a.tagline }}</div>
-                <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:#41454d">
+                <div class="k67">{{ a.tagline }}</div>
+                <div class="k68">
                   <span>★ {{ a.ratingLabel }}</span><span>{{ a.installsLabel }}</span><span>{{ a.price }}</span>
-                  <sc-if value="{{ a.isInstalled }}"><span style="margin-left:auto;color:#006400;font-weight:500">Installed</span></sc-if>
+                  <sc-if value="{{ a.isInstalled }}"><span class="k69">Installed</span></sc-if>
                 </div>
               </div>
             </sc-for>
@@ -155,82 +356,82 @@ input,textarea,select,button{font-family:inherit}
   </sc-if>
 
   <sc-if value="{{ v.detail }}" hint-placeholder-val="{{ false }}">
-    <div style="max-width:1280px;width:100%;margin:0 auto;padding:40px 48px 96px">
-      <div onClick="{{ onBack }}" style="font-size:14px;color:#1b61c9;cursor:pointer;display:inline-block">← All integrations</div>
-      <div style="display:flex;align-items:center;gap:24px;margin-top:32px;flex-wrap:wrap">
-        <div style="width:88px;height:88px;border-radius:12px;background:{{ app.bg }};color:{{ app.fg }};display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:500">{{ app.initials }}</div>
-        <div style="flex:1;min-width:240px">
-          <h1 style="margin:0;font-size:40px;font-weight:400;line-height:1.2;color:#181d26">{{ app.name }}</h1>
-          <div style="margin-top:6px;font-size:15px;color:#41454d">by {{ app.dev }} · {{ app.cat }}</div>
+    <div class="k70">
+      <div class="k71" onClick="{{ onBack }}">← All integrations</div>
+      <div class="k72">
+        <div class="k73" data-css="background:{{ app.bg }};color:{{ app.fg }}">{{ app.initials }}</div>
+        <div class="k74">
+          <h1 class="k24">{{ app.name }}</h1>
+          <div class="k75">by {{ app.dev }} · {{ app.cat }}</div>
         </div>
-        <div style="display:flex;gap:12px">
+        <div class="k76">
           <sc-if value="{{ app.isInstalled }}">
-            <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:#006400;padding:0 12px"><span style="width:8px;height:8px;border-radius:50%;background:#39bf45"></span>Installed</div>
-            <button onClick="{{ onUninstall }}" style="background:#ffffff;color:#181d26;border:1px solid #dddddd;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer">Uninstall</button>
+            <div class="k77"><span class="k78"></span>Installed</div>
+            <button class="k79" onClick="{{ onUninstall }}">Uninstall</button>
           </sc-if>
           <sc-if value="{{ app.notInstalled }}">
-            <button onClick="{{ onInstall }}" style="background:#181d26;color:#ffffff;border:none;border-radius:12px;padding:16px 28px;font-size:16px;font-weight:500;cursor:pointer" style-active="background:#0d1218">Install</button>
+            <button class="k80" onClick="{{ onInstall }}" style-active="background:#0f172a">Install</button>
           </sc-if>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;margin-top:48px;align-items:start">
-        <div style="display:flex;flex-direction:column;gap:40px">
+      <div class="k81">
+        <div class="k82">
           <div>
-            <div style="font-size:24px;color:#181d26;letter-spacing:0.12px">Overview</div>
-            <p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#333840;max-width:680px;text-wrap:pretty">{{ app.desc }}</p>
+            <div class="k57">Overview</div>
+            <p class="k83">{{ app.desc }}</p>
           </div>
           <div>
-            <div style="font-size:20px;color:#181d26">What it does</div>
-            <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+            <div class="k84">What it does</div>
+            <div class="k85">
               <sc-for list="{{ app.featureList }}" as="f" hint-placeholder-count="3">
-                <div style="display:flex;gap:12px;font-size:15px;line-height:1.5;color:#333840"><span style="color:#006400">✓</span><span>{{ f.label }}</span></div>
+                <div class="k86"><span class="k87">✓</span><span>{{ f.label }}</span></div>
               </sc-for>
             </div>
           </div>
-          <div style="background:#f5e9d4;border-radius:10px;padding:24px">
-            <div style="font-size:18px;font-weight:500;color:#181d26">Permissions requested</div>
-            <div style="font-size:14px;color:#333840;margin-top:4px">Granted to the workspace when an admin installs.</div>
-            <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+          <div class="k88">
+            <div class="k10">Permissions requested</div>
+            <div class="k89">Granted to the workspace when an admin installs.</div>
+            <div class="k90">
               <sc-for list="{{ app.scopeList }}" as="sc" hint-placeholder-count="2">
-                <div style="display:flex;align-items:center;gap:10px;font-size:15px;color:#181d26"><span style="width:6px;height:6px;border-radius:50%;background:#181d26"></span>{{ sc.label }}<sc-if value="{{ sc.elevated }}"><span style="font-size:12px;font-weight:500;color:#aa2d00;border:1px solid #fcab79;border-radius:6px;padding:1px 7px;background:#ffffff">Elevated</span></sc-if></div>
+                <div class="k91"><span class="k92"></span>{{ sc.label }}<sc-if value="{{ sc.elevated }}"><span class="k93">Elevated</span></sc-if></div>
               </sc-for>
             </div>
           </div>
         </div>
-        <div style="background:#f8fafc;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:18px">
-          <div><div style="font-size:13px;color:#41454d">Pricing</div><div style="font-size:16px;font-weight:500;color:#181d26;margin-top:2px">{{ app.price }}</div></div>
-          <div style="height:1px;background:#dddddd"></div>
-          <div><div style="font-size:13px;color:#41454d">Rating</div><div style="font-size:16px;font-weight:500;color:#181d26;margin-top:2px">★ {{ app.ratingLabel }}</div></div>
-          <div style="height:1px;background:#dddddd"></div>
-          <div><div style="font-size:13px;color:#41454d">Installs</div><div style="font-size:16px;font-weight:500;color:#181d26;margin-top:2px">{{ app.installsLabel }}</div></div>
-          <div style="height:1px;background:#dddddd"></div>
-          <div><div style="font-size:13px;color:#41454d">Developer</div><div style="font-size:16px;font-weight:500;color:#181d26;margin-top:2px">{{ app.dev }}</div><a href="#" style="font-size:14px;display:inline-block;margin-top:4px">Contact support</a></div>
+        <div class="k94">
+          <div><div class="k66">Pricing</div><div class="k95">{{ app.price }}</div></div>
+          <div class="k96"></div>
+          <div><div class="k66">Rating</div><div class="k95">★ {{ app.ratingLabel }}</div></div>
+          <div class="k96"></div>
+          <div><div class="k66">Installs</div><div class="k95">{{ app.installsLabel }}</div></div>
+          <div class="k96"></div>
+          <div><div class="k66">Developer</div><div class="k95">{{ app.dev }}</div><a class="k97" href="#">Contact support</a></div>
         </div>
       </div>
     </div>
   </sc-if>
 
   <sc-if value="{{ v.installed }}" hint-placeholder-val="{{ false }}">
-    <div style="max-width:1280px;width:100%;margin:0 auto;padding:72px 48px 96px">
-      <h1 style="margin:0;font-size:40px;font-weight:400;line-height:1.2;color:#181d26">Installed integrations</h1>
-      <div style="margin-top:8px;font-size:16px;color:#41454d">{{ installedLabel }} connected to Acme Logistics</div>
+    <div class="k40">
+      <h1 class="k24">Installed integrations</h1>
+      <div class="k98">{{ installedLabel }} connected to Acme Logistics</div>
       <sc-if value="{{ noInstalled }}">
-        <div style="margin-top:40px;background:#f5e9d4;border-radius:10px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px">
-          <div style="font-size:16px;color:#181d26">Nothing installed yet.</div>
-          <button onClick="{{ goBrowse }}" style="background:#ffffff;color:#181d26;border:1px solid #dddddd;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:500;cursor:pointer">Browse integrations</button>
+        <div class="k99">
+          <div class="k100">Nothing installed yet.</div>
+          <button class="k101" onClick="{{ goBrowse }}">Browse integrations</button>
         </div>
       </sc-if>
-      <div style="margin-top:40px;border-top:1px solid #dddddd">
+      <div class="k102">
         <sc-for list="{{ installedRows }}" as="r" hint-placeholder-count="2">
-          <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr) auto;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid #dddddd">
-            <div style="display:flex;align-items:center;gap:14px;cursor:pointer" onClick="{{ r.onOpen }}">
-              <div style="width:40px;height:40px;border-radius:10px;background:{{ r.bg }};color:{{ r.fg }};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex-shrink:0">{{ r.initials }}</div>
-              <div><div style="font-size:16px;font-weight:500;color:#181d26">{{ r.name }}</div><div style="font-size:13px;color:#41454d">{{ r.dev }}</div></div>
+          <div class="k103">
+            <div class="k104" onClick="{{ r.onOpen }}">
+              <div class="k105" data-css="background:{{ r.bg }};color:{{ r.fg }}">{{ r.initials }}</div>
+              <div><div class="k65">{{ r.name }}</div><div class="k66">{{ r.dev }}</div></div>
             </div>
-            <div style="font-size:14px;color:#333840">{{ r.cat }}</div>
-            <div style="font-size:14px;color:#333840">{{ r.by }} · {{ r.date }}</div>
-            <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:#006400;font-weight:500"><span style="width:8px;height:8px;border-radius:50%;background:#39bf45"></span>Connected</div>
-            <button onClick="{{ r.onRemove }}" style="background:#ffffff;color:#181d26;border:1px solid #dddddd;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer">Remove</button>
+            <div class="k106">{{ r.cat }}</div>
+            <div class="k106">{{ r.by }} · {{ r.date }}</div>
+            <div class="k107"><span class="k78"></span>Connected</div>
+            <button class="k21" onClick="{{ r.onRemove }}">Remove</button>
           </div>
         </sc-for>
       </div>
@@ -238,60 +439,60 @@ input,textarea,select,button{font-family:inherit}
   </sc-if>
 
   <sc-if value="{{ v.dashboard }}" hint-placeholder-val="{{ false }}">
-    <div style="max-width:1280px;width:100%;margin:0 auto;padding:72px 48px 96px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+    <div class="k40">
+      <div class="k108">
         <div>
-          <div style="font-size:14px;font-weight:500;color:#41454d">Partner overview</div>
-          <h1 style="margin:6px 0 0;font-size:40px;font-weight:400;line-height:1.2;color:#181d26">Northwind Labs</h1>
+          <div class="k109">Partner overview</div>
+          <h1 class="k110">Northwind Labs</h1>
         </div>
-        <button onClick="{{ goNew }}" style="background:#181d26;color:#ffffff;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer" style-active="background:#0d1218">New listing</button>
+        <button class="k111" onClick="{{ goNew }}" style-active="background:#0f172a">New listing</button>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:40px">
+      <div class="k112">
         <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
-          <div style="border:1px solid #dddddd;border-radius:10px;padding:24px">
-            <div style="font-size:14px;color:#41454d">{{ st.label }}</div>
-            <div style="font-size:32px;color:#181d26;margin-top:8px;line-height:1.2">{{ st.value }}</div>
+          <div class="k113">
+            <div class="k58">{{ st.label }}</div>
+            <div class="k114">{{ st.value }}</div>
           </div>
         </sc-for>
       </div>
       <sc-if value="{{ hasPending }}">
-        <div style="margin-top:20px;background:#f5e9d4;border-radius:10px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-          <div style="font-size:15px;color:#181d26">{{ pendingLabel }} Reviews usually take 3 business days.</div>
-          <div onClick="{{ goListings }}" style="font-size:14px;color:#1b61c9;cursor:pointer">View listings</div>
+        <div class="k115">
+          <div class="k116">{{ pendingLabel }} Reviews usually take 3 business days.</div>
+          <div class="k117" onClick="{{ goListings }}">View listings</div>
         </div>
       </sc-if>
-      <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:24px">
-        <div style="background:#f8fafc;border-radius:12px;padding:32px">
-          <div style="display:flex;justify-content:space-between;align-items:baseline">
-            <div style="font-size:20px;color:#181d26">Weekly installs</div>
-            <div style="font-size:13px;color:#41454d">Last 12 weeks · all listings</div>
+      <div class="k118">
+        <div class="k119">
+          <div class="k120">
+            <div class="k84">Weekly installs</div>
+            <div class="k66">Last 12 weeks · all listings</div>
           </div>
-          <div style="display:flex;align-items:flex-end;gap:10px;height:200px;margin-top:28px">
+          <div class="k121">
             <sc-for list="{{ bars }}" as="b" hint-placeholder-count="12">
-              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end">
-                <div style="font-size:11px;color:#41454d">{{ b.v }}</div>
-                <div style="width:100%;height:{{ b.h }};background:{{ b.c }};border-radius:4px 4px 0 0"></div>
+              <div class="k122">
+                <div class="k123">{{ b.v }}</div>
+                <div class="k124" data-css="height:{{ b.h }};background:{{ b.c }}"></div>
               </div>
             </sc-for>
           </div>
         </div>
-        <div style="background:#0a2e0e;color:#ffffff;border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:16px">
-          <div style="font-size:14px;font-weight:500;letter-spacing:0.16px">Latest review</div>
-          <div style="font-size:22px;line-height:1.35">“Relay Chat replaced two custom webhooks for us. Setup took five minutes.”</div>
-          <div style="font-size:14px;margin-top:auto">★ 5.0 · Ops lead, Harbor Freight Co. · Relay Chat</div>
+        <div class="k125">
+          <div class="k28">Latest review</div>
+          <div class="k126">“Relay Chat replaced two custom webhooks for us. Setup took five minutes.”</div>
+          <div class="k127">★ 5.0 · Ops lead, Harbor Freight Co. · Relay Chat</div>
         </div>
       </div>
-      <div style="font-size:24px;color:#181d26;letter-spacing:0.12px;margin-top:56px">Your listings</div>
-      <div style="margin-top:16px;border-top:1px solid #dddddd">
+      <div class="k128">Your listings</div>
+      <div class="k129">
         <sc-for list="{{ myListings }}" as="m" hint-placeholder-count="3">
-          <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:16px 0;border-bottom:1px solid #dddddd">
-            <div style="display:flex;align-items:center;gap:14px">
-              <div style="width:40px;height:40px;border-radius:10px;background:{{ m.bg }};color:{{ m.fg }};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex-shrink:0">{{ m.initials }}</div>
-              <div><div style="font-size:16px;font-weight:500;color:#181d26">{{ m.name }}</div><div style="font-size:13px;color:#41454d">{{ m.cat }}</div></div>
+          <div class="k130">
+            <div class="k131">
+              <div class="k105" data-css="background:{{ m.bg }};color:{{ m.fg }}">{{ m.initials }}</div>
+              <div><div class="k65">{{ m.name }}</div><div class="k66">{{ m.cat }}</div></div>
             </div>
-            <div><span style="font-size:12px;font-weight:500;color:{{ m.sFg }};border:1px solid {{ m.sBorder }};border-radius:6px;padding:2px 8px">{{ m.statusLabel }}</span></div>
-            <div style="font-size:14px;color:#333840">{{ m.installsLabel }}</div>
-            <div style="font-size:14px;color:#333840">★ {{ m.ratingLabel }}</div>
+            <div><span class="k132" data-css="color:{{ m.sFg }};border:1px solid {{ m.sBorder }}">{{ m.statusLabel }}</span></div>
+            <div class="k106">{{ m.installsLabel }}</div>
+            <div class="k106">★ {{ m.ratingLabel }}</div>
           </div>
         </sc-for>
       </div>
@@ -299,20 +500,20 @@ input,textarea,select,button{font-family:inherit}
   </sc-if>
 
   <sc-if value="{{ v.listings }}" hint-placeholder-val="{{ false }}">
-    <div style="max-width:1280px;width:100%;margin:0 auto;padding:72px 48px 96px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
-        <h1 style="margin:0;font-size:40px;font-weight:400;line-height:1.2;color:#181d26">Listings</h1>
-        <button onClick="{{ goNew }}" style="background:#181d26;color:#ffffff;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer" style-active="background:#0d1218">New listing</button>
+    <div class="k40">
+      <div class="k108">
+        <h1 class="k24">Listings</h1>
+        <button class="k111" onClick="{{ goNew }}" style-active="background:#0f172a">New listing</button>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:40px">
+      <div class="k133">
         <sc-for list="{{ myListings }}" as="m" hint-placeholder-count="4">
-          <div style="border:1px solid #dddddd;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start">
-              <div style="width:48px;height:48px;border-radius:10px;background:{{ m.bg }};color:{{ m.fg }};display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:500">{{ m.initials }}</div>
-              <span style="font-size:12px;font-weight:500;color:{{ m.sFg }};border:1px solid {{ m.sBorder }};border-radius:6px;padding:2px 8px">{{ m.statusLabel }}</span>
+          <div class="k134">
+            <div class="k135">
+              <div class="k136" data-css="background:{{ m.bg }};color:{{ m.fg }}">{{ m.initials }}</div>
+              <span class="k132" data-css="color:{{ m.sFg }};border:1px solid {{ m.sBorder }}">{{ m.statusLabel }}</span>
             </div>
-            <div><div style="font-size:18px;font-weight:500;color:#181d26">{{ m.name }}</div><div style="font-size:14px;color:#333840;margin-top:4px;line-height:1.45">{{ m.tagline }}</div></div>
-            <div style="margin-top:auto;padding-top:12px;border-top:1px solid #dddddd;font-size:13px;color:#41454d">{{ m.metaLine }}</div>
+            <div><div class="k10">{{ m.name }}</div><div class="k137">{{ m.tagline }}</div></div>
+            <div class="k138">{{ m.metaLine }}</div>
           </div>
         </sc-for>
       </div>
@@ -320,56 +521,56 @@ input,textarea,select,button{font-family:inherit}
   </sc-if>
 
   <sc-if value="{{ v.newListing }}" hint-placeholder-val="{{ false }}">
-    <div style="max-width:1280px;width:100%;margin:0 auto;padding:40px 48px 96px">
-      <div onClick="{{ goListings }}" style="font-size:14px;color:#1b61c9;cursor:pointer;display:inline-block">← Listings</div>
-      <h1 style="margin:24px 0 0;font-size:40px;font-weight:400;line-height:1.2;color:#181d26">New listing</h1>
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;margin-top:40px;align-items:start">
-        <div style="display:flex;flex-direction:column;gap:24px">
-          <label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:500;color:#181d26">Integration name</span><input value="{{ form.name }}" onChange="{{ setName }}" placeholder="e.g. Taskbridge" style="height:44px;border:1px solid #dddddd;border-radius:6px;padding:12px 16px;font-size:14px;color:#181d26;outline:none" style-focus="border-color:#458fff"></label>
-          <label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:500;color:#181d26">Tagline</span><input value="{{ form.tagline }}" onChange="{{ setTagline }}" placeholder="One sentence on what it does" style="height:44px;border:1px solid #dddddd;border-radius:6px;padding:12px 16px;font-size:14px;color:#181d26;outline:none" style-focus="border-color:#458fff"></label>
-          <label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:500;color:#181d26">Category</span>
-            <select value="{{ form.cat }}" onChange="{{ setCat }}" style="height:44px;border:1px solid #dddddd;border-radius:6px;padding:0 12px;font-size:14px;color:#181d26;background:#ffffff">
+    <div class="k70">
+      <div class="k71" onClick="{{ goListings }}">← Listings</div>
+      <h1 class="k139">New listing</h1>
+      <div class="k140">
+        <div class="k141">
+          <label class="k142"><span class="k18">Integration name</span><input class="k143" value="{{ form.name }}" onChange="{{ setName }}" placeholder="e.g. Taskbridge" style-focus="border-color:#2563eb"></label>
+          <label class="k142"><span class="k18">Tagline</span><input class="k143" value="{{ form.tagline }}" onChange="{{ setTagline }}" placeholder="One sentence on what it does" style-focus="border-color:#2563eb"></label>
+          <label class="k142"><span class="k18">Category</span>
+            <select class="k144" value="{{ form.cat }}" onChange="{{ setCat }}">
               <sc-for list="{{ catOptions }}" as="o" hint-placeholder-count="6"><option value="{{ o.label }}">{{ o.label }}</option></sc-for>
             </select>
           </label>
-          <label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:500;color:#181d26">Description</span><textarea value="{{ form.desc }}" onChange="{{ setDesc }}" rows="4" placeholder="What problem it solves and how it connects" style="border:1px solid #dddddd;border-radius:6px;padding:12px 16px;font-size:14px;line-height:1.5;color:#181d26;outline:none;resize:vertical" style-focus="border-color:#458fff"></textarea></label>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <span style="font-size:14px;font-weight:500;color:#181d26">Permissions</span>
-            <div style="border:1px solid #dddddd;border-radius:10px">
+          <label class="k142"><span class="k18">Description</span><textarea class="k145" value="{{ form.desc }}" onChange="{{ setDesc }}" rows="4" placeholder="What problem it solves and how it connects" style-focus="border-color:#2563eb"></textarea></label>
+          <div class="k142">
+            <span class="k18">Permissions</span>
+            <div class="k146">
               <sc-for list="{{ scopeRows }}" as="sr" hint-placeholder-count="5">
-                <div onClick="{{ sr.onToggle }}" style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #dddddd;cursor:pointer;font-size:14px;color:#181d26">
-                  <sc-if value="{{ sr.on }}"><span style="width:18px;height:18px;border-radius:4px;background:#181d26;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:12px">✓</span></sc-if>
-                  <sc-if value="{{ sr.off }}"><span style="width:18px;height:18px;border-radius:4px;border:1px solid #9297a0"></span></sc-if>
+                <div class="k147" onClick="{{ sr.onToggle }}">
+                  <sc-if value="{{ sr.on }}"><span class="k148">✓</span></sc-if>
+                  <sc-if value="{{ sr.off }}"><span class="k149"></span></sc-if>
                   <span>{{ sr.label }}</span>
-                  <sc-if value="{{ sr.elevated }}"><span style="margin-left:auto;font-size:12px;color:#aa2d00">Requires security review</span></sc-if>
+                  <sc-if value="{{ sr.elevated }}"><span class="k150">Requires security review</span></sc-if>
                 </div>
               </sc-for>
             </div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <span style="font-size:14px;font-weight:500;color:#181d26">Pricing</span>
-            <div style="display:flex;gap:8px">
+          <div class="k142">
+            <span class="k18">Pricing</span>
+            <div class="k151">
               <sc-for list="{{ priceOpts }}" as="po" hint-placeholder-count="2">
-                <sc-if value="{{ po.on }}"><div onClick="{{ po.onClick }}" style="padding:10px 18px;border-radius:10px;border:1px solid #181d26;background:#181d26;color:#ffffff;font-size:14px;font-weight:500;cursor:pointer">{{ po.label }}</div></sc-if>
-                <sc-if value="{{ po.off }}"><div onClick="{{ po.onClick }}" style="padding:10px 18px;border-radius:10px;border:1px solid #dddddd;color:#181d26;font-size:14px;font-weight:500;cursor:pointer">{{ po.label }}</div></sc-if>
+                <sc-if value="{{ po.on }}"><div class="k152" onClick="{{ po.onClick }}">{{ po.label }}</div></sc-if>
+                <sc-if value="{{ po.off }}"><div class="k153" onClick="{{ po.onClick }}">{{ po.label }}</div></sc-if>
               </sc-for>
             </div>
           </div>
-          <div style="display:flex;gap:12px;margin-top:8px">
-            <button onClick="{{ onSubmit }}" style="background:#181d26;color:#ffffff;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer" style-active="background:#0d1218">Submit for review</button>
-            <button onClick="{{ goListings }}" style="background:#ffffff;color:#181d26;border:1px solid #dddddd;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer">Cancel</button>
+          <div class="k154">
+            <button class="k111" onClick="{{ onSubmit }}" style-active="background:#0f172a">Submit for review</button>
+            <button class="k79" onClick="{{ goListings }}">Cancel</button>
           </div>
         </div>
-        <div style="position:sticky;top:96px;display:flex;flex-direction:column;gap:12px">
-          <div style="font-size:13px;font-weight:500;color:#41454d;letter-spacing:0.16px">PREVIEW · AS CUSTOMERS SEE IT</div>
-          <div style="background:#a8d8c4;border-radius:12px;padding:24px">
-            <div style="border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;background:#ffffff">
-              <div style="display:flex;align-items:center;gap:12px">
-                <div style="width:44px;height:44px;border-radius:10px;background:#a8d8c4;color:#181d26;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500">{{ preview.initials }}</div>
-                <div><div style="font-size:16px;font-weight:500;color:#181d26">{{ preview.name }}</div><div style="font-size:13px;color:#41454d">Northwind Labs</div></div>
+        <div class="k155">
+          <div class="k156">PREVIEW · AS CUSTOMERS SEE IT</div>
+          <div class="k157">
+            <div class="k158">
+              <div class="k62">
+                <div class="k159">{{ preview.initials }}</div>
+                <div><div class="k65">{{ preview.name }}</div><div class="k66">Northwind Labs</div></div>
               </div>
-              <div style="font-size:14px;line-height:1.45;color:#333840">{{ preview.tagline }}</div>
-              <div style="display:flex;gap:12px;font-size:13px;color:#41454d"><span>New</span><span>{{ preview.cat }}</span><span>{{ preview.price }}</span></div>
+              <div class="k160">{{ preview.tagline }}</div>
+              <div class="k161"><span>New</span><span>{{ preview.cat }}</span><span>{{ preview.price }}</span></div>
             </div>
           </div>
         </div>
@@ -378,63 +579,63 @@ input,textarea,select,button{font-family:inherit}
   </sc-if>
 
   <sc-if value="{{ v.queue }}" hint-placeholder-val="{{ false }}">
-    <div style="max-width:1280px;width:100%;margin:0 auto;padding:72px 48px 96px">
-      <h1 style="margin:0;font-size:40px;font-weight:400;line-height:1.2;color:#181d26">Review queue</h1>
-      <div style="margin-top:8px;font-size:16px;color:#41454d">{{ queueLabel }}</div>
+    <div class="k40">
+      <h1 class="k24">Review queue</h1>
+      <div class="k98">{{ queueLabel }}</div>
       <sc-if value="{{ queueEmpty }}">
-        <div style="margin-top:40px;background:#f5e9d4;border-radius:10px;padding:24px;font-size:16px;color:#181d26">Queue is clear. New partner submissions will appear here.</div>
+        <div class="k162">Queue is clear. New partner submissions will appear here.</div>
       </sc-if>
       <sc-if value="{{ hasSel }}">
-        <div style="display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;margin-top:40px;align-items:start">
-          <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="k163">
+          <div class="k142">
             <sc-for list="{{ queue }}" as="qi" hint-placeholder-count="3">
-              <div onClick="{{ qi.onSelect }}" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;border:1px solid {{ qi.selBorder }};background:{{ qi.selBg }};cursor:pointer">
-                <div style="width:40px;height:40px;border-radius:10px;background:{{ qi.bg }};color:{{ qi.fg }};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex-shrink:0">{{ qi.initials }}</div>
-                <div style="min-width:0;flex:1"><div style="font-size:15px;font-weight:500;color:#181d26">{{ qi.name }}</div><div style="font-size:13px;color:#41454d">{{ qi.dev }} · {{ qi.submitted }}</div></div>
-                <sc-if value="{{ qi.hasElevated }}"><span style="width:8px;height:8px;border-radius:50%;background:#aa2d00"></span></sc-if>
+              <div class="k164" onClick="{{ qi.onSelect }}" data-css="border:1px solid {{ qi.selBorder }};background:{{ qi.selBg }}">
+                <div class="k105" data-css="background:{{ qi.bg }};color:{{ qi.fg }}">{{ qi.initials }}</div>
+                <div class="k165"><div class="k166">{{ qi.name }}</div><div class="k66">{{ qi.dev }} · {{ qi.submitted }}</div></div>
+                <sc-if value="{{ qi.hasElevated }}"><span class="k167"></span></sc-if>
               </div>
             </sc-for>
           </div>
-          <div style="border:1px solid #dddddd;border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:28px">
-            <div style="display:flex;align-items:center;gap:18px">
-              <div style="width:64px;height:64px;border-radius:12px;background:{{ sel.bg }};color:{{ sel.fg }};display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:500">{{ sel.initials }}</div>
-              <div><div style="font-size:24px;color:#181d26">{{ sel.name }}</div><div style="font-size:14px;color:#41454d;margin-top:2px">{{ sel.dev }} · {{ sel.cat }} · {{ sel.price }} · submitted {{ sel.submitted }}</div></div>
+          <div class="k168">
+            <div class="k169">
+              <div class="k170" data-css="background:{{ sel.bg }};color:{{ sel.fg }}">{{ sel.initials }}</div>
+              <div><div class="k171">{{ sel.name }}</div><div class="k172">{{ sel.dev }} · {{ sel.cat }} · {{ sel.price }} · submitted {{ sel.submitted }}</div></div>
             </div>
             <div>
-              <div style="font-size:16px;font-weight:500;color:#181d26">{{ sel.tagline }}</div>
-              <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#333840;text-wrap:pretty">{{ sel.desc }}</p>
+              <div class="k65">{{ sel.tagline }}</div>
+              <p class="k173">{{ sel.desc }}</p>
             </div>
-            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px">
-              <div style="background:#f5e9d4;border-radius:10px;padding:24px">
-                <div style="font-size:16px;font-weight:500;color:#181d26">Permissions requested</div>
-                <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+            <div class="k174">
+              <div class="k88">
+                <div class="k65">Permissions requested</div>
+                <div class="k175">
                   <sc-for list="{{ sel.scopeList }}" as="sc" hint-placeholder-count="2">
-                    <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#181d26"><span style="width:6px;height:6px;border-radius:50%;background:#181d26"></span>{{ sc.label }}<sc-if value="{{ sc.elevated }}"><span style="font-size:12px;font-weight:500;color:#aa2d00;border:1px solid #fcab79;border-radius:6px;padding:1px 7px;background:#ffffff">Elevated</span></sc-if></div>
+                    <div class="k176"><span class="k92"></span>{{ sc.label }}<sc-if value="{{ sc.elevated }}"><span class="k93">Elevated</span></sc-if></div>
                   </sc-for>
                 </div>
               </div>
-              <div style="background:#f8fafc;border-radius:10px;padding:24px">
-                <div style="font-size:16px;font-weight:500;color:#181d26">Checklist</div>
-                <div style="display:flex;flex-direction:column;gap:4px;margin-top:10px">
+              <div class="k177">
+                <div class="k65">Checklist</div>
+                <div class="k178">
                   <sc-for list="{{ checkItems }}" as="ck" hint-placeholder-count="4">
-                    <div onClick="{{ ck.onToggle }}" style="display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;font-size:14px;color:#181d26">
-                      <sc-if value="{{ ck.on }}"><span style="width:18px;height:18px;border-radius:4px;background:#006400;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:12px">✓</span></sc-if>
-                      <sc-if value="{{ ck.off }}"><span style="width:18px;height:18px;border-radius:4px;border:1px solid #9297a0;background:#ffffff"></span></sc-if>
+                    <div class="k179" onClick="{{ ck.onToggle }}">
+                      <sc-if value="{{ ck.on }}"><span class="k180">✓</span></sc-if>
+                      <sc-if value="{{ ck.off }}"><span class="k181"></span></sc-if>
                       <span>{{ ck.label }}</span>
                     </div>
                   </sc-for>
                 </div>
               </div>
             </div>
-            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <div class="k182">
               <sc-if value="{{ canApprove }}">
-                <button onClick="{{ onApprove }}" style="background:#181d26;color:#ffffff;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer" style-active="background:#0d1218">Approve and publish</button>
+                <button class="k111" onClick="{{ onApprove }}" style-active="background:#0f172a">Approve and publish</button>
               </sc-if>
               <sc-if value="{{ cannotApprove }}">
-                <button style="background:#e0e2e6;color:#41454d;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:not-allowed">Approve and publish</button>
+                <button class="k183">Approve and publish</button>
               </sc-if>
-              <button onClick="{{ onChanges }}" style="background:#ffffff;color:#181d26;border:1px solid #dddddd;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:500;cursor:pointer">Request changes</button>
-              <sc-if value="{{ cannotApprove }}"><span style="font-size:13px;color:#41454d">Complete the checklist to approve.</span></sc-if>
+              <button class="k79" onClick="{{ onChanges }}">Request changes</button>
+              <sc-if value="{{ cannotApprove }}"><span class="k66">Complete the checklist to approve.</span></sc-if>
             </div>
           </div>
         </div>
@@ -443,21 +644,21 @@ input,textarea,select,button{font-family:inherit}
   </sc-if>
 
   <sc-if value="{{ v.catalog }}" hint-placeholder-val="{{ false }}">
-    <div style="max-width:1280px;width:100%;margin:0 auto;padding:72px 48px 96px">
-      <h1 style="margin:0;font-size:40px;font-weight:400;line-height:1.2;color:#181d26">Catalog</h1>
-      <div style="margin-top:8px;font-size:16px;color:#41454d">{{ catalogLabel }}</div>
-      <div style="margin-top:40px">
-        <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;padding:0 0 12px;border-bottom:1px solid #dddddd;font-size:13px;font-weight:500;color:#41454d">
+    <div class="k40">
+      <h1 class="k24">Catalog</h1>
+      <div class="k98">{{ catalogLabel }}</div>
+      <div class="k184">
+        <div class="k185">
           <div>Integration</div><div>Developer</div><div>Category</div><div>Status</div><div>Installs</div>
         </div>
         <sc-for list="{{ catalog }}" as="ca" hint-placeholder-count="8">
-          <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:14px 0;border-bottom:1px solid #dddddd;font-size:14px;color:#333840">
-            <div style="display:flex;align-items:center;gap:12px">
-              <div style="width:32px;height:32px;border-radius:8px;background:{{ ca.bg }};color:{{ ca.fg }};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0">{{ ca.initials }}</div>
-              <span style="font-weight:500;color:#181d26">{{ ca.name }}</span>
+          <div class="k186">
+            <div class="k62">
+              <div class="k187" data-css="background:{{ ca.bg }};color:{{ ca.fg }}">{{ ca.initials }}</div>
+              <span class="k188">{{ ca.name }}</span>
             </div>
             <div>{{ ca.dev }}</div><div>{{ ca.cat }}</div>
-            <div><span style="font-size:12px;font-weight:500;color:{{ ca.sFg }};border:1px solid {{ ca.sBorder }};border-radius:6px;padding:2px 8px">{{ ca.statusLabel }}</span></div>
+            <div><span class="k132" data-css="color:{{ ca.sFg }};border:1px solid {{ ca.sBorder }}">{{ ca.statusLabel }}</span></div>
             <div>{{ ca.installsLabel }}</div>
           </div>
         </sc-for>
@@ -466,39 +667,39 @@ input,textarea,select,button{font-family:inherit}
   </sc-if>
 
   <sc-if value="{{ showModal }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ onCloseModal }}" style="position:fixed;inset:0;background:rgba(24,29,38,0.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:24px">
-      <div onClick="{{ stop }}" style="background:#ffffff;border-radius:12px;padding:32px;max-width:480px;width:100%;display:flex;flex-direction:column;gap:20px">
-        <div style="display:flex;align-items:center;gap:14px">
-          <div style="width:48px;height:48px;border-radius:10px;background:{{ app.bg }};color:{{ app.fg }};display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:500">{{ app.initials }}</div>
-          <div style="font-size:20px;color:#181d26;line-height:1.3">Install {{ app.name }} in Acme Logistics?</div>
+    <div class="k189" onClick="{{ onCloseModal }}">
+      <div class="k190" onClick="{{ stop }}">
+        <div class="k131">
+          <div class="k136" data-css="background:{{ app.bg }};color:{{ app.fg }}">{{ app.initials }}</div>
+          <div class="k191">Install {{ app.name }} in Acme Logistics?</div>
         </div>
-        <div style="font-size:14px;color:#333840">{{ app.name }} will be able to:</div>
-        <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="k106">{{ app.name }} will be able to:</div>
+        <div class="k192">
           <sc-for list="{{ app.scopeList }}" as="sc" hint-placeholder-count="2">
-            <div style="display:flex;gap:10px;font-size:15px;color:#181d26"><span style="color:#006400">✓</span>{{ sc.label }}</div>
+            <div class="k193"><span class="k87">✓</span>{{ sc.label }}</div>
           </sc-for>
         </div>
-        <div style="font-size:13px;color:#41454d">You can remove it any time from Installed.</div>
-        <div style="display:flex;gap:12px;justify-content:flex-end">
-          <button onClick="{{ onCloseModal }}" style="background:#ffffff;color:#181d26;border:1px solid #dddddd;border-radius:12px;padding:14px 20px;font-size:15px;font-weight:500;cursor:pointer">Cancel</button>
-          <button onClick="{{ onConfirmInstall }}" style="background:#181d26;color:#ffffff;border:none;border-radius:12px;padding:14px 20px;font-size:15px;font-weight:500;cursor:pointer">Allow and install</button>
+        <div class="k66">You can remove it any time from Installed.</div>
+        <div class="k194">
+          <button class="k195" onClick="{{ onCloseModal }}">Cancel</button>
+          <button class="k196" onClick="{{ onConfirmInstall }}">Allow and install</button>
         </div>
       </div>
     </div>
   </sc-if>
 
   <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#181d26;color:#ffffff;border-radius:12px;padding:14px 22px;font-size:15px;font-weight:500;z-index:60">{{ toast }}</div>
+    <div class="k197">{{ toast }}</div>
   </sc-if>
 </main>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;startRole&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;login&quot;,&quot;customer&quot;,&quot;partner&quot;,&quot;operator&quot;],&quot;default&quot;:&quot;login&quot;,&quot;tsType&quot;:&quot;'login'|'customer'|'partner'|'operator'&quot;},&quot;requireChecklist&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
-const PAL = {coral:['#aa2d00','#ffffff'],forest:['#0a2e0e','#ffffff'],dark:['#181d26','#ffffff'],peach:['#fcab79','#181d26'],mint:['#a8d8c4','#181d26'],yellow:['#f4d35e','#181d26'],mustard:['#d9a441','#181d26'],cream:['#f5e9d4','#181d26']};
+const PAL = {coral:['#9f1853','#ffffff'],forest:['#005d5d','#ffffff'],dark:['#0f172a','#ffffff'],peach:['#fa4d56','#0f172a'],mint:['#d0e2ff','#0f172a'],yellow:['#f1c21b','#0f172a'],mustard:['#f1c21b','#0f172a'],cream:['#f1f5f9','#0f172a']};
 const SCOPES = ['Read records','Write records','Read workspace members','Create webhooks','Manage bases'];
 const ELEV = ['Read workspace members','Manage bases'];
 const CHECKS = ['Listing copy is accurate','Permissions are justified','Support contact verified','Security review passed'];
 const CAT_OPTS = ['Analytics','Communication','Documents','Finance','Forms','HR','Inventory','Marketing','Productivity','Sales','Scheduling','Support'];
-const STATUS = {live:{label:'Live',fg:'#006400',border:'#39bf45'},review:{label:'In review',fg:'#254fad',border:'#458fff'},draft:{label:'Draft',fg:'#41454d',border:'#dddddd'},changes:{label:'Changes requested',fg:'#aa2d00',border:'#fcab79'}};
+const STATUS = {live:{label:'Live',fg:'#198038',border:'#198038'},review:{label:'In review',fg:'#2563eb',border:'#2563eb'},draft:{label:'Draft',fg:'#475569',border:'#e2e8f0'},changes:{label:'Changes requested',fg:'#9f1853',border:'#fa4d56'}};
 const PERSONAS = {
   customer:{name:'Maya Chen',title:'Workspace admin',org:'Acme Logistics',initials:'MC'},
   partner:{name:'Dev Patel',title:'Partner developer',org:'Northwind Labs',initials:'DP'},
@@ -587,9 +788,9 @@ class Component extends DCLogic {
     const f = s.form;
     const setF = k => e => { const val = e.target.value; this.setState(st => ({form:{...st.form, [k]:val}})); };
     // operator
-    const queue = queueRaw.map(a => ({...vm(a), selBorder: '#dddddd', selBg: '#ffffff'}));
+    const queue = queueRaw.map(a => ({...vm(a), selBorder: '#e2e8f0', selBg: '#ffffff'}));
     const selIdx = Math.max(0, queue.findIndex(a => a.id === s.sel));
-    if (queue[selIdx]) { queue[selIdx].selBorder = '#181d26'; queue[selIdx].selBg = '#f8fafc'; }
+    if (queue[selIdx]) { queue[selIdx].selBorder = '#0f172a'; queue[selIdx].selBg = '#f1f5f9'; }
     const sel = queue[selIdx] || null;
     const ck = sel ? (s.checks[sel.id] || {}) : {};
     const allChecked = CHECKS.every((_, i) => ck[i]);
@@ -615,7 +816,7 @@ class Component extends DCLogic {
         {label:'In review', value: String(pending.length)}
       ],
       hasPending: pending.length > 0, pendingLabel: pending.length === 1 ? `${pending[0].name} is in review.` : `${pending.length} listings are in review.`,
-      bars: BARS.map((b, i) => ({v: b * 10, h: Math.round(b / max * 85) + '%', c: i === BARS.length - 1 ? '#0a2e0e' : '#a8d8c4'})),
+      bars: BARS.map((b, i) => ({v: b * 10, h: Math.round(b / max * 85) + '%', c: i === BARS.length - 1 ? '#005d5d' : '#d0e2ff'})),
       myListings: mine, goNew: go('newListing'), goListings: go('listings'),
       form: f, setName: setF('name'), setTagline: setF('tagline'), setCat: setF('cat'), setDesc: setF('desc'),
       catOptions: CAT_OPTS.map(c => ({label:c})),

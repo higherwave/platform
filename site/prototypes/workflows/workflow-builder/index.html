@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workflow builder</title>
 <script src="./support.js"></script>
+<script src="../../shared/computed-styles.js"></script>
 </head>
 <body>
 <x-dc>
@@ -13,51 +14,129 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#ffffff;}
-body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#181d26;-webkit-font-smoothing:antialiased;}
-a{color:#1b61c9;text-decoration:none;}a:hover{color:#1a3866;}
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#0f172a;-webkit-font-smoothing:antialiased;}
+a{color:#2563eb;text-decoration:none;}a:hover{color:#002d9c;}
 input,select,textarea,button{font-family:inherit;}
 </style>
+<style>
+/* Moved out of style attributes. */
+.k1.k1{height:100vh;display:flex;flex-direction:column;background:#ffffff}
+.k2.k2{height:60px;flex:none;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid #e2e8f0;background:#ffffff;z-index:5}
+.k3.k3{display:flex;align-items:center;gap:12px;min-width:0}
+.k4.k4{width:32px;height:32px;border-radius:8px;background:#0f172a;display:flex;align-items:center;justify-content:center;flex:none}
+.k5.k5{fill:none;stroke:#ffffff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.k6.k6{display:flex;flex-direction:column;min-width:0}
+.k7.k7{font-size:12px;font-weight:500;color:#475569;letter-spacing:0.16px}
+.k8.k8{margin:0;font-size:16px;font-weight:500;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k9.k9{font-size:12px;font-weight:500;padding:3px 10px;border-radius:6px}
+.k10.k10{flex:1}
+.k11.k11{display:flex;align-items:center;gap:8px;font-size:14px;color:#475569}
+.k12.k12{width:8px;height:8px;border-radius:50%}
+.k13.k13{display:flex;gap:8px}
+.k14.k14{height:40px;padding:0 18px;border-radius:12px;border:1px solid #e2e8f0;background:#ffffff;color:#0f172a;font-size:15px;font-weight:500;cursor:pointer}
+.k15.k15{height:40px;padding:0 18px;border-radius:12px;border:none;background:#0f172a;color:#ffffff;font-size:15px;font-weight:500;cursor:pointer}
+.k16.k16{flex:1;display:flex;min-height:0}
+.k17.k17{width:256px;flex:none;border-right:1px solid #e2e8f0;background:#ffffff;overflow-y:auto;padding:20px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px}
+.k18.k18{display:flex;flex-direction:column;gap:4px}
+.k19.k19{font-size:18px;font-weight:500}
+.k20.k20{font-size:13px;color:#475569;line-height:1.35}
+.k21.k21{display:flex;flex-direction:column;gap:6px}
+.k22.k22{font-size:12px;font-weight:500;color:#475569;letter-spacing:0.16px;text-transform:uppercase}
+.k23.k23{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;border:1px solid #e2e8f0;background:#ffffff;cursor:grab;user-select:none}
+.k24.k24{width:30px;height:30px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.k25.k25{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.k26.k26{font-size:14px;font-weight:500;color:#0f172a}
+.k27.k27{font-size:12px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k28.k28{flex:1;position:relative;overflow:hidden;background-color:#f1f5f9;background-image:radial-gradient(#e2e8f0 1.2px, transparent 1.2px)}
+.k29.k29{position:absolute;left:0;top:0;transform-origin:0 0}
+.k30.k30{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.k31.k31{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke;cursor:pointer}
+.k32.k32{fill:none;pointer-events:none}
+.k33.k33{fill:none;stroke:#2563eb;stroke-width:2;stroke-dasharray:6 5}
+.k34.k34{position:absolute;width:248px;height:92px;box-sizing:border-box;background:#ffffff;border-radius:10px;padding:14px 16px;cursor:grab;user-select:none;display:flex;flex-direction:column;gap:10px}
+.k35.k35{display:flex;align-items:center;gap:10px;min-width:0}
+.k36.k36{width:32px;height:32px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.k37.k37{font-size:15px;font-weight:500;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k38.k38{font-size:13px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k39.k39{position:absolute;left:117px;top:-7px;width:12px;height:12px;border-radius:50%;background:#ffffff}
+.k40.k40{position:absolute;bottom:-8px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;border:2px solid #0f172a;cursor:crosshair}
+.k41.k41{position:absolute;top:98px;font-size:11px;font-weight:500;color:#0f172a;background:#e2e8f0;padding:1px 7px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.k42.k42{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.k43.k43{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.k44.k44{font-size:20px}
+.k45.k45{font-size:14px;color:#475569}
+.k46.k46{position:absolute;left:16px;bottom:16px;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#475569;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;padding:6px 10px;pointer-events:none}
+.k47.k47{position:absolute;bottom:16px;display:flex;align-items:center;gap:2px;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:3px}
+.k48.k48{width:32px;height:32px;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:18px;color:#0f172a}
+.k49.k49{min-width:44px;text-align:center;font-size:13px;font-weight:500}
+.k50.k50{width:1px;height:20px;background:#e2e8f0;margin:0 4px}
+.k51.k51{height:32px;padding:0 10px;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;color:#0f172a}
+.k52.k52{position:absolute;top:0;right:0;bottom:0;width:360px;background:#ffffff;border-left:1px solid #e2e8f0;display:flex;flex-direction:column;z-index:4}
+.k53.k53{display:flex;align-items:center;gap:12px;padding:20px 20px 16px;border-bottom:1px solid #e2e8f0}
+.k54.k54{width:36px;height:36px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.k55.k55{display:flex;flex-direction:column;flex:1;min-width:0}
+.k56.k56{width:36px;height:36px;border-radius:50%;border:1px solid #e2e8f0;background:#ffffff;cursor:pointer;font-size:16px;color:#0f172a}
+.k57.k57{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:18px}
+.k58.k58{font-size:13px;font-weight:500;color:#475569}
+.k59.k59{height:44px;box-sizing:border-box;padding:0 14px;border:1px solid #e2e8f0;border-radius:6px;font-size:14px;color:#0f172a;outline:none}
+.k60.k60{box-sizing:border-box;padding:12px 14px;border:1px solid #e2e8f0;border-radius:6px;font-size:14px;line-height:1.4;color:#0f172a;outline:none;resize:vertical}
+.k61.k61{height:44px;box-sizing:border-box;padding:0 10px;border:1px solid #e2e8f0;border-radius:6px;font-size:14px;color:#0f172a;background:#ffffff;outline:none}
+.k62.k62{display:flex;align-items:center;gap:10px}
+.k63.k63{width:110px;height:44px;box-sizing:border-box;padding:0 14px;border:1px solid #e2e8f0;border-radius:6px;font-size:14px;color:#0f172a;outline:none}
+.k64.k64{display:flex;gap:2px;padding:3px;background:#e2e8f0;border-radius:8px}
+.k65.k65{flex:1;height:34px;border:none;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;color:#0f172a}
+.k66.k66{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:1px solid #e2e8f0}
+.k67.k67{display:flex;align-items:center;gap:10px;font-size:14px}
+.k68.k68{font-size:12px;font-weight:500;background:#e2e8f0;padding:2px 8px;border-radius:6px;min-width:20px;text-align:center}
+.k69.k69{color:#475569}
+.k70.k70{display:flex;gap:8px;padding:16px 20px;border-top:1px solid #e2e8f0}
+.k71.k71{height:44px;padding:0 18px;border-radius:12px;border:1px solid #e2e8f0;background:#ffffff;color:#9f1853;font-size:15px;font-weight:500;cursor:pointer}
+.k72.k72{height:44px;padding:0 24px;border-radius:12px;border:none;background:#0f172a;color:#ffffff;font-size:15px;font-weight:500;cursor:pointer}
+.k73.k73{position:fixed;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:10px 14px;background:#ffffff;border:1px solid #0f172a;border-radius:10px;pointer-events:none;z-index:50;opacity:0.95}
+.k74.k74{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.k75.k75{font-size:14px;font-weight:500}
+</style>
 </helmet>
-<div style="height:100vh; display:flex; flex-direction:column; background:#ffffff;">
-  <header style="height:60px; flex:none; display:flex; align-items:center; gap:16px; padding:0 20px; border-bottom:1px solid #dddddd; background:#ffffff; z-index:5;">
-    <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-      <div style="width:32px; height:32px; border-radius:8px; background:#181d26; display:flex; align-items:center; justify-content:center; flex:none;">
-        <svg width="18" height="18" viewBox="0 0 24 24" style="fill:none; stroke:#ffffff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;"><path d="M12 3v6M12 9l-6 6v6M12 9l6 6v6"></path></svg>
+<div class="k1">
+  <header class="k2">
+    <div class="k3">
+      <div class="k4">
+        <svg class="k5" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3v6M12 9l-6 6v6M12 9l6 6v6"></path></svg>
       </div>
-      <div style="display:flex; flex-direction:column; min-width:0;">
-        <span style="font-size:12px; font-weight:500; color:#41454d; letter-spacing:0.16px;">GTM Plays / Mid-market</span>
-        <h1 style="margin:0; font-size:16px; font-weight:500; color:#181d26; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Q4 webinar follow-up</h1>
+      <div class="k6">
+        <span class="k7">GTM Plays / Mid-market</span>
+        <h1 class="k8">Q4 webinar follow-up</h1>
       </div>
-      <span style="font-size:12px; font-weight:500; padding:3px 10px; border-radius:6px; background:{{ statusBg }}; color:{{ statusFg }};">{{ status }}</span>
+      <span class="k9" data-css="background:{{ statusBg }};color:{{ statusFg }}">{{ status }}</span>
     </div>
-    <div style="flex:1;"></div>
-    <div style="display:flex; align-items:center; gap:8px; font-size:14px; color:#333840;">
-      <span style="width:8px; height:8px; border-radius:50%; background:{{ validDot }};"></span>
+    <div class="k10"></div>
+    <div class="k11">
+      <span class="k12" data-css="background:{{ validDot }}"></span>
       <span>{{ validText }}</span>
     </div>
-    <div style="display:flex; gap:8px;">
-      <button onClick="{{ saveDraft }}" style="height:40px; padding:0 18px; border-radius:12px; border:1px solid #dddddd; background:#ffffff; color:#181d26; font-size:15px; font-weight:500; cursor:pointer;">{{ saveLabel }}</button>
-      <button onClick="{{ publish }}" style="height:40px; padding:0 18px; border-radius:12px; border:none; background:#181d26; color:#ffffff; font-size:15px; font-weight:500; cursor:pointer;" style-active="background:#0d1218;">{{ publishLabel }}</button>
+    <div class="k13">
+      <button class="k14" onClick="{{ saveDraft }}">{{ saveLabel }}</button>
+      <button class="k15" onClick="{{ publish }}" style-active="background:#0f172a;">{{ publishLabel }}</button>
     </div>
   </header>
 
-  <div style="flex:1; display:flex; min-height:0;">
-    <aside style="width:256px; flex:none; border-right:1px solid #dddddd; background:#ffffff; overflow-y:auto; padding:20px 16px; box-sizing:border-box; display:flex; flex-direction:column; gap:24px;">
-      <div style="display:flex; flex-direction:column; gap:4px;">
-        <span style="font-size:18px; font-weight:500;">Blocks</span>
-        <span style="font-size:13px; color:#41454d; line-height:1.35;">Drag onto the canvas to add a step.</span>
+  <div class="k16">
+    <aside class="k17">
+      <div class="k18">
+        <span class="k19">Blocks</span>
+        <span class="k20">Drag onto the canvas to add a step.</span>
       </div>
       <sc-for list="{{ palette }}" as="g" hint-placeholder-count="4">
-        <div style="display:flex; flex-direction:column; gap:6px;">
-          <span style="font-size:12px; font-weight:500; color:#41454d; letter-spacing:0.16px; text-transform:uppercase;">{{ g.label }}</span>
+        <div class="k21">
+          <span class="k22">{{ g.label }}</span>
           <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
-            <div onMouseDown="{{ it.onMouseDown }}" style="display:flex; align-items:center; gap:10px; padding:8px; border-radius:10px; border:1px solid #dddddd; background:#ffffff; cursor:grab; user-select:none;" style-hover="background:#f8fafc;">
-              <div style="width:30px; height:30px; flex:none; border-radius:6px; background:{{ it.bg }}; display:flex; align-items:center; justify-content:center;">
-                <svg width="16" height="16" viewBox="0 0 24 24" style="fill:none; stroke:{{ it.fg }}; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;"><path d="{{ it.icon }}"></path></svg>
+            <div class="k23" onMouseDown="{{ it.onMouseDown }}" style-hover="background:#f1f5f9;">
+              <div class="k24" data-css="background:{{ it.bg }}">
+                <svg class="k25" width="16" height="16" viewBox="0 0 24 24" data-css="stroke:{{ it.fg }}"><path d="{{ it.icon }}"></path></svg>
               </div>
-              <div style="display:flex; flex-direction:column; min-width:0;">
-                <span style="font-size:14px; font-weight:500; color:#181d26;">{{ it.name }}</span>
-                <span style="font-size:12px; color:#41454d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ it.desc }}</span>
+              <div class="k6">
+                <span class="k26">{{ it.name }}</span>
+                <span class="k27">{{ it.desc }}</span>
               </div>
             </div>
           </sc-for>
@@ -65,38 +144,38 @@ input,select,textarea,button{font-family:inherit;}
       </sc-for>
     </aside>
 
-    <main ref="{{ canvasRef }}" onMouseDown="{{ canvasDown }}" style="flex:1; position:relative; overflow:hidden; background-color:#f8fafc; background-image:radial-gradient(#cfd3da 1.2px, transparent 1.2px); background-size:{{ gridSize }}px {{ gridSize }}px; background-position:{{ panX }}px {{ panY }}px; cursor:{{ canvasCursor }};">
-      <div style="position:absolute; left:0; top:0; transform-origin:0 0; transform:translate({{ panX }}px, {{ panY }}px) scale({{ zoom }});">
-        <svg width="1" height="1" style="position:absolute; left:0; top:0; overflow:visible; pointer-events:none;">
+    <main class="k28" ref="{{ canvasRef }}" onMouseDown="{{ canvasDown }}" data-css="background-size:{{ gridSize }}px {{ gridSize }}px;background-position:{{ panX }}px {{ panY }}px;cursor:{{ canvasCursor }}">
+      <div class="k29" data-css="transform:translate({{ panX }}px, {{ panY }}px) scale({{ zoom }})">
+        <svg class="k30" width="1" height="1">
           <sc-for list="{{ edges }}" as="e" hint-placeholder-count="0">
             <g>
-              <path d="{{ e.d }}" onMouseDown="{{ e.onMouseDown }}" style="fill:none; stroke:transparent; stroke-width:14; pointer-events:stroke; cursor:pointer;"></path>
-              <path d="{{ e.d }}" style="fill:none; stroke:{{ e.stroke }}; stroke-width:{{ e.width }}; pointer-events:none;"></path>
+              <path class="k31" d="{{ e.d }}" onMouseDown="{{ e.onMouseDown }}"></path>
+              <path class="k32" d="{{ e.d }}" data-css="stroke:{{ e.stroke }};stroke-width:{{ e.width }}"></path>
             </g>
           </sc-for>
           <sc-if value="{{ linking }}" hint-placeholder-val="{{ false }}">
-            <path d="{{ linkD }}" style="fill:none; stroke:#458fff; stroke-width:2; stroke-dasharray:6 5;"></path>
+            <path class="k33" d="{{ linkD }}"></path>
           </sc-if>
         </svg>
         <sc-for list="{{ nodes }}" as="n" hint-placeholder-count="0">
-          <div data-node-id="{{ n.id }}" onMouseDown="{{ n.onMouseDown }}" onDoubleClick="{{ n.onDoubleClick }}" style="position:absolute; left:{{ n.left }}px; top:{{ n.top }}px; width:248px; height:92px; box-sizing:border-box; background:#ffffff; border:1px solid {{ n.borderColor }}; box-shadow:{{ n.ring }}; border-radius:10px; padding:14px 16px; cursor:grab; user-select:none; display:flex; flex-direction:column; gap:10px;">
-            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-              <div style="width:32px; height:32px; flex:none; border-radius:6px; background:{{ n.bg }}; display:flex; align-items:center; justify-content:center;">
-                <svg width="17" height="17" viewBox="0 0 24 24" style="fill:none; stroke:{{ n.fg }}; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;"><path d="{{ n.icon }}"></path></svg>
+          <div class="k34" data-node-id="{{ n.id }}" onMouseDown="{{ n.onMouseDown }}" onDoubleClick="{{ n.onDoubleClick }}" data-css="left:{{ n.left }}px;top:{{ n.top }}px;border:1px solid {{ n.borderColor }};box-shadow:{{ n.ring }}">
+            <div class="k35">
+              <div class="k36" data-css="background:{{ n.bg }}">
+                <svg class="k25" width="17" height="17" viewBox="0 0 24 24" data-css="stroke:{{ n.fg }}"><path d="{{ n.icon }}"></path></svg>
               </div>
-              <div style="display:flex; flex-direction:column; min-width:0;">
-                <span style="font-size:12px; font-weight:500; color:#41454d; letter-spacing:0.16px;">{{ n.caption }}</span>
-                <span style="font-size:15px; font-weight:500; color:#181d26; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ n.title }}</span>
+              <div class="k6">
+                <span class="k7">{{ n.caption }}</span>
+                <span class="k37">{{ n.title }}</span>
               </div>
             </div>
-            <span style="font-size:13px; color:#333840; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ n.summary }}</span>
+            <span class="k38">{{ n.summary }}</span>
             <sc-if value="{{ n.hasInput }}" hint-placeholder-val="{{ false }}">
-              <div style="position:absolute; left:117px; top:-7px; width:12px; height:12px; border-radius:50%; background:#ffffff; border:1px solid {{ n.inputBorder }};"></div>
+              <div class="k39" data-css="border:1px solid {{ n.inputBorder }}"></div>
             </sc-if>
             <sc-for list="{{ n.outs }}" as="o" hint-placeholder-count="0">
-              <div onMouseDown="{{ o.onMouseDown }}" title="Drag to connect" style="position:absolute; left:{{ o.left }}px; bottom:-8px; width:14px; height:14px; box-sizing:border-box; border-radius:50%; background:{{ o.dotBg }}; border:2px solid #181d26; cursor:crosshair;"></div>
+              <div class="k40" onMouseDown="{{ o.onMouseDown }}" title="Drag to connect" data-css="left:{{ o.left }}px;background:{{ o.dotBg }}"></div>
               <sc-if value="{{ o.hasLabel }}" hint-placeholder-val="{{ false }}">
-                <span style="position:absolute; left:{{ o.labelLeft }}px; top:98px; font-size:11px; font-weight:500; color:#181d26; background:#e0e2e6; padding:1px 7px; border-radius:6px; white-space:nowrap; pointer-events:none;">{{ o.label }}</span>
+                <span class="k41" data-css="left:{{ o.labelLeft }}px">{{ o.label }}</span>
               </sc-if>
             </sc-for>
           </div>
@@ -104,89 +183,89 @@ input,select,textarea,button{font-family:inherit;}
       </div>
 
       <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
-        <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none;">
-          <div style="display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center;">
-            <span style="font-size:20px;">Start with a trigger</span>
-            <span style="font-size:14px; color:#41454d;">Drag an Audience entry, Form or Event block from the left.</span>
+        <div class="k42">
+          <div class="k43">
+            <span class="k44">Start with a trigger</span>
+            <span class="k45">Drag an Audience entry, Form or Event block from the left.</span>
           </div>
         </div>
       </sc-if>
 
-      <div style="position:absolute; left:16px; bottom:16px; max-width:calc(100% - {{ hintRight }}px - 16px); box-sizing:border-box; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:12px; color:#41454d; background:#ffffff; border:1px solid #dddddd; border-radius:6px; padding:6px 10px; pointer-events:none;">Double-click a step to configure · Drag from a port to connect · Delete removes selection</div>
+      <div class="k46" data-css="max-width:calc(100% - {{ hintRight }}px - 16px)">Double-click a step to configure · Drag from a port to connect · Delete removes selection</div>
 
-      <div onMouseDown="{{ stop }}" style="position:absolute; right:{{ zoomRight }}px; bottom:16px; display:flex; align-items:center; gap:2px; background:#ffffff; border:1px solid #dddddd; border-radius:10px; padding:3px;">
-        <button onClick="{{ zoomOut }}" style="width:32px; height:32px; border:none; background:transparent; border-radius:6px; cursor:pointer; font-size:18px; color:#181d26;" style-hover="background:#f8fafc;">−</button>
-        <span style="min-width:44px; text-align:center; font-size:13px; font-weight:500;">{{ zoomPct }}</span>
-        <button onClick="{{ zoomIn }}" style="width:32px; height:32px; border:none; background:transparent; border-radius:6px; cursor:pointer; font-size:18px; color:#181d26;" style-hover="background:#f8fafc;">+</button>
-        <div style="width:1px; height:20px; background:#dddddd; margin:0 4px;"></div>
-        <button onClick="{{ fit }}" style="height:32px; padding:0 10px; border:none; background:transparent; border-radius:6px; cursor:pointer; font-size:13px; font-weight:500; color:#181d26;" style-hover="background:#f8fafc;">Fit</button>
+      <div class="k47" onMouseDown="{{ stop }}" data-css="right:{{ zoomRight }}px">
+        <button class="k48" onClick="{{ zoomOut }}" style-hover="background:#f1f5f9;">−</button>
+        <span class="k49">{{ zoomPct }}</span>
+        <button class="k48" onClick="{{ zoomIn }}" style-hover="background:#f1f5f9;">+</button>
+        <div class="k50"></div>
+        <button class="k51" onClick="{{ fit }}" style-hover="background:#f1f5f9;">Fit</button>
       </div>
 
       <sc-if value="{{ panelOpen }}" hint-placeholder-val="{{ false }}">
-        <section onMouseDown="{{ stop }}" style="position:absolute; top:0; right:0; bottom:0; width:360px; background:#ffffff; border-left:1px solid #dddddd; display:flex; flex-direction:column; z-index:4;">
-          <div style="display:flex; align-items:center; gap:12px; padding:20px 20px 16px; border-bottom:1px solid #dddddd;">
-            <div style="width:36px; height:36px; flex:none; border-radius:6px; background:{{ pBg }}; display:flex; align-items:center; justify-content:center;">
-              <svg width="19" height="19" viewBox="0 0 24 24" style="fill:none; stroke:{{ pFg }}; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;"><path d="{{ pIcon }}"></path></svg>
+        <section class="k52" onMouseDown="{{ stop }}">
+          <div class="k53">
+            <div class="k54" data-css="background:{{ pBg }}">
+              <svg class="k25" width="19" height="19" viewBox="0 0 24 24" data-css="stroke:{{ pFg }}"><path d="{{ pIcon }}"></path></svg>
             </div>
-            <div style="display:flex; flex-direction:column; flex:1; min-width:0;">
-              <span style="font-size:12px; font-weight:500; color:#41454d; letter-spacing:0.16px;">{{ pCat }}</span>
-              <span style="font-size:18px; font-weight:500;">{{ pType }}</span>
+            <div class="k55">
+              <span class="k7">{{ pCat }}</span>
+              <span class="k19">{{ pType }}</span>
             </div>
-            <button onClick="{{ closePanel }}" title="Close" style="width:36px; height:36px; border-radius:50%; border:1px solid #dddddd; background:#ffffff; cursor:pointer; font-size:16px; color:#181d26;">✕</button>
+            <button class="k56" onClick="{{ closePanel }}" title="Close">✕</button>
           </div>
-          <div style="flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:18px;">
-            <div style="display:flex; flex-direction:column; gap:6px;">
-              <span style="font-size:13px; font-weight:500; color:#41454d;">Step name</span>
-              <input value="{{ pTitle }}" onChange="{{ onTitle }}" placeholder="{{ pType }}" style="height:44px; box-sizing:border-box; padding:0 14px; border:1px solid #dddddd; border-radius:6px; font-size:14px; color:#181d26; outline:none;" style-focus="border-color:#458fff;">
+          <div class="k57">
+            <div class="k21">
+              <span class="k58">Step name</span>
+              <input class="k59" value="{{ pTitle }}" onChange="{{ onTitle }}" placeholder="{{ pType }}" style-focus="border-color:#2563eb;">
             </div>
             <sc-for list="{{ fields }}" as="f" hint-placeholder-count="3">
-              <div style="display:flex; flex-direction:column; gap:6px;">
-                <span style="font-size:13px; font-weight:500; color:#41454d;">{{ f.label }}</span>
+              <div class="k21">
+                <span class="k58">{{ f.label }}</span>
                 <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ false }}">
-                  <input value="{{ f.value }}" onChange="{{ f.onChange }}" style="height:44px; box-sizing:border-box; padding:0 14px; border:1px solid #dddddd; border-radius:6px; font-size:14px; color:#181d26; outline:none;" style-focus="border-color:#458fff;">
+                  <input class="k59" value="{{ f.value }}" onChange="{{ f.onChange }}" style-focus="border-color:#2563eb;">
                 </sc-if>
                 <sc-if value="{{ f.isTextarea }}" hint-placeholder-val="{{ false }}">
-                  <textarea value="{{ f.value }}" onChange="{{ f.onChange }}" rows="3" style="box-sizing:border-box; padding:12px 14px; border:1px solid #dddddd; border-radius:6px; font-size:14px; line-height:1.4; color:#181d26; outline:none; resize:vertical;" style-focus="border-color:#458fff;"></textarea>
+                  <textarea class="k60" value="{{ f.value }}" onChange="{{ f.onChange }}" rows="3" style-focus="border-color:#2563eb;"></textarea>
                 </sc-if>
                 <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}">
-                  <select value="{{ f.value }}" onChange="{{ f.onChange }}" style="height:44px; box-sizing:border-box; padding:0 10px; border:1px solid #dddddd; border-radius:6px; font-size:14px; color:#181d26; background:#ffffff; outline:none;">
+                  <select class="k61" value="{{ f.value }}" onChange="{{ f.onChange }}">
                     <sc-for list="{{ f.options }}" as="op" hint-placeholder-count="0">
                       <option value="{{ op.value }}">{{ op.value }}</option>
                     </sc-for>
                   </select>
                 </sc-if>
                 <sc-if value="{{ f.isNumber }}" hint-placeholder-val="{{ false }}">
-                  <div style="display:flex; align-items:center; gap:10px;">
-                    <input type="number" value="{{ f.value }}" onChange="{{ f.onChange }}" style="width:110px; height:44px; box-sizing:border-box; padding:0 14px; border:1px solid #dddddd; border-radius:6px; font-size:14px; color:#181d26; outline:none;" style-focus="border-color:#458fff;">
-                    <span style="font-size:14px; color:#41454d;">{{ f.unit }}</span>
+                  <div class="k62">
+                    <input class="k63" type="number" value="{{ f.value }}" onChange="{{ f.onChange }}" style-focus="border-color:#2563eb;">
+                    <span class="k45">{{ f.unit }}</span>
                   </div>
                 </sc-if>
                 <sc-if value="{{ f.isSeg }}" hint-placeholder-val="{{ false }}">
-                  <div style="display:flex; gap:2px; padding:3px; background:#e0e2e6; border-radius:8px;">
+                  <div class="k64">
                     <sc-for list="{{ f.options }}" as="op" hint-placeholder-count="0">
-                      <button onClick="{{ op.onClick }}" style="flex:1; height:34px; border:none; border-radius:6px; font-size:13px; font-weight:500; cursor:pointer; background:{{ op.bg }}; color:#181d26; box-shadow:{{ op.shadow }};">{{ op.value }}</button>
+                      <button class="k65" onClick="{{ op.onClick }}" data-css="background:{{ op.bg }};box-shadow:{{ op.shadow }}">{{ op.value }}</button>
                     </sc-for>
                   </div>
                 </sc-if>
               </div>
             </sc-for>
             <sc-if value="{{ hasBranches }}" hint-placeholder-val="{{ false }}">
-              <div style="display:flex; flex-direction:column; gap:8px; padding-top:18px; border-top:1px solid #dddddd;">
-                <span style="font-size:13px; font-weight:500; color:#41454d;">Branches</span>
+              <div class="k66">
+                <span class="k58">Branches</span>
                 <sc-for list="{{ branches }}" as="b" hint-placeholder-count="2">
-                  <div style="display:flex; align-items:center; gap:10px; font-size:14px;">
-                    <span style="font-size:12px; font-weight:500; background:#e0e2e6; padding:2px 8px; border-radius:6px; min-width:20px; text-align:center;">{{ b.label }}</span>
-                    <span style="color:#41454d;">→</span>
-                    <span style="color:{{ b.color }};">{{ b.target }}</span>
+                  <div class="k67">
+                    <span class="k68">{{ b.label }}</span>
+                    <span class="k69">→</span>
+                    <span data-css="color:{{ b.color }}">{{ b.target }}</span>
                   </div>
                 </sc-for>
               </div>
             </sc-if>
           </div>
-          <div style="display:flex; gap:8px; padding:16px 20px; border-top:1px solid #dddddd;">
-            <button onClick="{{ deleteOpen }}" style="height:44px; padding:0 18px; border-radius:12px; border:1px solid #dddddd; background:#ffffff; color:#aa2d00; font-size:15px; font-weight:500; cursor:pointer;">Delete step</button>
-            <div style="flex:1;"></div>
-            <button onClick="{{ closePanel }}" style="height:44px; padding:0 24px; border-radius:12px; border:none; background:#181d26; color:#ffffff; font-size:15px; font-weight:500; cursor:pointer;" style-active="background:#0d1218;">Done</button>
+          <div class="k70">
+            <button class="k71" onClick="{{ deleteOpen }}">Delete step</button>
+            <div class="k10"></div>
+            <button class="k72" onClick="{{ closePanel }}" style-active="background:#0f172a;">Done</button>
           </div>
         </section>
       </sc-if>
@@ -194,11 +273,11 @@ input,select,textarea,button{font-family:inherit;}
   </div>
 
   <sc-if value="{{ ghostOn }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed; left:{{ ghostX }}px; top:{{ ghostY }}px; transform:translate(-50%,-50%); display:flex; align-items:center; gap:10px; padding:10px 14px; background:#ffffff; border:1px solid #181d26; border-radius:10px; pointer-events:none; z-index:50; opacity:0.95;">
-      <div style="width:28px; height:28px; border-radius:6px; background:{{ ghostBg }}; display:flex; align-items:center; justify-content:center;">
-        <svg width="15" height="15" viewBox="0 0 24 24" style="fill:none; stroke:{{ ghostFg }}; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;"><path d="{{ ghostIcon }}"></path></svg>
+    <div class="k73" data-css="left:{{ ghostX }}px;top:{{ ghostY }}px">
+      <div class="k74" data-css="background:{{ ghostBg }}">
+        <svg class="k25" width="15" height="15" viewBox="0 0 24 24" data-css="stroke:{{ ghostFg }}"><path d="{{ ghostIcon }}"></path></svg>
       </div>
-      <span style="font-size:14px; font-weight:500;">{{ ghostName }}</span>
+      <span class="k75">{{ ghostName }}</span>
     </div>
   </sc-if>
 </div>
@@ -206,10 +285,10 @@ input,select,textarea,button{font-family:inherit;}
 <script type="text/x-dc" data-dc-script data-props="{&quot;snapToGrid&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;edgeStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;curved&quot;,&quot;orthogonal&quot;],&quot;default&quot;:&quot;curved&quot;,&quot;tsType&quot;:&quot;'curved'|'orthogonal'&quot;},&quot;openPanelOnDrop&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 const W = 248, H = 92, GRID = 16;
 const CATS = {
-  trigger: { label: 'Trigger', bg: '#a8d8c4', fg: '#0a2e0e' },
-  decision: { label: 'Decision', bg: '#f4d35e', fg: '#181d26' },
-  action: { label: 'Action', bg: '#fcab79', fg: '#181d26' },
-  goal: { label: 'Goal', bg: '#0a2e0e', fg: '#ffffff' }
+  trigger: { label: 'Trigger', bg: '#d0e2ff', fg: '#005d5d' },
+  decision: { label: 'Decision', bg: '#f1c21b', fg: '#0f172a' },
+  action: { label: 'Action', bg: '#fa4d56', fg: '#0f172a' },
+  goal: { label: 'Goal', bg: '#005d5d', fg: '#ffffff' }
 };
 const IC = {
   users: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2.5 3 5',
@@ -416,21 +495,21 @@ class Component extends DCLogic {
       const outs = T.outputs.map((lab, i) => {
         const conn = s.edges.some(e => e.from === n.id && e.port === i); if (!conn) open++;
         const px = W * (i + 1) / (T.outputs.length + 1);
-        return { label: lab, hasLabel: !!lab, left: px - 7, labelLeft: px + 10, dotBg: conn ? '#181d26' : '#ffffff', onMouseDown: ev => this.portDown(n.id, i, ev) };
+        return { label: lab, hasLabel: !!lab, left: px - 7, labelLeft: px + 10, dotBg: conn ? '#0f172a' : '#ffffff', onMouseDown: ev => this.portDown(n.id, i, ev) };
       });
       return {
         id: n.id, left: n.x, top: n.y, title: n.title || T.name, caption: n.title ? T.name : C.label, summary: T.sum(n.config),
         bg: C.bg, fg: C.fg, icon: T.icon, hasInput: T.cat !== 'trigger', outs,
-        borderColor: tgt ? '#458fff' : act ? '#181d26' : '#dddddd',
-        ring: tgt ? '0 0 0 2px #458fff' : act ? '0 0 0 1px #181d26' : 'none',
-        inputBorder: tgt ? '#458fff' : '#9297a0',
+        borderColor: tgt ? '#2563eb' : act ? '#0f172a' : '#e2e8f0',
+        ring: tgt ? '0 0 0 2px #2563eb' : act ? '0 0 0 1px #0f172a' : 'none',
+        inputBorder: tgt ? '#2563eb' : '#7d8ba0',
         onMouseDown: e => this.nodeDown(n.id, e), onDoubleClick: e => { e.stopPropagation(); this.setState({ open: n.id, sel: { type: 'node', id: n.id } }); }
       };
     });
     const edges = s.edges.filter(e => byId[e.from] && byId[e.to]).map(e => {
       const a = outPos(byId[e.from], e.port), t = byId[e.to];
       const sel = s.sel && s.sel.type === 'edge' && s.sel.id === e.id;
-      return { d: this.path(a, { x: t.x + W / 2, y: t.y - 6 }), stroke: sel ? '#181d26' : '#9297a0', width: sel ? 3 : 2,
+      return { d: this.path(a, { x: t.x + W / 2, y: t.y - 6 }), stroke: sel ? '#0f172a' : '#7d8ba0', width: sel ? 3 : 2,
         onMouseDown: ev => { ev.stopPropagation(); this.setState({ sel: { type: 'edge', id: e.id } }); } };
     });
     let linkD = '';
@@ -452,11 +531,11 @@ class Component extends DCLogic {
           const v = on.config[f.k];
           return { label: f.l, value: v, unit: f.u || '', isText: f.t === 'text', isTextarea: f.t === 'textarea', isSelect: f.t === 'select', isNumber: f.t === 'number', isSeg: f.t === 'seg',
             onChange: e => this.setCfg(on.id, f.k, f.t === 'number' ? e.target.value : e.target.value),
-            options: (f.o || []).map(o => ({ value: o, bg: o === v ? '#ffffff' : 'transparent', shadow: o === v ? '0 1px 2px rgba(24,29,38,0.12)' : 'none', onClick: () => this.setCfg(on.id, f.k, o) })) };
+            options: (f.o || []).map(o => ({ value: o, bg: o === v ? '#ffffff' : 'transparent', shadow: o === v ? '0 1px 2px rgba(15,23,42,0.12)' : 'none', onClick: () => this.setCfg(on.id, f.k, o) })) };
         }),
         hasBranches: T.cat === 'decision',
         branches: T.outputs.map((lab, i) => { const e = s.edges.find(x => x.from === on.id && x.port === i); const t = e && byId[e.to];
-          return { label: lab, target: t ? (t.title || TYPES[t.type].name) : 'Not connected', color: t ? '#181d26' : '#aa2d00' }; }),
+          return { label: lab, target: t ? (t.title || TYPES[t.type].name) : 'Not connected', color: t ? '#0f172a' : '#9f1853' }; }),
         deleteOpen: () => this.removeNode(on.id)
       });
     }
@@ -470,8 +549,8 @@ class Component extends DCLogic {
       zoomIn: () => this.zoomCenter(1.2), zoomOut: () => this.zoomCenter(1 / 1.2), fit: () => this.fit(),
       canvasDown: e => this.canvasDown(e),
       validText: open ? `${open} open branch${open > 1 ? 'es' : ''}` : 'All branches connected',
-      validDot: open ? '#d9a441' : '#39bf45',
-      status: s.status, statusBg: s.status === 'Live' ? '#a8d8c4' : '#e0e2e6', statusFg: s.status === 'Live' ? '#0a2e0e' : '#181d26',
+      validDot: open ? '#f1c21b' : '#198038',
+      status: s.status, statusBg: s.status === 'Live' ? '#d0e2ff' : '#e2e8f0', statusFg: s.status === 'Live' ? '#005d5d' : '#0f172a',
       saveLabel: s.saved ? 'Saved' : 'Save draft', publishLabel: s.status === 'Live' ? 'Unpublish' : 'Publish play',
       saveDraft: () => this.setState({ saved: true }),
       publish: () => this.setState(st => ({ status: st.status === 'Live' ? 'Draft' : 'Live' })),

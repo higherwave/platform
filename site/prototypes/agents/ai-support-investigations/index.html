@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-driven investigations</title>
 <script src="./support.js"></script>
+<script src="../../shared/computed-styles.js"></script>
 </head>
 <body>
 <x-dc>
@@ -13,173 +14,283 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="./image-slot.js"></script>
 <style>
-body{margin:0;background:#f8fafc;font-family:Inter,system-ui,sans-serif;color:#181d26;-webkit-font-smoothing:antialiased}
-a{color:#1b61c9;text-decoration:none}a:hover{color:#1a3866}
+body{margin:0;background:#f1f5f9;font-family:Inter,system-ui,sans-serif;color:#0f172a;-webkit-font-smoothing:antialiased}
+a{color:#2563eb;text-decoration:none}a:hover{color:#002d9c}
 @keyframes dotPulse{0%,80%,100%{opacity:.25}40%{opacity:1}}
 @keyframes guidePing{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
 @keyframes guideIn{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
 @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
+<style>
+/* Moved out of style attributes. */
+.k36d.k36d{font-size:11px;color:#e2e8f0}
+.k36d.k36d{font-size:11px;color:#e2e8f0}
+.k1.k1{min-height:100vh;background:#f1f5f9;position:relative;overflow-x:hidden}
+.k2.k2{height:72px;background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:24px;padding:0 24px}
+.k3.k3{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.k4.k4{width:26px;height:30px;background:#9f1853;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:18px}
+.k5.k5{font-size:16px;font-weight:600}
+.k6.k6{flex:1;display:flex;justify-content:center;min-width:0}
+.k7.k7{display:flex;align-items:center;gap:12px;width:100%;max-width:320px;color:#475569;font-size:14px}
+.k8.k8{display:flex;align-items:center;gap:28px;font-size:12px;font-weight:500;flex:0 0 auto}
+.k9.k9{width:1px;height:18px;background:#e2e8f0}
+.k10.k10{display:flex;align-items:center;gap:6px}
+.k11.k11{width:28px;height:28px;border-radius:50%;background:#e2e8f0;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#475569}
+.k12.k12{background:#0f172a;position:relative;overflow:hidden;min-height:246px;display:flex;align-items:center}
+.k13.k13{position:absolute;top:0;right:0;bottom:0;width:min(620px,55%);background:url('assets/hero-actor.png') right center/cover no-repeat}
+.k14.k14{position:absolute;top:0;bottom:0;right:min(620px,55%);width:0;box-shadow:0 0 60px 50px #0f172a}
+.k15.k15{position:relative;max-width:1140px;width:100%;margin:0 auto;padding:28px 48px;box-sizing:border-box;pointer-events:none}
+.k16.k16{margin:0;font-size:40px;font-weight:500;line-height:1.2;color:#fff;letter-spacing:-0.5px}
+.k17.k17{color:#fa4d56}
+.k18.k18{margin:20px 0 32px;font-size:18px;color:#e2e8f0;font-weight:400}
+.k19.k19{display:inline-flex;min-height:24px;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:500;pointer-events:auto}
+.k20.k20{max-width:1140px;margin:0 auto;padding:40px 48px 96px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:48px 96px;align-items:flex-start}
+.k21.k21{flex:0 1 480px;min-width:0}
+.k22.k22{margin:0 0 18px;font-size:18px;font-weight:400}
+.k23.k23{display:grid;grid-template-columns:repeat(3,minmax(0,150px));gap:13px}
+.k24.k24{position:relative;z-index:5}
+.k25.k25{position:absolute;top:-6px;left:-6px;width:16px;height:16px;z-index:2;pointer-events:none}
+.k26.k26{position:absolute;inset:0;border-radius:50%;background:#2563eb;animation:guidePing 1.6s ease-out infinite}
+.k27.k27{position:absolute;inset:3px;border-radius:50%;background:#2563eb;border:2px solid #fff}
+.k28.k28{position:absolute;top:18px;width:250px;background:#0f172a;color:#fff;border-radius:8px;padding:16px 16px 14px;box-shadow:0 10px 30px rgba(15,23,42,.28);animation:guideIn .35s ease-out both;z-index:3}
+.k29.k29{position:absolute;top:22px;width:12px;height:12px;background:#0f172a;transform:rotate(45deg)}
+.k30.k30{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.k31.k31{font-size:11px;font-weight:500;color:#fa4d56;letter-spacing:.4px;text-transform:uppercase}
+.k32.k32{width:24px;height:24px;margin:-4px -6px 0 0;border:0;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.k33.k33{font-size:14px;line-height:1.5;font-weight:400}
+.k34.k34{font-weight:600}
+.k35.k35{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.k36.k36{font-size:11px;color:#475569}
+.k37.k37{font:inherit;font-size:12px;font-weight:500;color:#0f172a;background:#fff;border:0;border-radius:4px;padding:6px 12px;cursor:pointer}
+.k38.k38{width:100%;box-sizing:border-box;aspect-ratio:150/153;background:#9f1853;color:#fff;border:0;border-radius:6px;padding:16px;text-align:left;display:flex;align-items:flex-end;font:inherit;font-size:15px;line-height:1.35;cursor:pointer;transition:transform .15s, box-shadow .15s}
+.k39.k39{aspect-ratio:150/153;background:#005d5d;color:#fff;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box}
+.k40.k40{aspect-ratio:150/153;background:#e2e8f0;color:#0f172a;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box}
+.k41.k41{aspect-ratio:150/153;background:#fa4d56;color:#0f172a;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box}
+.k42.k42{aspect-ratio:150/153;background:#0f172a;color:#fff;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box}
+.k43.k43{aspect-ratio:150/153;background:#d0e2ff;color:#0f172a;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box}
+.k44.k44{aspect-ratio:150/153;background:#f1c21b;color:#0f172a;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box}
+.k45.k45{aspect-ratio:150/153;background:#9f1853;color:#fff;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box}
+.k46.k46{flex:1 1 420px;min-width:0;max-width:550px;display:flex;flex-direction:column;gap:16px}
+.k47.k47{background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:20px 24px;box-shadow:0 2px 4px rgba(15,23,42,.06)}
+.k48.k48{margin:0 0 14px;font-size:16px;font-weight:500}
+.k49.k49{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:12px;color:#2563eb}
+.k50.k50{display:flex;flex-direction:column;gap:12px;font-size:12px;color:#2563eb}
+.k51.k51{position:fixed;inset:0;background:rgba(15,23,42,.12);z-index:9}
+.k52.k52{position:fixed;top:12px;right:12px;bottom:12px;width:404px;max-width:calc(100vw - 24px);background:#fff;border-radius:12px;box-shadow:0 12px 40px rgba(15,23,42,.22);display:flex;flex-direction:column;overflow:hidden;z-index:10;transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+.k53.k53{height:72px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px;box-shadow:0 2px 6px rgba(15,23,42,.08);position:relative;z-index:1}
+.k54.k54{font-size:18px;font-weight:400}
+.k55.k55{width:40px;height:40px;border:0;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.k56.k56{flex:1;overflow-y:auto;background:#f1f5f9;padding:20px 16px;display:flex;flex-direction:column}
+.k57.k57{flex:1}
+.k58.k58{animation:msgIn .28s ease-out both;margin-top:12px}
+.k59.k59{display:flex;justify-content:flex-end}
+.k60.k60{background:#0f172a;color:#fff;padding:10px 12px;border-radius:14px 14px 0 14px;font-size:15px;max-width:80%;word-break:break-all}
+.k61.k61{display:flex;align-items:flex-end;gap:8px}
+.k62.k62{width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#0f172a;display:flex;align-items:center;justify-content:center;color:#fa4d56;font-size:12px;font-weight:600}
+.k63.k63{flex:1;min-width:0;background:#fff;border:1px solid #e2e8f0;border-radius:14px 14px 14px 0;padding:14px 16px 16px;font-size:13px;line-height:1.6;color:#0f172a}
+.k64.k64{display:flex;align-items:center;gap:8px;color:#475569}
+.k65.k65{display:flex;gap:4px}
+.k66.k66{width:6px;height:6px;border-radius:50%;background:#475569;animation:dotPulse 1.2s infinite}
+.k67.k67{width:6px;height:6px;border-radius:50%;background:#475569;animation:dotPulse 1.2s .15s infinite}
+.k68.k68{width:6px;height:6px;border-radius:50%;background:#475569;animation:dotPulse 1.2s .3s infinite}
+.k69.k69{white-space:pre-line}
+.k70.k70{margin-bottom:8px}
+.k71.k71{display:flex;flex-direction:column;gap:4px}
+.k72.k72{align-self:flex-start;font:inherit;font-size:13px;font-weight:500;color:#0f172a;background:#fff;border:1.5px solid #2563eb;border-radius:4px;padding:5px 14px;cursor:default}
+.k73.k73{align-self:flex-start;font:inherit;font-size:13px;font-weight:500;color:#0f172a;background:transparent;border:1.5px solid transparent;border-radius:4px;padding:5px 14px;cursor:pointer}
+.k74.k74{align-self:flex-start;font-size:13px;font-weight:500;color:#475569;border:1.5px solid transparent;padding:5px 14px}
+.k75.k75{margin-top:12px;font:inherit;font-size:13px;font-weight:500;color:#2563eb;background:transparent;border:0;padding:0;cursor:pointer}
+.k76.k76{margin-top:12px;font-size:13px;font-weight:500;color:#475569}
+.k77.k77{margin:12px 0 0 32px;display:flex;flex-direction:column;gap:12px}
+.k78.k78{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 12px 8px}
+.k79.k79{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.k80.k80{font-size:12px;font-weight:500}
+.k81.k81{font-size:11px;color:#475569}
+.k82.k82{width:100%;height:auto;display:block;overflow:visible}
+.k83.k83{background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+.k84.k84{padding:14px 14px 12px}
+.k85.k85{display:flex;align-items:center;justify-content:space-between}
+.k86.k86{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}
+.k87.k87{width:8px;height:8px;border-radius:50%;background:#198038}
+.k88.k88{font-size:14px;font-weight:500}
+.k89.k89{height:6px;background:#e2e8f0;border-radius:3px;margin:10px 0 12px;overflow:hidden}
+.k90.k90{width:94%;height:100%;background:#198038;border-radius:3px}
+.k91.k91{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:12px;color:#475569}
+.k92.k92{border-top:1px solid #e2e8f0;padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.k93.k93{font-size:12px;font-weight:500;margin-bottom:2px}
+.k94.k94{display:block;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px}
+.k95.k95{font-size:13px;color:#2563eb}
+.k96.k96{font-size:11px;color:#475569;margin-top:2px}
+.k97.k97{display:block;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;background:#f1f5f9}
+.k98.k98{flex:0 0 auto;border-top:1px solid #e2e8f0;padding:12px 16px 14px;background:#fff}
+.k99.k99{display:flex;align-items:center;gap:8px;border:1.5px solid #e2e8f0;border-radius:24px;padding:4px 6px 4px 16px;background:#f1f5f9}
+.k100.k100{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:#0f172a;height:36px}
+.k101.k101{width:36px;height:36px;border:0;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.k102.k102{position:fixed;width:250px;background:#0f172a;color:#fff;border-radius:8px;padding:16px 16px 14px;box-shadow:0 10px 30px rgba(15,23,42,.28);z-index:12;transition:top .25s ease;animation:guideIn .35s ease-out both}
+.k103.k103{position:absolute;right:-6px;width:12px;height:12px;background:#0f172a;transform:rotate(45deg)}
+.k104.k104{font-size:14px;line-height:1.5;font-weight:400;text-wrap:pretty}
+.k105.k105{display:flex;justify-content:space-between;align-items:center;margin-top:14px;min-height:26px}
+</style>
 </helmet>
-<div style="min-height:100vh;background:#f8fafc;position:relative;overflow-x:hidden">
-  <header style="height:72px;background:#fff;border-bottom:1px solid #dddddd;display:flex;align-items:center;gap:24px;padding:0 24px">
-    <div style="display:flex;align-items:center;gap:12px;flex:0 0 auto">
-      <div style="width:26px;height:30px;background:#aa2d00;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:18px">A</div>
-      <span style="font-size:16px;font-weight:600">Argus</span>
+<div class="k1">
+  <header class="k2">
+    <div class="k3">
+      <div class="k4">A</div>
+      <span class="k5">Argus</span>
     </div>
-    <div style="flex:1;display:flex;justify-content:center;min-width:0">
-      <div style="display:flex;align-items:center;gap:12px;width:100%;max-width:320px;color:#41454d;font-size:14px">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181d26" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <div class="k6">
+      <div class="k7">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
         <span>Find Anything</span>
       </div>
     </div>
-    <nav style="display:flex;align-items:center;gap:28px;font-size:12px;font-weight:500;flex:0 0 auto">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#181d26" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 015 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"></path></svg>
-      <span style="width:1px;height:18px;background:#dddddd"></span>
-      <span style="display:flex;align-items:center;gap:6px">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="#181d26"><rect x="0" y="0" width="3.5" height="3.5"></rect><rect x="5.25" y="0" width="3.5" height="3.5"></rect><rect x="10.5" y="0" width="3.5" height="3.5"></rect><rect x="0" y="5.25" width="3.5" height="3.5"></rect><rect x="5.25" y="5.25" width="3.5" height="3.5"></rect><rect x="10.5" y="5.25" width="3.5" height="3.5"></rect><rect x="0" y="10.5" width="3.5" height="3.5"></rect><rect x="5.25" y="10.5" width="3.5" height="3.5"></rect><rect x="10.5" y="10.5" width="3.5" height="3.5"></rect></svg>
+    <nav class="k8">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 015 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"></path></svg>
+      <span class="k9"></span>
+      <span class="k10">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="#0f172a"><rect x="0" y="0" width="3.5" height="3.5"></rect><rect x="5.25" y="0" width="3.5" height="3.5"></rect><rect x="10.5" y="0" width="3.5" height="3.5"></rect><rect x="0" y="5.25" width="3.5" height="3.5"></rect><rect x="5.25" y="5.25" width="3.5" height="3.5"></rect><rect x="10.5" y="5.25" width="3.5" height="3.5"></rect><rect x="0" y="10.5" width="3.5" height="3.5"></rect><rect x="5.25" y="10.5" width="3.5" height="3.5"></rect><rect x="10.5" y="10.5" width="3.5" height="3.5"></rect></svg>
         CIA Platform</span>
-      <span style="display:flex;align-items:center;gap:6px">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#181d26" stroke-width="2"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"></path></svg>
+      <span class="k10">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"></path></svg>
         Make Short URL</span>
-      <span style="display:flex;align-items:center;gap:6px">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#181d26" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
+      <span class="k10">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
         Production
-        <svg width="10" height="10" viewBox="0 0 10 10" fill="#181d26"><path d="M1 3h8L5 7z"></path></svg></span>
-      <div style="width:28px;height:28px;border-radius:50%;background:#e0e2e6;border:1px solid #dddddd;display:flex;align-items:center;justify-content:center;font-size:11px;color:#41454d">JD</div>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="#0f172a"><path d="M1 3h8L5 7z"></path></svg></span>
+      <div class="k11">JD</div>
     </nav>
   </header>
 
-  <section style="background:#1c1717;position:relative;overflow:hidden;min-height:246px;display:flex;align-items:center">
-    <div style="position:absolute;top:0;right:0;bottom:0;width:min(620px,55%);background:url('assets/hero-actor.png') right center/cover no-repeat"></div>
-    <div style="position:absolute;top:0;bottom:0;right:min(620px,55%);width:0;box-shadow:0 0 60px 50px #1c1717"></div>
-    <div style="position:relative;max-width:1140px;width:100%;margin:0 auto;padding:28px 48px;box-sizing:border-box;pointer-events:none">
-      <h1 style="margin:0;font-size:40px;font-weight:500;line-height:1.2;color:#fff;letter-spacing:-0.5px">Understand the <span style="color:#fcab79">Story</span><br>Behind Every Stream</h1>
-      <p style="margin:20px 0 32px;font-size:18px;color:#e0e2e6;font-weight:400">Find and troubleshoot account, user, device, and streaming issues fast.</p>
-      <a href="#" style="display:inline-flex;min-height:24px;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:500;pointer-events:auto">
+  <section class="k12">
+    <div class="k13"></div>
+    <div class="k14"></div>
+    <div class="k15">
+      <h1 class="k16">Understand the <span class="k17">Story</span><br>Behind Every Stream</h1>
+      <p class="k18">Find and troubleshoot account, user, device, and streaming issues fast.</p>
+      <a class="k19" href="#">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9M19 14v6H4V5h6"></path></svg>
         View all CIA Platform apps</a>
     </div>
   </section>
 
-  <main style="max-width:1140px;margin:0 auto;padding:40px 48px 96px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:48px 96px;align-items:flex-start">
-    <div style="flex:0 1 480px;min-width:0">
-      <h2 style="margin:0 0 18px;font-size:18px;font-weight:400">Where do you want to start?</h2>
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,150px));gap:13px">
-        <div ref="{{ tileRef }}" style="position:relative;z-index:5">
+  <main class="k20">
+    <div class="k21">
+      <h2 class="k22">Where do you want to start?</h2>
+      <div class="k23">
+        <div class="k24" ref="{{ tileRef }}">
         <sc-if value="{{ guideVisible }}" hint-placeholder-val="{{ true }}">
-          <span style="position:absolute;top:-6px;left:-6px;width:16px;height:16px;z-index:2;pointer-events:none">
-            <span style="position:absolute;inset:0;border-radius:50%;background:#1b61c9;animation:guidePing 1.6s ease-out infinite"></span>
-            <span style="position:absolute;inset:3px;border-radius:50%;background:#1b61c9;border:2px solid #fff"></span>
+          <span class="k25">
+            <span class="k26"></span>
+            <span class="k27"></span>
           </span>
-          <div role="dialog" aria-label="Getting started" style="position:absolute;left:{{ guide.boxLeft }};right:{{ guide.boxRight }};top:18px;width:250px;background:#181d26;color:#fff;border-radius:8px;padding:16px 16px 14px;box-shadow:0 10px 30px rgba(24,29,38,.28);animation:guideIn .35s ease-out both;z-index:3">
-            <span style="position:absolute;left:{{ guide.arrowLeft }};right:{{ guide.arrowRight }};top:22px;width:12px;height:12px;background:#181d26;transform:rotate(45deg)"></span>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-              <span style="font-size:11px;font-weight:500;color:#fcab79;letter-spacing:.4px;text-transform:uppercase">Start here</span>
-              <button onClick="{{ dismissGuide }}" aria-label="Dismiss" style="width:24px;height:24px;margin:-4px -6px 0 0;border:0;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:rgba(255,255,255,.1)">
-                <svg width="10" height="10" viewBox="0 0 10 10" stroke="#e0e2e6" stroke-width="1.6"><path d="M1 1l8 8M9 1L1 9"></path></svg>
+          <div class="k28" role="dialog" aria-label="Getting started" data-css="left:{{ guide.boxLeft }};right:{{ guide.boxRight }}">
+            <span class="k29" data-css="left:{{ guide.arrowLeft }};right:{{ guide.arrowRight }}"></span>
+            <div class="k30">
+              <span class="k31">Start here</span>
+              <button class="k32" onClick="{{ dismissGuide }}" aria-label="Dismiss" style-hover="background:rgba(255,255,255,.1)">
+                <svg width="10" height="10" viewBox="0 0 10 10" stroke="#e2e8f0" stroke-width="1.6"><path d="M1 1l8 8M9 1L1 9"></path></svg>
               </button>
             </div>
-            <div style="font-size:14px;line-height:1.5;font-weight:400">Select <b style="font-weight:600">Performance Issues / Latency</b> to launch the Investigation Assistant.</div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
-              <span style="font-size:11px;color:#9297a0">Step 1 of 5</span>
-              <button onClick="{{ startPerformance }}" style="font:inherit;font-size:12px;font-weight:500;color:#181d26;background:#fff;border:0;border-radius:4px;padding:6px 12px;cursor:pointer" style-hover="background:#e0e2e6">Show me</button>
+            <div class="k33">Select <b class="k34">Performance Issues / Latency</b> to launch the Investigation Assistant.</div>
+            <div class="k35">
+              <span class="k36d">Step 1 of 5</span>
+              <button class="k37" onClick="{{ startPerformance }}" style-hover="background:#e2e8f0">Show me</button>
             </div>
           </div>
         </sc-if>
-        <button onClick="{{ startPerformance }}" style="width:100%;box-sizing:border-box;aspect-ratio:150/153;background:#aa2d00;color:#fff;border:0;border-radius:6px;padding:16px;text-align:left;display:flex;align-items:flex-end;font:inherit;font-size:15px;line-height:1.35;cursor:pointer;transition:transform .15s, box-shadow .15s" style-hover="transform:translateY(-2px);box-shadow:0 6px 16px rgba(24,29,38,.2)" style-active="transform:translateY(0)">Performance Issues / Latency</button>
+        <button class="k38" onClick="{{ startPerformance }}" style-hover="transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,23,42,.2)" style-active="transform:translateY(0)">Performance Issues / Latency</button>
         </div>
-        <div style="aspect-ratio:150/153;background:#0a2e0e;color:#fff;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box">Token Authentication Issue Reported</div>
-        <div style="aspect-ratio:150/153;background:#f5e9d4;color:#181d26;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box">Game Crash Issue Reported</div>
-        <div style="aspect-ratio:150/153;background:#fcab79;color:#181d26;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box">Reported Playback Issues</div>
-        <div style="aspect-ratio:150/153;background:#181d26;color:#fff;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box">Access Blocked</div>
-        <div style="aspect-ratio:150/153;background:#a8d8c4;color:#181d26;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box">Login Issues</div>
-        <div style="aspect-ratio:150/153;background:#d9a441;color:#181d26;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box">Error / Anomaly Detected</div>
-        <div style="aspect-ratio:150/153;background:#aa2d00;color:#fff;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box">Ad Delivery Problems</div>
-        <div style="aspect-ratio:150/153;background:#0a2e0e;color:#fff;border-radius:6px;padding:16px;display:flex;align-items:flex-end;font-size:15px;line-height:1.35;box-sizing:border-box">Game Save Blocked</div>
+        <div class="k39">Token Authentication Issue Reported</div>
+        <div class="k40">Game Crash Issue Reported</div>
+        <div class="k41">Reported Playback Issues</div>
+        <div class="k42">Access Blocked</div>
+        <div class="k43">Login Issues</div>
+        <div class="k44">Error / Anomaly Detected</div>
+        <div class="k45">Ad Delivery Problems</div>
+        <div class="k39">Game Save Blocked</div>
       </div>
     </div>
 
-    <div style="flex:1 1 420px;min-width:0;max-width:550px;display:flex;flex-direction:column;gap:16px">
-      <div style="background:#fff;border:1px solid #dddddd;border-radius:6px;padding:20px 24px;box-shadow:0 2px 4px rgba(24,29,38,.06)">
-        <h3 style="margin:0 0 14px;font-size:16px;font-weight:500">Saved Sessions</h3>
-        <div style="display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:12px;color:#254fad">
-          <span><b style="font-weight:600">CID:</b> ... 74637</span><span>7 Apr 2026 8:21AM PST</span>
-          <span><b style="font-weight:600">CID:</b> ... 483663</span><span>1 Apr 2026 11:06AM PST</span>
-          <span><b style="font-weight:600">CID:</b> ... 70393</span><span>22 Mar 2026 4:30PM PST</span>
+    <div class="k46">
+      <div class="k47">
+        <h3 class="k48">Saved Sessions</h3>
+        <div class="k49">
+          <span><b class="k34">CID:</b> ... 74637</span><span>7 Apr 2026 8:21AM PST</span>
+          <span><b class="k34">CID:</b> ... 483663</span><span>1 Apr 2026 11:06AM PST</span>
+          <span><b class="k34">CID:</b> ... 70393</span><span>22 Mar 2026 4:30PM PST</span>
         </div>
       </div>
-      <div style="background:#fff;border:1px solid #dddddd;border-radius:6px;padding:20px 24px;box-shadow:0 2px 4px rgba(24,29,38,.06)">
-        <h3 style="margin:0 0 14px;font-size:16px;font-weight:500">Followed Customers</h3>
-        <div style="display:flex;flex-direction:column;gap:12px;font-size:12px;color:#254fad">
-          <span><b style="font-weight:600">CID:</b> ... 74637</span>
-          <span><b style="font-weight:600">CID:</b> ... 48366</span>
-          <span><b style="font-weight:600">CID:</b> ... 70393</span>
+      <div class="k47">
+        <h3 class="k48">Followed Customers</h3>
+        <div class="k50">
+          <span><b class="k34">CID:</b> ... 74637</span>
+          <span><b class="k34">CID:</b> ... 48366</span>
+          <span><b class="k34">CID:</b> ... 70393</span>
         </div>
       </div>
-      <div style="background:#fff;border:1px solid #dddddd;border-radius:6px;padding:20px 24px;box-shadow:0 2px 4px rgba(24,29,38,.06)">
-        <h3 style="margin:0 0 14px;font-size:16px;font-weight:500">Followed Devices</h3>
-        <div style="display:flex;flex-direction:column;gap:12px;font-size:12px;color:#254fad">
-          <span><b style="font-weight:600">ESN:</b> ... 47363</span>
-          <span><b style="font-weight:600">ESN:</b> ... 47454</span>
-          <span><b style="font-weight:600">ESN:</b> ... 48364</span>
+      <div class="k47">
+        <h3 class="k48">Followed Devices</h3>
+        <div class="k50">
+          <span><b class="k34">ESN:</b> ... 47363</span>
+          <span><b class="k34">ESN:</b> ... 47454</span>
+          <span><b class="k34">ESN:</b> ... 48364</span>
         </div>
       </div>
     </div>
   </main>
 
   <sc-if value="{{ panelOpen }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closePanel }}" style="position:fixed;inset:0;background:rgba(24,29,38,.12);z-index:9"></div>
+    <div class="k51" onClick="{{ closePanel }}"></div>
   </sc-if>
 
-  <aside ref="{{ asideRef }}" style="position:fixed;top:12px;right:12px;bottom:12px;width:404px;max-width:calc(100vw - 24px);background:#fff;border-radius:12px;box-shadow:0 12px 40px rgba(24,29,38,.22);display:flex;flex-direction:column;overflow:hidden;z-index:10;transition:transform .42s cubic-bezier(.2,.8,.2,1);transform:{{ panelTransform }}">
-    <div style="height:72px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px;box-shadow:0 2px 6px rgba(24,29,38,.08);position:relative;z-index:1">
-      <span style="font-size:18px;font-weight:400">Investigation Assistant</span>
-      <button onClick="{{ closePanel }}" aria-label="Close" style="width:40px;height:40px;border:0;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#f8fafc">
-        <svg width="20" height="20" viewBox="0 0 20 20" stroke="#181d26" stroke-width="2"><path d="M2 2l16 16M18 2L2 18"></path></svg>
+  <aside class="k52" ref="{{ asideRef }}" data-css="transform:{{ panelTransform }}">
+    <div class="k53">
+      <span class="k54">Investigation Assistant</span>
+      <button class="k55" onClick="{{ closePanel }}" aria-label="Close" style-hover="background:#f1f5f9">
+        <svg width="20" height="20" viewBox="0 0 20 20" stroke="#0f172a" stroke-width="2"><path d="M2 2l16 16M18 2L2 18"></path></svg>
       </button>
     </div>
 
-    <div ref="{{ chatRef }}" onScroll="{{ onChatScroll }}" style="flex:1;overflow-y:auto;background:#f9f8fd;padding:20px 16px;display:flex;flex-direction:column">
-      <div style="flex:1"></div>
+    <div class="k56" ref="{{ chatRef }}" onScroll="{{ onChatScroll }}">
+      <div class="k57"></div>
       <sc-for list="{{ messages }}" as="m" hint-placeholder-count="0">
-        <div style="animation:msgIn .28s ease-out both;margin-top:12px">
+        <div class="k58">
           <sc-if value="{{ m.isUser }}">
-            <div style="display:flex;justify-content:flex-end">
-              <div style="background:#181d26;color:#fff;padding:10px 12px;border-radius:14px 14px 0 14px;font-size:15px;max-width:80%;word-break:break-all">{{ m.text }}</div>
+            <div class="k59">
+              <div class="k60">{{ m.text }}</div>
             </div>
           </sc-if>
 
           <sc-if value="{{ m.isBot }}">
-            <div style="display:flex;align-items:flex-end;gap:8px">
-              <div style="width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#181d26;display:flex;align-items:center;justify-content:center;color:#fcab79;font-size:12px;font-weight:600">A</div>
-              <div style="flex:1;min-width:0;background:#fff;border:1px solid #dddddd;border-radius:14px 14px 14px 0;padding:14px 16px 16px;font-size:13px;line-height:1.6;color:#181d26">
+            <div class="k61">
+              <div class="k62">A</div>
+              <div class="k63">
                 <sc-if value="{{ m.isTyping }}">
-                  <div style="display:flex;align-items:center;gap:8px;color:#41454d">
-                    <span style="display:flex;gap:4px">
-                      <span style="width:6px;height:6px;border-radius:50%;background:#41454d;animation:dotPulse 1.2s infinite"></span>
-                      <span style="width:6px;height:6px;border-radius:50%;background:#41454d;animation:dotPulse 1.2s .15s infinite"></span>
-                      <span style="width:6px;height:6px;border-radius:50%;background:#41454d;animation:dotPulse 1.2s .3s infinite"></span>
+                  <div class="k64">
+                    <span class="k65">
+                      <span class="k66"></span>
+                      <span class="k67"></span>
+                      <span class="k68"></span>
                     </span>
                     <span>{{ m.text }}</span>
                   </div>
                 </sc-if>
                 <sc-if value="{{ m.isText }}">
-                  <div style="white-space:pre-line">{{ m.text }}</div>
+                  <div class="k69">{{ m.text }}</div>
                 </sc-if>
                 <sc-if value="{{ m.isOptions }}">
                   <div data-guide="time">
-                    <div style="margin-bottom:8px">Enter the time window</div>
-                    <div style="display:flex;flex-direction:column;gap:4px">
+                    <div class="k70">Enter the time window</div>
+                    <div class="k71">
                       <sc-for list="{{ m.options }}" as="o">
                         <sc-if value="{{ o.selected }}">
-                          <button onClick="{{ o.onClick }}" style="align-self:flex-start;font:inherit;font-size:13px;font-weight:500;color:#181d26;background:#fff;border:1.5px solid #1b61c9;border-radius:4px;padding:5px 14px;cursor:default">{{ o.label }}</button>
+                          <button class="k72" onClick="{{ o.onClick }}">{{ o.label }}</button>
                         </sc-if>
                         <sc-if value="{{ o.idle }}">
-                          <button onClick="{{ o.onClick }}" style="align-self:flex-start;font:inherit;font-size:13px;font-weight:500;color:#181d26;background:transparent;border:1.5px solid transparent;border-radius:4px;padding:5px 14px;cursor:pointer" style-hover="background:#f8fafc;border-color:#dddddd">{{ o.label }}</button>
+                          <button class="k73" onClick="{{ o.onClick }}" style-hover="background:#f1f5f9;border-color:#e2e8f0">{{ o.label }}</button>
                         </sc-if>
                         <sc-if value="{{ o.disabled }}">
-                          <span style="align-self:flex-start;font-size:13px;font-weight:500;color:#41454d;border:1.5px solid transparent;padding:5px 14px">{{ o.label }}</span>
+                          <span class="k74">{{ o.label }}</span>
                         </sc-if>
                       </sc-for>
                     </div>
@@ -189,73 +300,73 @@ a{color:#1b61c9;text-decoration:none}a:hover{color:#1a3866}
                   <div>
                     <div>If you need to provide more context, please do so now. Otherwise, select <i>Run Investigation</i>.</div>
                     <sc-if value="{{ m.runActive }}">
-                      <button data-guide="context" onClick="{{ runInvestigation }}" style="margin-top:12px;font:inherit;font-size:13px;font-weight:500;color:#1b61c9;background:transparent;border:0;padding:0;cursor:pointer" style-hover="color:#1a3866;text-decoration:underline">Run Investigation</button>
+                      <button class="k75" data-guide="context" onClick="{{ runInvestigation }}" style-hover="color:#002d9c;text-decoration:underline">Run Investigation</button>
                     </sc-if>
                     <sc-if value="{{ m.runInactive }}">
-                      <div style="margin-top:12px;font-size:13px;font-weight:500;color:#41454d">Run Investigation</div>
+                      <div class="k76">Run Investigation</div>
                     </sc-if>
                   </div>
                 </sc-if>
                 <sc-if value="{{ m.isResult }}">
-                  <div style="white-space:pre-line">{{ m.text }}</div>
+                  <div class="k69">{{ m.text }}</div>
                 </sc-if>
               </div>
             </div>
           </sc-if>
 
           <sc-if value="{{ m.isResult }}">
-            <div style="margin:12px 0 0 32px;display:flex;flex-direction:column;gap:12px">
-              <div style="background:#fff;border:1px solid #dddddd;border-radius:10px;padding:12px 12px 8px">
-                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
-                  <span style="font-size:12px;font-weight:500">Active streams</span>
-                  <span style="font-size:11px;color:#41454d">{{ chart.windowLabel }}</span>
+            <div class="k77">
+              <div class="k78">
+                <div class="k79">
+                  <span class="k80">Active streams</span>
+                  <span class="k81">{{ chart.windowLabel }}</span>
                 </div>
-                <svg viewBox="0 0 300 150" style="width:100%;height:auto;display:block;overflow:visible">
-                  <line x1="28" y1="10" x2="296" y2="10" stroke="#eef0f3"></line>
-                  <line x1="28" y1="50" x2="296" y2="50" stroke="#eef0f3"></line>
-                  <line x1="28" y1="90" x2="296" y2="90" stroke="#eef0f3"></line>
-                  <line x1="28" y1="130" x2="296" y2="130" stroke="#9297a0"></line>
-                  <text x="22" y="13" font-size="9" fill="#41454d" text-anchor="end">100</text>
-                  <text x="22" y="53" font-size="9" fill="#41454d" text-anchor="end">70</text>
-                  <text x="22" y="93" font-size="9" fill="#41454d" text-anchor="end">40</text>
-                  <text x="22" y="133" font-size="9" fill="#41454d" text-anchor="end">10</text>
-                  <rect x="{{ chart.bandX }}" y="10" width="{{ chart.bandW }}" height="120" fill="#aa2d00" fill-opacity="0.12"></rect>
-                  <path d="{{ chart.area }}" fill="#1b61c9" fill-opacity="0.06"></path>
-                  <path d="{{ chart.line }}" fill="none" stroke="#1b61c9" stroke-width="1.6" stroke-linejoin="round"></path>
-                  <circle cx="{{ chart.dipX }}" cy="{{ chart.dipY }}" r="3" fill="#aa2d00"></circle>
-                  <text x="{{ chart.calloutX }}" y="22" font-size="9" fill="#aa2d00" text-anchor="{{ chart.calloutAnchor }}">High latency · 2:20–2:30pm</text>
-                  <text x="28" y="146" font-size="9" fill="#41454d">{{ chart.startLabel }}</text>
-                  <text x="162" y="146" font-size="9" fill="#41454d" text-anchor="middle">{{ chart.midLabel }}</text>
-                  <text x="296" y="146" font-size="9" fill="#41454d" text-anchor="end">{{ chart.endLabel }}</text>
+                <svg class="k82" viewBox="0 0 300 150">
+                  <line x1="28" y1="10" x2="296" y2="10" stroke="#f1f5f9"></line>
+                  <line x1="28" y1="50" x2="296" y2="50" stroke="#f1f5f9"></line>
+                  <line x1="28" y1="90" x2="296" y2="90" stroke="#f1f5f9"></line>
+                  <line x1="28" y1="130" x2="296" y2="130" stroke="#7d8ba0"></line>
+                  <text x="22" y="13" font-size="9" fill="#475569" text-anchor="end">100</text>
+                  <text x="22" y="53" font-size="9" fill="#475569" text-anchor="end">70</text>
+                  <text x="22" y="93" font-size="9" fill="#475569" text-anchor="end">40</text>
+                  <text x="22" y="133" font-size="9" fill="#475569" text-anchor="end">10</text>
+                  <rect x="{{ chart.bandX }}" y="10" width="{{ chart.bandW }}" height="120" fill="#9f1853" fill-opacity="0.12"></rect>
+                  <path d="{{ chart.area }}" fill="#2563eb" fill-opacity="0.06"></path>
+                  <path d="{{ chart.line }}" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round"></path>
+                  <circle cx="{{ chart.dipX }}" cy="{{ chart.dipY }}" r="3" fill="#9f1853"></circle>
+                  <text x="{{ chart.calloutX }}" y="22" font-size="9" fill="#9f1853" text-anchor="{{ chart.calloutAnchor }}">High latency · 2:20–2:30pm</text>
+                  <text x="28" y="146" font-size="9" fill="#475569">{{ chart.startLabel }}</text>
+                  <text x="162" y="146" font-size="9" fill="#475569" text-anchor="middle">{{ chart.midLabel }}</text>
+                  <text x="296" y="146" font-size="9" fill="#475569" text-anchor="end">{{ chart.endLabel }}</text>
                 </svg>
               </div>
 
-              <div data-guide="done" style="background:#fff;border:1px solid #dddddd;border-radius:10px;overflow:hidden">
-                <div style="padding:14px 14px 12px">
-                  <div style="display:flex;align-items:center;justify-content:space-between">
-                    <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500"><span style="width:8px;height:8px;border-radius:50%;background:#39bf45"></span>High confidence</span>
-                    <span style="font-size:14px;font-weight:500">94%</span>
+              <div class="k83" data-guide="done">
+                <div class="k84">
+                  <div class="k85">
+                    <span class="k86"><span class="k87"></span>High confidence</span>
+                    <span class="k88">94%</span>
                   </div>
-                  <div style="height:6px;background:#e0e2e6;border-radius:3px;margin:10px 0 12px;overflow:hidden"><div style="width:94%;height:100%;background:#39bf45;border-radius:3px"></div></div>
-                  <div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:12px;color:#333840">
+                  <div class="k89"><div class="k90"></div></div>
+                  <div class="k91">
                     <span>Signal agreement</span><span>3 of 3</span>
                     <span>Log recency</span><span>&lt; 30 min</span>
                     <span>Alternative causes</span><span>1 ruled out</span>
                   </div>
                 </div>
-                <div style="border-top:1px solid #dddddd;padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px">
-                  <span style="font-size:12px;font-weight:500;margin-bottom:2px">Source logs</span>
-                  <a href="#" style="display:block;border:1px solid #dddddd;border-radius:8px;padding:8px 10px" style-hover="border-color:#458fff">
-                    <div style="font-size:13px;color:#1b61c9">svc-entitlements · anomaly-4471</div>
-                    <div style="font-size:11px;color:#41454d;margin-top:2px">Metrics · 14:02–14:13 UTC</div>
+                <div class="k92">
+                  <span class="k93">Source logs</span>
+                  <a class="k94" href="#" style-hover="border-color:#2563eb">
+                    <div class="k95">svc-entitlements · anomaly-4471</div>
+                    <div class="k96">Metrics · 14:02–14:13 UTC</div>
                   </a>
-                  <a href="#" style="display:block;border:1px solid #dddddd;border-radius:8px;padding:8px 10px" style-hover="border-color:#458fff">
-                    <div style="font-size:13px;color:#1b61c9">edge-eu-west-1 · token-validate</div>
-                    <div style="font-size:11px;color:#41454d;margin-top:2px">Trace · 41,208 retries</div>
+                  <a class="k94" href="#" style-hover="border-color:#2563eb">
+                    <div class="k95">edge-eu-west-1 · token-validate</div>
+                    <div class="k96">Trace · 41,208 retries</div>
                   </a>
-                  <a href="#" style="display:block;border:1px solid #dddddd;border-radius:8px;padding:8px 10px;background:#f8fafc" style-hover="border-color:#458fff">
-                    <div style="font-size:13px;color:#1b61c9">deploy-9f2c · client 12.4.1</div>
-                    <div style="font-size:11px;color:#41454d;margin-top:2px">Change log · ruled out</div>
+                  <a class="k97" href="#" style-hover="border-color:#2563eb">
+                    <div class="k95">deploy-9f2c · client 12.4.1</div>
+                    <div class="k96">Change log · ruled out</div>
                   </a>
                 </div>
               </div>
@@ -265,30 +376,30 @@ a{color:#1b61c9;text-decoration:none}a:hover{color:#1a3866}
       </sc-for>
     </div>
 
-    <div style="flex:0 0 auto;border-top:1px solid #dddddd;padding:12px 16px 14px;background:#fff">
-      <div data-guide="account" style="display:flex;align-items:center;gap:8px;border:1.5px solid #dddddd;border-radius:24px;padding:4px 6px 4px 16px;background:#fafafa">
-        <input aria-label="Message the assistant" ref="{{ inputRef }}" value="{{ input }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" disabled="{{ inputDisabled }}" placeholder="{{ placeholder }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:#181d26;height:36px">
-        <button onClick="{{ send }}" aria-label="Send" style="width:36px;height:36px;border:0;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1b61c9" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M12 17V7M7.5 11.5L12 7l4.5 4.5"></path></svg>
+    <div class="k98">
+      <div class="k99" data-guide="account">
+        <input class="k100" aria-label="Message the assistant" ref="{{ inputRef }}" value="{{ input }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" disabled="{{ inputDisabled }}" placeholder="{{ placeholder }}">
+        <button class="k101" onClick="{{ send }}" aria-label="Send">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><path d="M12 17V7M7.5 11.5L12 7l4.5 4.5"></path></svg>
         </button>
       </div>
     </div>
   </aside>
 
   <sc-if value="{{ pgVisible }}" hint-placeholder-val="{{ false }}">
-    <div role="dialog" aria-label="{{ pg.title }}" style="position:fixed;top:{{ pg.top }}px;right:{{ pg.right }}px;width:250px;background:#181d26;color:#fff;border-radius:8px;padding:16px 16px 14px;box-shadow:0 10px 30px rgba(24,29,38,.28);z-index:12;transition:top .25s ease;animation:guideIn .35s ease-out both">
-      <span style="position:absolute;right:-6px;top:{{ pg.arrowTop }}px;width:12px;height:12px;background:#181d26;transform:rotate(45deg)"></span>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <span style="font-size:11px;font-weight:500;color:#fcab79;letter-spacing:.4px;text-transform:uppercase">{{ pg.title }}</span>
-        <button onClick="{{ pg.onDismiss }}" aria-label="Dismiss" style="width:24px;height:24px;margin:-4px -6px 0 0;border:0;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:rgba(255,255,255,.1)">
-          <svg width="10" height="10" viewBox="0 0 10 10" stroke="#e0e2e6" stroke-width="1.6"><path d="M1 1l8 8M9 1L1 9"></path></svg>
+    <div class="k102" role="dialog" aria-label="{{ pg.title }}" data-css="top:{{ pg.top }}px;right:{{ pg.right }}px">
+      <span class="k103" data-css="top:{{ pg.arrowTop }}px"></span>
+      <div class="k30">
+        <span class="k31">{{ pg.title }}</span>
+        <button class="k32" onClick="{{ pg.onDismiss }}" aria-label="Dismiss" style-hover="background:rgba(255,255,255,.1)">
+          <svg width="10" height="10" viewBox="0 0 10 10" stroke="#e2e8f0" stroke-width="1.6"><path d="M1 1l8 8M9 1L1 9"></path></svg>
         </button>
       </div>
-      <div style="font-size:14px;line-height:1.5;font-weight:400;text-wrap:pretty">{{ pg.body }}</div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;min-height:26px">
-        <span style="font-size:11px;color:#9297a0">{{ pg.step }}</span>
+      <div class="k104">{{ pg.body }}</div>
+      <div class="k105">
+        <span class="k36d">{{ pg.step }}</span>
         <sc-if value="{{ pg.hasBtn }}">
-          <button onClick="{{ pg.onBtn }}" style="font:inherit;font-size:12px;font-weight:500;color:#181d26;background:#fff;border:0;border-radius:4px;padding:6px 12px;cursor:pointer" style-hover="background:#e0e2e6">{{ pg.btnLabel }}</button>
+          <button class="k37" onClick="{{ pg.onBtn }}" style-hover="background:#e2e8f0">{{ pg.btnLabel }}</button>
         </sc-if>
       </div>
     </div>

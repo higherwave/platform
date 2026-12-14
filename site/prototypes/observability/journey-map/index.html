@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Journey map</title>
 <script src="./support.js"></script>
+<script src="../../shared/computed-styles.js"></script>
 </head>
 <body>
 <x-dc>
@@ -13,39 +14,132 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;475;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
 <style>
   body { margin: 0; }
-  a { color: #1b61c9; }
-  a:hover { color: #1a3866; }
+  a { color: #2563eb; }
+  a:hover { color: #002d9c; }
   @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
 </style>
+<style>
+/* Moved out of style attributes. */
+.k1.k1{font-family:'Inter',-apple-system,'Segoe UI',sans-serif;background:#ffffff;color:#0f172a;min-height:100vh}
+.k2.k2{font-family: Inter, system-ui, sans-serif;color: #475569;background: #ffffff;padding: 48px 40px 64px;box-sizing: border-box}
+.k3.k3{max-width: 1560px;margin: 0 auto 32px;display: flex;flex-wrap: wrap;gap: 8px}
+.k4.k4{font-family:inherit;font-size:13px;font-weight:500;padding:7px 13px;border-radius:6px;cursor:pointer}
+.k5.k5{max-width: 900px;margin: 0 auto}
+.k6.k6{font-size: 14px;font-weight: 500;letter-spacing: 0.16px;color: #475569;margin-bottom: 12px}
+.k7.k7{font-size: 32px;font-weight: 400;line-height: 1.2;color: #0f172a;margin: 0 0 32px}
+.k8.k8{display: grid;grid-template-columns: repeat(2, minmax(0,1fr));gap: 32px}
+.k9.k9{font-size: 16px;font-weight: 500;color: #9f1853;margin-bottom: 12px}
+.k10.k10{display: grid;grid-template-columns: 12px minmax(0,1fr);gap: 8px;align-items: start;padding: 10px 0;border-bottom: 1px solid #f1f5f9}
+.k11.k11{width: 6px;height: 6px;border-radius: 9999px;background: #9f1853;margin-top: 6px}
+.k12.k12{font-size: 14px;line-height: 1.5;color: #475569}
+.k13.k13{font-size: 16px;font-weight: 500;color: #005d5d;margin-bottom: 12px}
+.k14.k14{background: #f1f5f9;border-radius: 10px;padding: 12px;margin-bottom: 10px;font-size: 14px;line-height: 1.5;color: #0f172a}
+.k15.k15{display: flex;flex-wrap: wrap;align-items: flex-end;justify-content: space-between;gap: 24px;max-width: 1560px;margin: 0 auto 32px}
+.k16.k16{max-width: 640px}
+.k17.k17{font-size: 40px;font-weight: 400;line-height: 1.15;letter-spacing: -0.4px;color: #0f172a;margin: 0 0 12px}
+.k18.k18{font-size: 14px;line-height: 1.5;color: #475569;margin: 0;text-wrap: pretty}
+.k19.k19{display: flex;flex-direction: column;gap: 10px}
+.k20.k20{font-size: 14px;font-weight: 500;letter-spacing: 0.16px;color: #475569}
+.k21.k21{display: flex;flex-wrap: wrap;gap: 8px}
+.k22.k22{font-family: inherit;font-size: 14px;font-weight: 500;padding: 8px 14px;border-radius: 6px;border: 1px solid #0f172a;background: #0f172a;color: #ffffff;cursor: pointer}
+.k23.k23{font-family: inherit;font-size: 14px;font-weight: 500;padding: 8px 14px;border-radius: 6px;border: 1px solid #e2e8f0;background: #ffffff;color:#475569;cursor: pointer}
+.k24.k24{max-width: 1560px;margin: 0 auto 28px;padding: 16px 20px;background: #f1f5f9;border-radius: 10px;display: flex;flex-wrap: wrap;align-items: center;gap: 10px}
+.k25.k25{font-size: 14px;font-weight: 500;letter-spacing: 0.16px;color: #475569;margin-right: 6px}
+.k26.k26{font-family: inherit;font-size: 14px;font-weight: 500;padding: 7px 13px;border-radius: 6px;border: 1px solid #9f1853;background: #9f1853;color: #ffffff;cursor: pointer}
+.k27.k27{font-family: inherit;font-size: 14px;font-weight: 400;padding: 7px 13px;border-radius: 6px;border: 1px solid #e2e8f0;background: #ffffff;color: #475569;cursor: pointer}
+.k28.k28{font-family: inherit;font-size: 14px;font-weight: 400;padding: 7px 4px;border: none;background: transparent;color: #2563eb;cursor: pointer;text-decoration: underline}
+.k29.k29{max-width: 1560px;margin: 0 auto;overflow-x: auto;padding-bottom: 8px}
+.k30.k30{min-width: 1500px}
+.k31.k31{display: grid;grid-template-columns: 180px repeat(6, minmax(0, 1fr));gap: 0;border-top: 1px solid #0f172a}
+.k32.k32{padding: 20px 16px 20px 0;font-size: 14px;font-weight: 500;letter-spacing: 0.16px;color: #475569;border-right: 1px solid #e2e8f0}
+.k33.k33{padding: 20px 16px;border-right: 1px solid #e2e8f0;display: flex;flex-direction: column;gap: 14px}
+.k34.k34{position: relative;height: 16px}
+.k35.k35{position: absolute;left: 7px;right: -16px;top: 7px;height: 2px;background: #e2e8f0}
+.k36.k36{position: absolute;left: 0;top: 1px;width: 14px;height: 14px;border-radius: 9999px;background: #9f1853}
+.k37.k37{position: absolute;right: -6px;top: 3px;width: 7px;height: 7px;border-right: 2px solid #7d8ba0;border-top: 2px solid #7d8ba0;transform: rotate(45deg)}
+.k38.k38{position: absolute;left: 26px;top: 0;font-size: 13px;font-weight: 500;letter-spacing: 0.16px;color: #475569}
+.k39.k39{font-family: inherit;text-align: left;cursor: pointer;border: none;border-top: 3px solid #9f1853;padding: 14px;border-radius: 10px;background: #0f172a;color: #ffffff;display: flex;flex-direction: column;gap: 6px}
+.k40.k40{font-size: 18px;font-weight: 500;line-height: 1.25}
+.k41.k41{font-size: 14px;font-weight: 400;line-height: 1.35;opacity: 0.75}
+.k42.k42{font-size: 13px;font-weight: 500;margin-top: 4px;opacity: 0.75}
+.k43.k43{font-family: inherit;text-align: left;cursor: pointer;border: 1px solid #e2e8f0;border-top: 3px solid #9f1853;padding: 14px;border-radius: 10px;background: #ffffff;color: #0f172a;display: flex;flex-direction: column;gap: 6px}
+.k44.k44{font-size: 14px;font-weight: 400;line-height: 1.35;color: #475569}
+.k45.k45{font-size: 13px;font-weight: 500;margin-top: 4px;color: #2563eb}
+.k46.k46{font-size: 13px;font-weight: 500;letter-spacing: 0.16px;color: #475569}
+.k47.k47{position: absolute;left: -16px;right: -16px;top: 7px;height: 2px;background: #e2e8f0}
+.k48.k48{position: absolute;left: 0;top: 1px;width: 14px;height: 14px;border-radius: 9999px;background: #f1c21b}
+.k49.k49{font-family: inherit;text-align: left;cursor: pointer;border: none;border-top: 3px solid #f1c21b;padding: 14px;border-radius: 10px;background: #0f172a;color: #ffffff;display: flex;flex-direction: column;gap: 6px}
+.k50.k50{font-family: inherit;text-align: left;cursor: pointer;border: 1px solid #e2e8f0;border-top: 3px solid #f1c21b;padding: 14px;border-radius: 10px;background: #ffffff;color: #0f172a;display: flex;flex-direction: column;gap: 6px}
+.k51.k51{position: absolute;left: 0;top: 1px;width: 14px;height: 14px;border-radius: 9999px;background: #005d5d}
+.k52.k52{font-family: inherit;text-align: left;cursor: pointer;border: none;border-top: 3px solid #005d5d;padding: 14px;border-radius: 10px;background: #0f172a;color: #ffffff;display: flex;flex-direction: column;gap: 6px}
+.k53.k53{font-family: inherit;text-align: left;cursor: pointer;border: 1px solid #e2e8f0;border-top: 3px solid #005d5d;padding: 14px;border-radius: 10px;background: #ffffff;color: #0f172a;display: flex;flex-direction: column;gap: 6px}
+.k54.k54{position: absolute;left: 0;top: 1px;width: 14px;height: 14px;border-radius: 9999px;background: #2563eb}
+.k55.k55{font-family: inherit;text-align: left;cursor: pointer;border: none;border-top: 3px solid #2563eb;padding: 14px;border-radius: 10px;background: #0f172a;color: #ffffff;display: flex;flex-direction: column;gap: 6px}
+.k56.k56{font-family: inherit;text-align: left;cursor: pointer;border: 1px solid #e2e8f0;border-top: 3px solid #2563eb;padding: 14px;border-radius: 10px;background: #ffffff;color: #0f172a;display: flex;flex-direction: column;gap: 6px}
+.k57.k57{position: absolute;left: 0;top: 1px;width: 14px;height: 14px;border-radius: 9999px;background: #475569}
+.k58.k58{font-family: inherit;text-align: left;cursor: pointer;border: none;border-top: 3px solid #475569;padding: 14px;border-radius: 10px;background: #0f172a;color: #ffffff;display: flex;flex-direction: column;gap: 6px}
+.k59.k59{font-family: inherit;text-align: left;cursor: pointer;border: 1px solid #e2e8f0;border-top: 3px solid #475569;padding: 14px;border-radius: 10px;background: #ffffff;color: #0f172a;display: flex;flex-direction: column;gap: 6px}
+.k60.k60{padding: 20px 16px;display: flex;flex-direction: column;gap: 14px}
+.k61.k61{position: absolute;left: -16px;right: 50%;top: 7px;height: 2px;background: #e2e8f0}
+.k62.k62{position: absolute;left: 0;top: 1px;width: 14px;height: 14px;border-radius: 9999px;background: #0f172a}
+.k63.k63{font-family: inherit;text-align: left;cursor: pointer;border: none;border-top: 3px solid #0f172a;padding: 14px;border-radius: 10px;background: #0f172a;color: #ffffff;display: flex;flex-direction: column;gap: 6px}
+.k64.k64{font-family: inherit;text-align: left;cursor: pointer;border: 1px solid #e2e8f0;border-top: 3px solid #0f172a;padding: 14px;border-radius: 10px;background: #ffffff;color: #0f172a;display: flex;flex-direction: column;gap: 6px}
+.k65.k65{background: #f1f5f9;border-radius: 10px;padding: 24px;margin: 16px 0 20px;display: grid;grid-template-columns: 260px repeat(3, minmax(0, 1fr));gap: 24px;align-items: start}
+.k66.k66{font-size: 13px;font-weight: 500;letter-spacing: 0.16px;color: #475569;margin-bottom: 8px}
+.k67.k67{font-size: 20px;font-weight: 500;line-height: 1.25;color: #0f172a}
+.k68.k68{font-size: 14px;line-height: 1.5;color: #0f172a;text-wrap: pretty}
+.k69.k69{display: grid;grid-template-columns: 180px repeat(6, minmax(0, 1fr));border-top: 1px solid #e2e8f0}
+.k70.k70{padding: 24px 16px 24px 0;border-right: 1px solid #e2e8f0}
+.k71.k71{font-size: 16px;font-weight: 500;color: #0f172a}
+.k72.k72{font-size: 14px;line-height: 1.35;color: #475569;margin-top: 6px}
+.k73.k73{padding: 24px 16px;border-right: 1px solid #e2e8f0;display: flex;flex-direction: column;gap: 16px}
+.k74.k74{display: flex;flex-direction: column;gap: 5px}
+.k75.k75{font-size: 14px;font-weight: 500;color: #0f172a}
+.k76.k76{font-size: 14px;line-height: 1.4;color: #475569;text-wrap: pretty}
+.k77.k77{display: flex;flex-direction: column;gap: 5px;opacity: 0.22}
+.k78.k78{font-size: 16px;font-weight: 500;color: #9f1853}
+.k79.k79{padding: 24px 16px;border-right: 1px solid #e2e8f0;display: flex;flex-direction: column;gap: 12px}
+.k80.k80{display: grid;grid-template-columns: 12px minmax(0, 1fr);gap: 8px;align-items: start}
+.k81.k81{font-size: 16px;font-weight: 500;color: #005d5d}
+.k82.k82{background: #f1f5f9;border-radius: 10px;padding: 12px;font-size: 14px;line-height: 1.4;color: #0f172a;text-wrap: pretty}
+.k83.k83{display: grid;grid-template-columns: 180px repeat(6, minmax(0, 1fr));border-top: 1px dashed #7d8ba0;background: #0f172a}
+.k84.k84{padding: 24px 16px;border-right: 1px solid #475569}
+.k85.k85{font-size: 16px;font-weight: 500;color: #ffffff}
+.k86.k86{font-size: 14px;line-height: 1.35;color: #e2e8f0;margin-top: 6px}
+.k87.k87{padding: 24px 16px;border-right: 1px solid #475569;display: flex;flex-direction: column;gap: 14px}
+.k88.k88{font-size: 13px;font-weight: 500;letter-spacing: 0.16px;color: #d0e2ff;margin-bottom: 5px}
+.k89.k89{font-size: 14px;line-height: 1.4;color: #ffffff;text-wrap: pretty}
+.k90.k90{max-width: 1560px;margin: 32px auto 0;display: flex;flex-wrap: wrap;gap: 24px;font-size: 14px;color: #475569}
+</style>
 </helmet>
-<main style="font-family:'Inter',-apple-system,'Segoe UI',sans-serif;background:#ffffff;color:#181d26;min-height:100vh;">
+<main class="k1">
 
-  <div style="font-family: Inter, system-ui, sans-serif; color: #333840; background: #ffffff; padding: 48px 40px 64px; box-sizing: border-box">
+  <div class="k2">
 
-    <div style="max-width: 1560px; margin: 0 auto 32px; display: flex; flex-wrap: wrap; gap: 8px;">
+    <div class="k3">
       <sc-for list="{{ journeyChips }}" as="v" hint-placeholder-count="13">
-        <button onClick="{{ v.pick }}" style="font-family:inherit;font-size:13px;font-weight:500;padding:7px 13px;border-radius:6px;cursor:pointer;background:{{ v.bg }};color:{{ v.color }};border:1px solid {{ v.border }};">{{ v.label }}</button>
+        <button class="k4" onClick="{{ v.pick }}" data-css="background:{{ v.bg }};color:{{ v.color }};border:1px solid {{ v.border }}">{{ v.label }}</button>
       </sc-for>
     </div>
 
     <sc-if value="{{ isCrossJourney }}" hint-placeholder-val="{{ false }}">
-      <div style="max-width: 900px; margin: 0 auto;">
-        <div style="font-size: 14px; font-weight: 500; letter-spacing: 0.16px; color: #41454d; margin-bottom: 12px">Cross-platform · rolled up across verticals</div>
-        <h1 style="font-size: 32px; font-weight: 400; line-height: 1.2; color: #181d26; margin: 0 0 32px">Shared themes across supply chains</h1>
-        <div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 32px;">
+      <div class="k5">
+        <div class="k6">Cross-platform · rolled up across verticals</div>
+        <h1 class="k7">Shared themes across supply chains</h1>
+        <div class="k8">
           <div>
-            <div style="font-size: 16px; font-weight: 500; color: #aa2d00; margin-bottom: 12px;">Shared pain points</div>
+            <div class="k9">Shared pain points</div>
             <sc-for list="{{ crossPains }}" as="pain" hint-placeholder-count="5">
-              <div style="display: grid; grid-template-columns: 12px minmax(0,1fr); gap: 8px; align-items: start; padding: 10px 0; border-bottom: 1px solid #f0f0f0;">
-                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #aa2d00; margin-top: 6px"></div>
-                <div style="font-size: 14px; line-height: 1.5; color: #333840;">{{ pain }}</div>
+              <div class="k10">
+                <div class="k11"></div>
+                <div class="k12">{{ pain }}</div>
               </div>
             </sc-for>
           </div>
           <div>
-            <div style="font-size: 16px; font-weight: 500; color: #0a2e0e; margin-bottom: 12px;">Shared opportunities</div>
+            <div class="k13">Shared opportunities</div>
             <sc-for list="{{ crossOpps }}" as="opp" hint-placeholder-count="5">
-              <div style="background: #f8fafc; border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 14px; line-height: 1.5; color: #181d26;">{{ opp }}</div>
+              <div class="k14">{{ opp }}</div>
             </sc-for>
           </div>
         </div>
@@ -53,21 +147,21 @@
     </sc-if>
 
     <sc-if value="{{ isFullJourney }}" hint-placeholder-val="{{ true }}">
-    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; max-width: 1560px; margin: 0 auto 32px">
-      <div style="max-width: 640px">
-        <div style="font-size: 14px; font-weight: 500; letter-spacing: 0.16px; color: #41454d; margin-bottom: 12px">{{ journeyEyebrow }}</div>
-        <h1 style="font-size: 40px; font-weight: 400; line-height: 1.15; letter-spacing: -0.4px; color: #181d26; margin: 0 0 12px">{{ journeyTitle }}</h1>
-        <p style="font-size: 14px; line-height: 1.5; color: #333840; margin: 0; text-wrap: pretty">{{ journeyDesc }}</p>
+    <div class="k15">
+      <div class="k16">
+        <div class="k6">{{ journeyEyebrow }}</div>
+        <h1 class="k17">{{ journeyTitle }}</h1>
+        <p class="k18">{{ journeyDesc }}</p>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 10px">
-        <div style="font-size: 14px; font-weight: 500; letter-spacing: 0.16px; color: #41454d">Rows</div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <div class="k19">
+        <div class="k20">Rows</div>
+        <div class="k21">
           <sc-for list="{{ rowToggles }}" as="r" hint-placeholder-count="4">
             <sc-if value="{{ r.on }}" hint-placeholder-val="{{ true }}">
-              <button onClick="{{ r.toggle }}" style="font-family: inherit; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 6px; border: 1px solid #181d26; background: #181d26; color: #ffffff; cursor: pointer">{{ r.label }}</button>
+              <button class="k22" onClick="{{ r.toggle }}">{{ r.label }}</button>
             </sc-if>
             <sc-if value="{{ r.off }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ r.toggle }}" style="font-family: inherit; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 6px; border: 1px solid #dddddd; background: #ffffff; color: #9297a0; cursor: pointer">{{ r.label }}</button>
+              <button class="k23" onClick="{{ r.toggle }}">{{ r.label }}</button>
             </sc-if>
           </sc-for>
         </div>
@@ -75,211 +169,211 @@
     </div>
 
     <sc-if value="{{ personaHighlightOn }}" hint-placeholder-val="{{ true }}">
-      <div style="max-width: 1560px; margin: 0 auto 28px; padding: 16px 20px; background: #f8fafc; border-radius: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
-        <span style="font-size: 14px; font-weight: 500; letter-spacing: 0.16px; color: #41454d; margin-right: 6px">Trace a persona</span>
+      <div class="k24">
+        <span class="k25">Trace a persona</span>
         <sc-for list="{{ personaChips }}" as="c" hint-placeholder-count="8">
           <sc-if value="{{ c.active }}" hint-placeholder-val="{{ false }}">
-            <button onClick="{{ c.pick }}" style="font-family: inherit; font-size: 14px; font-weight: 500; padding: 7px 13px; border-radius: 6px; border: 1px solid #aa2d00; background: #aa2d00; color: #ffffff; cursor: pointer">{{ c.label }}</button>
+            <button class="k26" onClick="{{ c.pick }}">{{ c.label }}</button>
           </sc-if>
           <sc-if value="{{ c.inactive }}" hint-placeholder-val="{{ true }}">
-            <button onClick="{{ c.pick }}" style="font-family: inherit; font-size: 14px; font-weight: 400; padding: 7px 13px; border-radius: 6px; border: 1px solid #dddddd; background: #ffffff; color: #333840; cursor: pointer">{{ c.label }}</button>
+            <button class="k27" onClick="{{ c.pick }}">{{ c.label }}</button>
           </sc-if>
         </sc-for>
         <sc-if value="{{ hasPersona }}" hint-placeholder-val="{{ false }}">
-          <button onClick="{{ clearPersona }}" style="font-family: inherit; font-size: 14px; font-weight: 400; padding: 7px 4px; border: none; background: transparent; color: #1b61c9; cursor: pointer; text-decoration: underline">Clear</button>
+          <button class="k28" onClick="{{ clearPersona }}">Clear</button>
         </sc-if>
       </div>
     </sc-if>
 
-    <div style="max-width: 1560px; margin: 0 auto; overflow-x: auto; padding-bottom: 8px">
-      <div style="min-width: 1500px">
+    <div class="k29">
+      <div class="k30">
 
-        <div style="display: grid; grid-template-columns: 180px repeat(6, minmax(0, 1fr)); gap: 0; border-top: 1px solid #181d26">
-          <div style="padding: 20px 16px 20px 0; font-size: 14px; font-weight: 500; letter-spacing: 0.16px; color: #41454d; border-right: 1px solid #dddddd">Flow</div>
-          <div style="padding: 20px 16px; border-right: 1px solid #dddddd; display: flex; flex-direction: column; gap: 14px">
-            <div style="position: relative; height: 16px">
-              <div style="position: absolute; left: 7px; right: -16px; top: 7px; height: 2px; background: #e0e2e6"></div>
-              <div style="position: absolute; left: 0; top: 1px; width: 14px; height: 14px; border-radius: 9999px; background: #aa2d00"></div>
-              <div style="position: absolute; right: -6px; top: 3px; width: 7px; height: 7px; border-right: 2px solid #9297a0; border-top: 2px solid #9297a0; transform: rotate(45deg)"></div>
-              <div style="position: absolute; left: 26px; top: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d">01</div>
+        <div class="k31">
+          <div class="k32">Flow</div>
+          <div class="k33">
+            <div class="k34">
+              <div class="k35"></div>
+              <div class="k36"></div>
+              <div class="k37"></div>
+              <div class="k38">01</div>
             </div>
             <sc-if value="{{ pgS1.selected }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ pgS1.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border: none; border-top: 3px solid #aa2d00; padding: 14px; border-radius: 10px; background: #181d26; color: #ffffff; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 18px; font-weight: 500; line-height: 1.25">{{ pgS1.name }}</span>
-                <span style="font-size: 14px; font-weight: 400; line-height: 1.35; opacity: 0.75">{{ pgS1.tier }}</span>
-                <span style="font-size: 13px; font-weight: 500; margin-top: 4px; opacity: 0.75">Hide detail</span>
+              <button class="k39" onClick="{{ pgS1.pick }}">
+                <span class="k40">{{ pgS1.name }}</span>
+                <span class="k41">{{ pgS1.tier }}</span>
+                <span class="k42">Hide detail</span>
               </button>
             </sc-if>
             <sc-if value="{{ pgS1.unselected }}" hint-placeholder-val="{{ true }}">
-              <button onClick="{{ pgS1.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border: 1px solid #dddddd; border-top: 3px solid #aa2d00; padding: 14px; border-radius: 10px; background: #ffffff; color: #181d26; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 18px; font-weight: 500; line-height: 1.25">{{ pgS1.name }}</span>
-                <span style="font-size: 14px; font-weight: 400; line-height: 1.35; color: #41454d">{{ pgS1.tier }}</span>
-                <span style="font-size: 13px; font-weight: 500; margin-top: 4px; color: #1b61c9">Detail</span>
+              <button class="k43" onClick="{{ pgS1.pick }}">
+                <span class="k40">{{ pgS1.name }}</span>
+                <span class="k44">{{ pgS1.tier }}</span>
+                <span class="k45">Detail</span>
               </button>
             </sc-if>
-            <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d">{{ pgS1.leadTime }}</div>
+            <div class="k46">{{ pgS1.leadTime }}</div>
           </div>
 
-          <div style="padding: 20px 16px; border-right: 1px solid #dddddd; display: flex; flex-direction: column; gap: 14px">
-            <div style="position: relative; height: 16px">
-              <div style="position: absolute; left: -16px; right: -16px; top: 7px; height: 2px; background: #e0e2e6"></div>
-              <div style="position: absolute; left: 0; top: 1px; width: 14px; height: 14px; border-radius: 9999px; background: #d9a441"></div>
-              <div style="position: absolute; right: -6px; top: 3px; width: 7px; height: 7px; border-right: 2px solid #9297a0; border-top: 2px solid #9297a0; transform: rotate(45deg)"></div>
-              <div style="position: absolute; left: 26px; top: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d">02</div>
+          <div class="k33">
+            <div class="k34">
+              <div class="k47"></div>
+              <div class="k48"></div>
+              <div class="k37"></div>
+              <div class="k38">02</div>
             </div>
             <sc-if value="{{ pgS2.selected }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ pgS2.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border: none; border-top: 3px solid #d9a441; padding: 14px; border-radius: 10px; background: #181d26; color: #ffffff; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 18px; font-weight: 500; line-height: 1.25">{{ pgS2.name }}</span>
-                <span style="font-size: 14px; font-weight: 400; line-height: 1.35; opacity: 0.75">{{ pgS2.tier }}</span>
-                <span style="font-size: 13px; font-weight: 500; margin-top: 4px; opacity: 0.75">Hide detail</span>
+              <button class="k49" onClick="{{ pgS2.pick }}">
+                <span class="k40">{{ pgS2.name }}</span>
+                <span class="k41">{{ pgS2.tier }}</span>
+                <span class="k42">Hide detail</span>
               </button>
             </sc-if>
             <sc-if value="{{ pgS2.unselected }}" hint-placeholder-val="{{ true }}">
-              <button onClick="{{ pgS2.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border: 1px solid #dddddd; border-top: 3px solid #d9a441; padding: 14px; border-radius: 10px; background: #ffffff; color: #181d26; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 18px; font-weight: 500; line-height: 1.25">{{ pgS2.name }}</span>
-                <span style="font-size: 14px; font-weight: 400; line-height: 1.35; color: #41454d">{{ pgS2.tier }}</span>
-                <span style="font-size: 13px; font-weight: 500; margin-top: 4px; color: #1b61c9">Detail</span>
+              <button class="k50" onClick="{{ pgS2.pick }}">
+                <span class="k40">{{ pgS2.name }}</span>
+                <span class="k44">{{ pgS2.tier }}</span>
+                <span class="k45">Detail</span>
               </button>
             </sc-if>
-            <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d">{{ pgS2.leadTime }}</div>
+            <div class="k46">{{ pgS2.leadTime }}</div>
           </div>
 
-          <div style="padding: 20px 16px; border-right: 1px solid #dddddd; display: flex; flex-direction: column; gap: 14px">
-            <div style="position: relative; height: 16px">
-              <div style="position: absolute; left: -16px; right: -16px; top: 7px; height: 2px; background: #e0e2e6"></div>
-              <div style="position: absolute; left: 0; top: 1px; width: 14px; height: 14px; border-radius: 9999px; background: #0a2e0e"></div>
-              <div style="position: absolute; right: -6px; top: 3px; width: 7px; height: 7px; border-right: 2px solid #9297a0; border-top: 2px solid #9297a0; transform: rotate(45deg)"></div>
-              <div style="position: absolute; left: 26px; top: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d">03</div>
+          <div class="k33">
+            <div class="k34">
+              <div class="k47"></div>
+              <div class="k51"></div>
+              <div class="k37"></div>
+              <div class="k38">03</div>
             </div>
             <sc-if value="{{ pgS3.selected }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ pgS3.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border: none; border-top: 3px solid #0a2e0e; padding: 14px; border-radius: 10px; background: #181d26; color: #ffffff; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 18px; font-weight: 500; line-height: 1.25">{{ pgS3.name }}</span>
-                <span style="font-size: 14px; font-weight: 400; line-height: 1.35; opacity: 0.75">{{ pgS3.tier }}</span>
-                <span style="font-size: 13px; font-weight: 500; margin-top: 4px; opacity: 0.75">Hide detail</span>
+              <button class="k52" onClick="{{ pgS3.pick }}">
+                <span class="k40">{{ pgS3.name }}</span>
+                <span class="k41">{{ pgS3.tier }}</span>
+                <span class="k42">Hide detail</span>
               </button>
             </sc-if>
             <sc-if value="{{ pgS3.unselected }}" hint-placeholder-val="{{ true }}">
-              <button onClick="{{ pgS3.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border: 1px solid #dddddd; border-top: 3px solid #0a2e0e; padding: 14px; border-radius: 10px; background: #ffffff; color: #181d26; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 18px; font-weight: 500; line-height: 1.25">{{ pgS3.name }}</span>
-                <span style="font-size: 14px; font-weight: 400; line-height: 1.35; color: #41454d">{{ pgS3.tier }}</span>
-                <span style="font-size: 13px; font-weight: 500; margin-top: 4px; color: #1b61c9">Detail</span>
+              <button class="k53" onClick="{{ pgS3.pick }}">
+                <span class="k40">{{ pgS3.name }}</span>
+                <span class="k44">{{ pgS3.tier }}</span>
+                <span class="k45">Detail</span>
               </button>
             </sc-if>
-            <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d">{{ pgS3.leadTime }}</div>
+            <div class="k46">{{ pgS3.leadTime }}</div>
           </div>
 
-          <div style="padding: 20px 16px; border-right: 1px solid #dddddd; display: flex; flex-direction: column; gap: 14px">
-            <div style="position: relative; height: 16px">
-              <div style="position: absolute; left: -16px; right: -16px; top: 7px; height: 2px; background: #e0e2e6"></div>
-              <div style="position: absolute; left: 0; top: 1px; width: 14px; height: 14px; border-radius: 9999px; background: #254fad"></div>
-              <div style="position: absolute; right: -6px; top: 3px; width: 7px; height: 7px; border-right: 2px solid #9297a0; border-top: 2px solid #9297a0; transform: rotate(45deg)"></div>
-              <div style="position: absolute; left: 26px; top: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d">04</div>
+          <div class="k33">
+            <div class="k34">
+              <div class="k47"></div>
+              <div class="k54"></div>
+              <div class="k37"></div>
+              <div class="k38">04</div>
             </div>
             <sc-if value="{{ pgS4.selected }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ pgS4.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border: none; border-top: 3px solid #254fad; padding: 14px; border-radius: 10px; background: #181d26; color: #ffffff; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 18px; font-weight: 500; line-height: 1.25">{{ pgS4.name }}</span>
-                <span style="font-size: 14px; font-weight: 400; line-height: 1.35; opacity: 0.75">{{ pgS4.tier }}</span>
-                <span style="font-size: 13px; font-weight: 500; margin-top: 4px; opacity: 0.75">Hide detail</span>
+              <button class="k55" onClick="{{ pgS4.pick }}">
+                <span class="k40">{{ pgS4.name }}</span>
+                <span class="k41">{{ pgS4.tier }}</span>
+                <span class="k42">Hide detail</span>
               </button>
             </sc-if>
             <sc-if value="{{ pgS4.unselected }}" hint-placeholder-val="{{ true }}">
-              <button onClick="{{ pgS4.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border: 1px solid #dddddd; border-top: 3px solid #254fad; padding: 14px; border-radius: 10px; background: #ffffff; color: #181d26; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 18px; font-weight: 500; line-height: 1.25">{{ pgS4.name }}</span>
-                <span style="font-size: 14px; font-weight: 400; line-height: 1.35; color: #41454d">{{ pgS4.tier }}</span>
-                <span style="font-size: 13px; font-weight: 500; margin-top: 4px; color: #1b61c9">Detail</span>
+              <button class="k56" onClick="{{ pgS4.pick }}">
+                <span class="k40">{{ pgS4.name }}</span>
+                <span class="k44">{{ pgS4.tier }}</span>
+                <span class="k45">Detail</span>
               </button>
             </sc-if>
-            <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d">{{ pgS4.leadTime }}</div>
+            <div class="k46">{{ pgS4.leadTime }}</div>
           </div>
 
-          <div style="padding: 20px 16px; border-right: 1px solid #dddddd; display: flex; flex-direction: column; gap: 14px">
-            <div style="position: relative; height: 16px">
-              <div style="position: absolute; left: -16px; right: -16px; top: 7px; height: 2px; background: #e0e2e6"></div>
-              <div style="position: absolute; left: 0; top: 1px; width: 14px; height: 14px; border-radius: 9999px; background: #41454d"></div>
-              <div style="position: absolute; right: -6px; top: 3px; width: 7px; height: 7px; border-right: 2px solid #9297a0; border-top: 2px solid #9297a0; transform: rotate(45deg)"></div>
-              <div style="position: absolute; left: 26px; top: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d">05</div>
+          <div class="k33">
+            <div class="k34">
+              <div class="k47"></div>
+              <div class="k57"></div>
+              <div class="k37"></div>
+              <div class="k38">05</div>
             </div>
             <sc-if value="{{ pgS5.selected }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ pgS5.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border: none; border-top: 3px solid #41454d; padding: 14px; border-radius: 10px; background: #181d26; color: #ffffff; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 18px; font-weight: 500; line-height: 1.25">{{ pgS5.name }}</span>
-                <span style="font-size: 14px; font-weight: 400; line-height: 1.35; opacity: 0.75">{{ pgS5.tier }}</span>
-                <span style="font-size: 13px; font-weight: 500; margin-top: 4px; opacity: 0.75">Hide detail</span>
+              <button class="k58" onClick="{{ pgS5.pick }}">
+                <span class="k40">{{ pgS5.name }}</span>
+                <span class="k41">{{ pgS5.tier }}</span>
+                <span class="k42">Hide detail</span>
               </button>
             </sc-if>
             <sc-if value="{{ pgS5.unselected }}" hint-placeholder-val="{{ true }}">
-              <button onClick="{{ pgS5.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border: 1px solid #dddddd; border-top: 3px solid #41454d; padding: 14px; border-radius: 10px; background: #ffffff; color: #181d26; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 18px; font-weight: 500; line-height: 1.25">{{ pgS5.name }}</span>
-                <span style="font-size: 14px; font-weight: 400; line-height: 1.35; color: #41454d">{{ pgS5.tier }}</span>
-                <span style="font-size: 13px; font-weight: 500; margin-top: 4px; color: #1b61c9">Detail</span>
+              <button class="k59" onClick="{{ pgS5.pick }}">
+                <span class="k40">{{ pgS5.name }}</span>
+                <span class="k44">{{ pgS5.tier }}</span>
+                <span class="k45">Detail</span>
               </button>
             </sc-if>
-            <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d">{{ pgS5.leadTime }}</div>
+            <div class="k46">{{ pgS5.leadTime }}</div>
           </div>
 
-          <div style="padding: 20px 16px; display: flex; flex-direction: column; gap: 14px">
-            <div style="position: relative; height: 16px">
-              <div style="position: absolute; left: -16px; right: 50%; top: 7px; height: 2px; background: #e0e2e6"></div>
-              <div style="position: absolute; left: 0; top: 1px; width: 14px; height: 14px; border-radius: 9999px; background: #181d26"></div>
-              <div style="position: absolute; left: 26px; top: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d">06 · end</div>
+          <div class="k60">
+            <div class="k34">
+              <div class="k61"></div>
+              <div class="k62"></div>
+              <div class="k38">06 · end</div>
             </div>
             <sc-if value="{{ pgS6.selected }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ pgS6.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border: none; border-top: 3px solid #181d26; padding: 14px; border-radius: 10px; background: #181d26; color: #ffffff; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 18px; font-weight: 500; line-height: 1.25">{{ pgS6.name }}</span>
-                <span style="font-size: 14px; font-weight: 400; line-height: 1.35; opacity: 0.75">{{ pgS6.tier }}</span>
-                <span style="font-size: 13px; font-weight: 500; margin-top: 4px; opacity: 0.75">Hide detail</span>
+              <button class="k63" onClick="{{ pgS6.pick }}">
+                <span class="k40">{{ pgS6.name }}</span>
+                <span class="k41">{{ pgS6.tier }}</span>
+                <span class="k42">Hide detail</span>
               </button>
             </sc-if>
             <sc-if value="{{ pgS6.unselected }}" hint-placeholder-val="{{ true }}">
-              <button onClick="{{ pgS6.pick }}" style="font-family: inherit; text-align: left; cursor: pointer; border: 1px solid #dddddd; border-top: 3px solid #181d26; padding: 14px; border-radius: 10px; background: #ffffff; color: #181d26; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 18px; font-weight: 500; line-height: 1.25">{{ pgS6.name }}</span>
-                <span style="font-size: 14px; font-weight: 400; line-height: 1.35; color: #41454d">{{ pgS6.tier }}</span>
-                <span style="font-size: 13px; font-weight: 500; margin-top: 4px; color: #1b61c9">Detail</span>
+              <button class="k64" onClick="{{ pgS6.pick }}">
+                <span class="k40">{{ pgS6.name }}</span>
+                <span class="k44">{{ pgS6.tier }}</span>
+                <span class="k45">Detail</span>
               </button>
             </sc-if>
-            <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d">{{ pgS6.leadTime }}</div>
+            <div class="k46">{{ pgS6.leadTime }}</div>
           </div>
         </div>
 
         <sc-if value="{{ pgDetailOpen }}" hint-placeholder-val="{{ false }}">
-          <div style="background: #f5e9d4; border-radius: 10px; padding: 24px; margin: 16px 0 20px; display: grid; grid-template-columns: 260px repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start">
+          <div class="k65">
             <div>
-              <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d; margin-bottom: 8px">Stage {{ pgSel.num }} detail</div>
-              <div style="font-size: 20px; font-weight: 500; line-height: 1.25; color: #181d26">{{ pgSel.name }}</div>
+              <div class="k66">Stage {{ pgSel.num }} detail</div>
+              <div class="k67">{{ pgSel.name }}</div>
             </div>
             <div>
-              <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d; margin-bottom: 8px">What "good" looks like</div>
-              <div style="font-size: 14px; line-height: 1.5; color: #181d26; text-wrap: pretty">{{ pgSel.good }}</div>
+              <div class="k66">What "good" looks like</div>
+              <div class="k68">{{ pgSel.good }}</div>
             </div>
             <div>
-              <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d; margin-bottom: 8px">Signal to watch</div>
-              <div style="font-size: 14px; line-height: 1.5; color: #181d26; text-wrap: pretty">{{ pgSel.watch }}</div>
+              <div class="k66">Signal to watch</div>
+              <div class="k68">{{ pgSel.watch }}</div>
             </div>
             <div>
-              <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #41454d; margin-bottom: 8px">Evidence the next stage relies on</div>
-              <div style="font-size: 14px; line-height: 1.5; color: #181d26; text-wrap: pretty">{{ pgSel.evidence }}</div>
+              <div class="k66">Evidence the next stage relies on</div>
+              <div class="k68">{{ pgSel.evidence }}</div>
             </div>
           </div>
         </sc-if>
 
         <sc-if value="{{ pgShowPersonas }}" hint-placeholder-val="{{ true }}">
-          <div style="display: grid; grid-template-columns: 180px repeat(6, minmax(0, 1fr)); border-top: 1px solid #dddddd">
-            <div style="padding: 24px 16px 24px 0; border-right: 1px solid #dddddd">
-              <div style="font-size: 16px; font-weight: 500; color: #181d26">Personas</div>
-              <div style="font-size: 14px; line-height: 1.35; color: #41454d; margin-top: 6px">Who is in the stage and what they are doing</div>
+          <div class="k69">
+            <div class="k70">
+              <div class="k71">Personas</div>
+              <div class="k72">Who is in the stage and what they are doing</div>
             </div>
             <sc-for list="{{ pgSteps }}" as="s" hint-placeholder-count="6">
-              <div style="padding: 24px 16px; border-right: 1px solid #dddddd; display: flex; flex-direction: column; gap: 16px">
+              <div class="k73">
                 <sc-for list="{{ s.personas }}" as="p" hint-placeholder-count="3">
                   <sc-if value="{{ p.on }}" hint-placeholder-val="{{ true }}">
-                    <div style="display: flex; flex-direction: column; gap: 5px">
-                      <div style="font-size: 14px; font-weight: 500; color: #181d26">{{ p.name }}</div>
-                      <div style="font-size: 14px; line-height: 1.4; color: #333840; text-wrap: pretty">{{ p.doing }}</div>
+                    <div class="k74">
+                      <div class="k75">{{ p.name }}</div>
+                      <div class="k76">{{ p.doing }}</div>
                     </div>
                   </sc-if>
                   <sc-if value="{{ p.off }}" hint-placeholder-val="{{ false }}">
-                    <div style="display: flex; flex-direction: column; gap: 5px; opacity: 0.22">
-                      <div style="font-size: 14px; font-weight: 500; color: #181d26">{{ p.name }}</div>
-                      <div style="font-size: 14px; line-height: 1.4; color: #333840; text-wrap: pretty">{{ p.doing }}</div>
+                    <div class="k77">
+                      <div class="k75">{{ p.name }}</div>
+                      <div class="k76">{{ p.doing }}</div>
                     </div>
                   </sc-if>
                 </sc-for>
@@ -289,17 +383,17 @@
         </sc-if>
 
         <sc-if value="{{ pgShowPains }}" hint-placeholder-val="{{ true }}">
-          <div style="display: grid; grid-template-columns: 180px repeat(6, minmax(0, 1fr)); border-top: 1px solid #dddddd">
-            <div style="padding: 24px 16px 24px 0; border-right: 1px solid #dddddd">
-              <div style="font-size: 16px; font-weight: 500; color: #aa2d00">Pain points</div>
-              <div style="font-size: 14px; line-height: 1.35; color: #41454d; margin-top: 6px">Where the stage breaks down today</div>
+          <div class="k69">
+            <div class="k70">
+              <div class="k78">Pain points</div>
+              <div class="k72">Where the stage breaks down today</div>
             </div>
             <sc-for list="{{ pgSteps }}" as="s" hint-placeholder-count="6">
-              <div style="padding: 24px 16px; border-right: 1px solid #dddddd; display: flex; flex-direction: column; gap: 12px">
+              <div class="k79">
                 <sc-for list="{{ s.pains }}" as="pain" hint-placeholder-count="3">
-                  <div style="display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 8px; align-items: start">
-                    <div style="width: 6px; height: 6px; border-radius: 9999px; background: #aa2d00; margin-top: 6px"></div>
-                    <div style="font-size: 14px; line-height: 1.4; color: #333840; text-wrap: pretty">{{ pain }}</div>
+                  <div class="k80">
+                    <div class="k11"></div>
+                    <div class="k76">{{ pain }}</div>
                   </div>
                 </sc-for>
               </div>
@@ -308,15 +402,15 @@
         </sc-if>
 
         <sc-if value="{{ pgShowOpps }}" hint-placeholder-val="{{ true }}">
-          <div style="display: grid; grid-template-columns: 180px repeat(6, minmax(0, 1fr)); border-top: 1px solid #dddddd">
-            <div style="padding: 24px 16px 24px 0; border-right: 1px solid #dddddd">
-              <div style="font-size: 16px; font-weight: 500; color: #0a2e0e">Opportunities</div>
-              <div style="font-size: 14px; line-height: 1.35; color: #41454d; margin-top: 6px">Service moves worth prototyping</div>
+          <div class="k69">
+            <div class="k70">
+              <div class="k81">Opportunities</div>
+              <div class="k72">Service moves worth prototyping</div>
             </div>
             <sc-for list="{{ pgSteps }}" as="s" hint-placeholder-count="6">
-              <div style="padding: 24px 16px; border-right: 1px solid #dddddd; display: flex; flex-direction: column; gap: 12px">
+              <div class="k79">
                 <sc-for list="{{ s.opps }}" as="opp" hint-placeholder-count="2">
-                  <div style="background: #f8fafc; border-radius: 10px; padding: 12px; font-size: 14px; line-height: 1.4; color: #181d26; text-wrap: pretty">{{ opp }}</div>
+                  <div class="k82">{{ opp }}</div>
                 </sc-for>
               </div>
             </sc-for>
@@ -324,24 +418,24 @@
         </sc-if>
 
         <sc-if value="{{ pgShowBackstage }}" hint-placeholder-val="{{ true }}">
-          <div style="display: grid; grid-template-columns: 180px repeat(6, minmax(0, 1fr)); border-top: 1px dashed #9297a0; background: #181d26">
-            <div style="padding: 24px 16px; border-right: 1px solid #41454d">
-              <div style="font-size: 16px; font-weight: 500; color: #ffffff">Backstage</div>
-              <div style="font-size: 14px; line-height: 1.35; color: #e0e2e6; margin-top: 6px">Systems, owners, and the handoff out of the stage</div>
+          <div class="k83">
+            <div class="k84">
+              <div class="k85">Backstage</div>
+              <div class="k86">Systems, owners, and the handoff out of the stage</div>
             </div>
             <sc-for list="{{ pgSteps }}" as="s" hint-placeholder-count="6">
-              <div style="padding: 24px 16px; border-right: 1px solid #41454d; display: flex; flex-direction: column; gap: 14px">
+              <div class="k87">
                 <div>
-                  <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #a8d8c4; margin-bottom: 5px">Systems</div>
-                  <div style="font-size: 14px; line-height: 1.4; color: #ffffff; text-wrap: pretty">{{ s.systems }}</div>
+                  <div class="k88">Systems</div>
+                  <div class="k89">{{ s.systems }}</div>
                 </div>
                 <div>
-                  <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #a8d8c4; margin-bottom: 5px">Owners</div>
-                  <div style="font-size: 14px; line-height: 1.4; color: #ffffff; text-wrap: pretty">{{ s.owners }}</div>
+                  <div class="k88">Owners</div>
+                  <div class="k89">{{ s.owners }}</div>
                 </div>
                 <div>
-                  <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.16px; color: #a8d8c4; margin-bottom: 5px">Handoff</div>
-                  <div style="font-size: 14px; line-height: 1.4; color: #ffffff; text-wrap: pretty">{{ s.handoff }}</div>
+                  <div class="k88">Handoff</div>
+                  <div class="k89">{{ s.handoff }}</div>
                 </div>
               </div>
             </sc-for>
@@ -351,7 +445,7 @@
       </div>
     </div>
 
-    <div style="max-width: 1560px; margin: 32px auto 0; display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; color: #41454d">
+    <div class="k90">
       <span>Front stage rows sit on white canvas; the backstage band is the only inverted surface.</span>
       <span>Lead times are indicative planning windows, not commitments.</span>
     </div>
@@ -362,7 +456,7 @@
 </main>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1400,&quot;height&quot;:800},&quot;playSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1200,&quot;min&quot;:600,&quot;max&quot;:2400,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Animation&quot;},&quot;activeAccent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#254fad&quot;,&quot;options&quot;:[&quot;#aa2d00&quot;,&quot;#d9a441&quot;,&quot;#254fad&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Animation&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1400,&quot;height&quot;:800},&quot;playSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1200,&quot;min&quot;:600,&quot;max&quot;:2400,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Animation&quot;},&quot;activeAccent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#2563eb&quot;,&quot;options&quot;:[&quot;#9f1853&quot;,&quot;#f1c21b&quot;,&quot;#2563eb&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Animation&quot;}}">
 const VERTICAL_FLOWS = {
   apparel: { heading: 'Apparel order fulfillment', nodes: {
     order: { title: 'Order placed', subtitle: 'Customer checkout', desc: 'The customer completes checkout on the storefront. The order record captures SKU, quantity, and shipping address, and is queued for fulfillment.', facts: ['Order #48213 · 2 items', 'Placed 9:14 AM via storefront'] },
@@ -1302,8 +1396,8 @@ class Component extends DCLogic {
   closePanel = () => this.setState({ selectedId: null });
   renderVals() {
     const step = this.state.step;
-    const accent = this.props.activeAccent || '#aa2d00';
-    const idle = '#dddddd';
+    const accent = this.props.activeAccent || '#9f1853';
+    const idle = '#e2e8f0';
     const border = (on) => on ? accent : idle;
     const glow = (on) => on ? `0 0 0 4px ${accent}22` : 'none';
     const active = {
@@ -1311,7 +1405,7 @@ class Component extends DCLogic {
       warehouse: step === 2, vehicle: step === 3, invoice: step === 3,
       delivery: step === 4, pod: step === 5
     };
-    const stroke = (on) => on ? accent : '#9297a0';
+    const stroke = (on) => on ? accent : '#7d8ba0';
     const vertId = this.state.selectedVertical || 'apparel';
     const NODES = VERTICAL_FLOWS[vertId].nodes;
     const sel = this.state.selectedId ? NODES[this.state.selectedId] : null;
@@ -1319,16 +1413,16 @@ class Component extends DCLogic {
     return {
       isFlowTab, isJourneyTab: this.state.tab === 'journey', isTeamTab: this.state.tab === 'team', isIaTab: this.state.tab === 'ia', isProcessTab: this.state.tab === 'process', isGrowthTab: this.state.tab === 'growth',
       selectFlowTab: this.selectFlowTab, selectJourneyTab: this.selectJourneyTab, selectTeamTab: this.selectTeamTab, selectIaTab: this.selectIaTab, selectProcessTab: this.selectProcessTab, selectGrowthTab: this.selectGrowthTab,
-      growthTabBorder: this.state.tab === 'growth' ? '#181d26' : 'transparent', growthTabColor: this.state.tab === 'growth' ? '#181d26' : '#41454d',
+      growthTabBorder: this.state.tab === 'growth' ? '#0f172a' : 'transparent', growthTabColor: this.state.tab === 'growth' ? '#0f172a' : '#475569',
       growthSteps: GROWTH_STEPS,
-      flowTabBorder: isFlowTab ? '#181d26' : 'transparent', flowTabColor: isFlowTab ? '#181d26' : '#41454d',
-      journeyTabBorder: this.state.tab === 'journey' ? '#181d26' : 'transparent', journeyTabColor: this.state.tab === 'journey' ? '#181d26' : '#41454d',
-      teamTabBorder: this.state.tab === 'team' ? '#181d26' : 'transparent', teamTabColor: this.state.tab === 'team' ? '#181d26' : '#41454d',
-      iaTabBorder: this.state.tab === 'ia' ? '#181d26' : 'transparent', iaTabColor: this.state.tab === 'ia' ? '#181d26' : '#41454d',
-      processTabBorder: this.state.tab === 'process' ? '#181d26' : 'transparent', processTabColor: this.state.tab === 'process' ? '#181d26' : '#41454d',
+      flowTabBorder: isFlowTab ? '#0f172a' : 'transparent', flowTabColor: isFlowTab ? '#0f172a' : '#475569',
+      journeyTabBorder: this.state.tab === 'journey' ? '#0f172a' : 'transparent', journeyTabColor: this.state.tab === 'journey' ? '#0f172a' : '#475569',
+      teamTabBorder: this.state.tab === 'team' ? '#0f172a' : 'transparent', teamTabColor: this.state.tab === 'team' ? '#0f172a' : '#475569',
+      iaTabBorder: this.state.tab === 'ia' ? '#0f172a' : 'transparent', iaTabColor: this.state.tab === 'ia' ? '#0f172a' : '#475569',
+      processTabBorder: this.state.tab === 'process' ? '#0f172a' : 'transparent', processTabColor: this.state.tab === 'process' ? '#0f172a' : '#475569',
       verticalChips: VERTICAL_LIST.map(v => {
         const on = vertId === v.id;
-        return { label: v.label, bg: on ? '#181d26' : '#ffffff', color: on ? '#ffffff' : '#333840', border: on ? '#181d26' : '#dddddd', pick: () => this.pickVertical(v.id) };
+        return { label: v.label, bg: on ? '#0f172a' : '#ffffff', color: on ? '#ffffff' : '#475569', border: on ? '#0f172a' : '#e2e8f0', pick: () => this.pickVertical(v.id) };
       }),
       heading: VERTICAL_FLOWS[vertId].heading,
       playButtonLabel: this.state.playing ? 'Pause' : (step >= 5 ? 'Replay' : 'Play flow'),
@@ -1348,9 +1442,9 @@ class Component extends DCLogic {
       e4Stroke: stroke(step === 3), e5Stroke: stroke(step === 3), e6Stroke: stroke(step === 4),
       e7Stroke: stroke(step === 4), e8Stroke: stroke(step === 5),
       stops: [
-        { label: 'Stop 1', status: 'Delivered', color: '#006400' },
-        { label: 'Stop 2 (this order)', status: 'Out for delivery', color: '#aa2d00' },
-        { label: 'Stop 3', status: 'Pending', color: '#9297a0' }
+        { label: 'Stop 1', status: 'Delivered', color: '#198038' },
+        { label: 'Stop 2 (this order)', status: 'Out for delivery', color: '#9f1853' },
+        { label: 'Stop 3', status: 'Pending', color: '#7d8ba0' }
       ],
       selectOrder: () => this.selectNode('order'),
       selectMaterials: () => this.selectNode('materials'),
@@ -1386,7 +1480,7 @@ class Component extends DCLogic {
     const chips = [{ id: 'cross', label: 'Cross-platform' }, { id: 'apparel', label: 'Apparel & textiles' }, ...VERTICAL_LIST.filter(v => v.id !== 'apparel')];
     const journeyChips = chips.map(c => {
       const on = jv === c.id;
-      return { label: c.label, bg: on ? '#181d26' : '#ffffff', color: on ? '#ffffff' : '#333840', border: on ? '#181d26' : '#dddddd', pick: () => this.pickJourneyVertical(c.id) };
+      return { label: c.label, bg: on ? '#0f172a' : '#ffffff', color: on ? '#ffffff' : '#475569', border: on ? '#0f172a' : '#e2e8f0', pick: () => this.pickJourneyVertical(c.id) };
     });
     const meta = JOURNEY_META[jv] || JOURNEY_META.apparel;
     return {
