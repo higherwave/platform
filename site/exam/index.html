@@ -840,7 +840,229 @@ class Component extends DCLogic {
       followups: [
         "They keep cutting design out of decisions to go faster. How do you respond?",
         "What's the first win you'd go for, and how do you pick it?"
-      ] }
+      ] },
+    // ===== DESIGN SYSTEMS =====
+    { id: "ds1", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "You need to support three brands and light/dark modes from one component library. Which token architecture scales best?",
+      options: [
+        { text: "One flat list of hex values per brand, imported by each product" },
+        { text: "Primitive tokens feeding semantic tokens (e.g. color.text.danger), with component tokens only where needed; brands and modes remap the semantic layer", correct: true },
+        { text: "Component-level tokens only, so every component owns its own colors" },
+        { text: "A separate token file per product, copied and adjusted as needed" }
+      ],
+      probing: "Whether you can structure a system that scales across brands, platforms and teams.",
+      answer: "Tiered tokens isolate change. Themes swap what semantic aliases point to, so components never reference raw values and a new brand or mode is a mapping exercise, not a rewrite.",
+      followups: [] },
+    { id: "ds2", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "A product team asks for a \"destructive button\" identical to the primary button except for color. What do you ship?",
+      options: [
+        { text: "A new DestructiveButton component" },
+        { text: "Guidance to override the button background with local CSS" },
+        { text: "An intent/variant prop on the existing Button, mapped to semantic danger tokens", correct: true },
+        { text: "A detached Figma copy for that team" }
+      ],
+      probing: "Whether you can structure a system that scales across brands, platforms and teams.",
+      answer: "Same anatomy and behavior means it is a variant, not a new component. An intent prop keeps one API, one accessibility implementation and one place to fix bugs.",
+      followups: [] },
+    { id: "ds3", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "Design and code libraries keep drifting apart. What is the most durable fix?",
+      options: [
+        { text: "Monthly manual audits comparing Figma to Storybook" },
+        { text: "Let engineering own the truth and have designers screenshot Storybook" },
+        { text: "Ask designers to annotate every redline with exact values" },
+        { text: "A single token source (e.g. DTCG-format JSON) transformed by a build pipeline into code and synced to Figma variables", correct: true }
+      ],
+      probing: "Whether you can structure a system that scales across brands, platforms and teams.",
+      answer: "Drift is a pipeline problem. One source of truth, transformed automatically to each platform, removes the manual copy step where drift happens.",
+      followups: [] },
+    { id: "ds4", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "Where should keyboard handling, focus management and ARIA roles for a combobox live?",
+      options: [
+        { text: "In the component itself, covered by automated and manual a11y tests and documented", correct: true },
+        { text: "In each consuming product, since context differs" },
+        { text: "In a separate accessibility wrapper teams can opt into" },
+        { text: "In the design spec only; engineers implement as they see fit" }
+      ],
+      probing: "Whether you can structure a system that scales across brands, platforms and teams.",
+      answer: "Complex interaction patterns are exactly what a system should absorb. Owning them centrally means every consumer inherits correct behavior and fixes ship once.",
+      followups: [] },
+    { id: "ds5", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "You are choosing between a centralized team and a federated contribution model. What is the core tradeoff of going federated?",
+      options: [
+        { text: "It removes the need for a core team" },
+        { text: "Broader coverage and ownership across product teams, at the cost of more review and governance effort to keep quality consistent", correct: true },
+        { text: "Faster releases with no change in quality risk" },
+        { text: "Lower adoption, because product teams lose trust" }
+      ],
+      probing: "Whether you can structure a system that scales across brands, platforms and teams.",
+      answer: "Federation scales contribution but moves the core team toward curation: contribution criteria, review, and enforcement of standards.",
+      followups: [] },
+    { id: "ds6", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "You rename a required prop on Button from \"kind\" to \"variant\" and remove the old name. Under semver, this release is:",
+      options: [
+        { text: "A patch" },
+        { text: "A minor" },
+        { text: "A major", correct: true },
+        { text: "Unversioned, since behavior is unchanged" }
+      ],
+      probing: "Whether you can change a live system without breaking the teams that depend on it.",
+      answer: "Removing a public prop breaks existing code, which makes it a major. Shipping the new name as an alias first lets you release it as a minor and defer removal.",
+      followups: [] },
+    { id: "ds7", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "A legacy Modal is used in 40 repositories and needs to be removed. Which plan is best?",
+      options: [
+        { text: "Delete it in the next release and post in Slack" },
+        { text: "Keep it forever to avoid disruption" },
+        { text: "Ask each team to migrate when they have time, with no deadline" },
+        { text: "Mark it deprecated with runtime warnings, ship a codemod and migration guide, track usage, and remove it in a scheduled major", correct: true }
+      ],
+      probing: "Whether you can change a live system without breaking the teams that depend on it.",
+      answer: "Deprecation is a process: signal, tooling to reduce migration cost, measurement, and a dated removal. Codemods turn 40 manual migrations into reviews.",
+      followups: [] },
+    { id: "ds8", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "You are updating the focus ring across all components. The API does not change, but every screen will look different. How do you release it?",
+      options: [
+        { text: "Visual regression tests, a clearly flagged release note with before/after, and a canary or opt-in period before default", correct: true },
+        { text: "As a silent patch, since no API changed" },
+        { text: "Only in Figma first, code six months later" },
+        { text: "As a new major with a new package name" }
+      ],
+      probing: "Whether you can change a live system without breaking the teams that depend on it.",
+      answer: "Visual changes break screenshot tests and stakeholder expectations even when the API holds. Treat them as visible change: test, announce, and stage the rollout.",
+      followups: [] },
+    { id: "ds9", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "One product team needs a complex pattern that no other team uses yet. What do you do?",
+      options: [
+        { text: "Build it into the core library immediately" },
+        { text: "Let them build it locally on system primitives, document it, and promote it once other teams need it", correct: true },
+        { text: "Reject the request, since it is out of scope" },
+        { text: "Ask them to wait until the roadmap allows it" }
+      ],
+      probing: "Whether you can change a live system without breaking the teams that depend on it.",
+      answer: "Promoting only proven, repeated needs keeps the core lean. Building locally on system primitives keeps the pattern consistent and ready to promote later.",
+      followups: [] },
+    { id: "ds10", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "Which metric best indicates real adoption of the system?",
+      options: [
+        { text: "Number of components in the library" },
+        { text: "Storybook page views" },
+        { text: "Share of shipped UI built from system components and tokens versus local or detached equivalents, tracked over time", correct: true },
+        { text: "Figma library subscriber count" }
+      ],
+      probing: "Whether you can change a live system without breaking the teams that depend on it.",
+      answer: "Coverage in production (via code scanning and Figma analytics on detaches) measures what users actually experience. The other numbers measure activity, not adoption.",
+      followups: [] },
+    { id: "ds11", theme: "design systems", persona: "vp", type: "mcq", seconds: 60,
+      question: "You are asking leadership for two more headcount. What carries the argument?",
+      options: [
+        { text: "A tour of the component library" },
+        { text: "Industry articles on why design systems matter" },
+        { text: "Survey results showing designers like the system" },
+        { text: "Baseline data tied to business outcomes: build time per feature, UI defect rates, accessibility risk, and what the extra capacity would change", correct: true }
+      ],
+      probing: "Whether you can drive adoption and make the case for the system in other people's terms.",
+      answer: "Leaders fund outcomes. Measured before/after data in their terms (time, quality, risk) beats enthusiasm or craft.",
+      followups: [] },
+    { id: "ds12", theme: "design systems", persona: "vp", type: "mcq", seconds: 60,
+      question: "A team keeps detaching your Card component in Figma. What is the best first move?",
+      options: [
+        { text: "Find out why: review the detached instances and talk to the team to identify the missing flexibility", correct: true },
+        { text: "Add a lint rule that blocks detached components" },
+        { text: "Escalate to their manager" },
+        { text: "Lock the library so detaching is impossible" }
+      ],
+      probing: "Whether you can drive adoption and make the case for the system in other people's terms.",
+      answer: "Detaches are research data. They usually point to a real gap in the component. Fix the gap first; enforcement without understanding erodes trust.",
+      followups: [] },
+    { id: "ds13", theme: "design systems", persona: "vp", type: "mcq", seconds: 60,
+      question: "How should a release changelog be written?",
+      options: [
+        { text: "One commit log, auto-generated, for everyone" },
+        { text: "Impact first, then split by audience: what designers will see in the library, what engineers must change, with migration steps and links", correct: true },
+        { text: "A short Slack message only" },
+        { text: "Detailed release notes only for major versions" }
+      ],
+      probing: "Whether you can drive adoption and make the case for the system in other people's terms.",
+      answer: "Readers want to know \"does this affect me and what do I do.\" Lead with impact level and give each audience its own action list.",
+      followups: [] },
+    { id: "ds14", theme: "design systems", persona: "vp", type: "mcq", seconds: 60,
+      question: "Which documentation content does most to prevent misuse of a component?",
+      options: [
+        { text: "A full list of props with types" },
+        { text: "High-fidelity marketing screenshots" },
+        { text: "Usage guidance, including when not to use it and do/don't examples, next to live code", correct: true },
+        { text: "A video walkthrough of the Figma file" }
+      ],
+      probing: "Whether you can drive adoption and make the case for the system in other people's terms.",
+      answer: "Prop tables tell people how; usage guidance tells them whether. \"When not to use\" and paired do/don't examples are what stop the wrong pattern from shipping.",
+      followups: [] },
+    { id: "ds15", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "What is the Model Context Protocol (MCP)?",
+      options: [
+        { text: "A Figma plugin format for exporting tokens" },
+        { text: "A proprietary AI model trained on design systems" },
+        { text: "A file format for storing component metadata" },
+        { text: "An open protocol that standardizes how AI applications connect to external tools and data through servers exposing tools, resources and prompts", correct: true }
+      ],
+      probing: "Whether you understand how AI agents consume a design system, and how to govern that.",
+      answer: "MCP is a client–server protocol. An AI client (an IDE agent, a chat app) connects to MCP servers that expose tools to call, resources to read and prompt templates.",
+      followups: [] },
+    { id: "ds16", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "You are building an MCP server so coding agents generate on-system UI. What is most valuable to expose?",
+      options: [
+        { text: "Structured, machine-readable data: component APIs, semantic tokens with descriptions, usage rules, and design-to-code mappings", correct: true },
+        { text: "Screenshots of every Figma page" },
+        { text: "The full git history of the component library" },
+        { text: "A link to the documentation site homepage" }
+      ],
+      probing: "Whether you understand how AI agents consume a design system, and how to govern that.",
+      answer: "Agents perform best with precise, queryable context. Props, tokens and rules let the model pick the right component and value instead of approximating from pixels.",
+      followups: [] },
+    { id: "ds17", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "Agent-generated code keeps using raw hex values instead of tokens. What is the best system-level fix?",
+      options: [
+        { text: "Ask engineers to fix it in code review" },
+        { text: "Expose tokens through an MCP tool with semantic descriptions, add the rule to the agent's instructions, and enforce it with a CI lint that rejects raw values", correct: true },
+        { text: "Switch to a different AI model" },
+        { text: "Stop using agents for UI work" }
+      ],
+      probing: "Whether you understand how AI agents consume a design system, and how to govern that.",
+      answer: "Layer the fix: give the agent the right data, tell it the rule, and catch what slips through automatically. Relying on human review alone does not scale with agent output.",
+      followups: [] },
+    { id: "ds18", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "Why does semantic token naming matter more once agents consume the system?",
+      options: [
+        { text: "It reduces bundle size" },
+        { text: "Agents can only read tokens in camelCase" },
+        { text: "An agent picks tokens by name and description, so color.text.danger conveys intent where red-600 does not", correct: true },
+        { text: "It does not matter; agents read the resolved values" }
+      ],
+      probing: "Whether you understand how AI agents consume a design system, and how to govern that.",
+      answer: "Names are the agent's main signal for intent. Semantic names and descriptions let it map \"error message\" to the correct token without guessing from a color value.",
+      followups: [] },
+    { id: "ds19", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "Agents will start opening pull requests against the design system repo through your MCP tooling. What governance is appropriate?",
+      options: [
+        { text: "Auto-merge agent PRs to keep velocity high" },
+        { text: "Ban agent contributions entirely" },
+        { text: "Review only PRs from agents that a lead has personally configured" },
+        { text: "The same gates as human contributions (tests, visual regression, a11y checks, human approval), plus scoped permissions separating read tools from write tools", correct: true }
+      ],
+      probing: "Whether you understand how AI agents consume a design system, and how to govern that.",
+      answer: "An agent is another contributor with higher throughput. Keep the quality gates, and apply least privilege so read-only context tools cannot modify the repo.",
+      followups: [] },
+    { id: "ds20", theme: "design systems", persona: "em", type: "mcq", seconds: 60,
+      question: "You are moving the org to an MCP-driven design-to-code workflow. What is the right first step?",
+      options: [
+        { text: "Pilot with one team on a bounded workflow, measure accuracy and rework against a baseline, and fix the documentation gaps the agent exposes before scaling", correct: true },
+        { text: "Announce an org-wide mandate with a launch date" },
+        { text: "Rebuild the component library to be AI-native first" },
+        { text: "Wait until the tooling matures" }
+      ],
+      probing: "Whether you understand how AI agents consume a design system, and how to govern that.",
+      answer: "A measured pilot proves value, surfaces missing or ambiguous system data, and produces the evidence leadership needs to fund the wider rollout.",
+      followups: [] }
+
   ];
 
   fmt(s) { const m = Math.floor(s / 60); const r = s % 60; return m + ":" + String(r).padStart(2, "0"); }
@@ -903,7 +1125,8 @@ class Component extends DCLogic {
       { id: "conflict", label: "Conflict" },
       { id: "ambiguity", label: "Ambiguity & Scope" },
       { id: "metrics", label: "Metrics" },
-      { id: "influence", label: "Cross-functional Influence" }
+      { id: "influence", label: "Cross-functional Influence" },
+      { id: "design systems", label: "Design Systems" }
     ];
     const personaMeta = {
       vp: { label: "VP of Product", bg: "#aa2d00" },
